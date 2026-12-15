@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JAihPoL5oICpmw258XBWaz1TQz16IZ4UxJcBG2MbuMQ='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://f5a-sensors-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+XU9F1etSRNE+9nPlrqEFYzi0p/Ot0Re1/MIF3YeZLg='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://f5a-sensors-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高二成績面板</title>
@@ -126,7 +126,7 @@ const KEYOK=()=>TASK_IDS.every(k=>KEY()[k]);
 const L={
  ch8:{name:'第 8 課 AI PC',kind:'prac',total:34,rule:'第 8 課現在只收<b class="g">補做練習</b>（網頁內 34 題，第一次作答）。練習分 = 答對 ÷ 34 × 50。堂課分（同事網站，/50）請在 CSV 填入，「百分制總分」會自動計算：練習分 ＋ 堂課分 − 50（最低 0 分）。'},
  c10:{name:'第 10 課 物聯網',kind:'rec',total:20,sa:'idea',saName:'智能課室設計',und:4,rule:'第 10 課<b class="g">沒有堂課</b>：這裏顯示課堂練習（第一次作答，共 20 題）、四關自評和「智能課室設計」短答。可以下載 CSV 作課堂表現紀錄。'},
- c11:{name:'第 11 課 自動駕駛',kind:'rec',total:10,sa:'plan',saName:'方案單',und:2,rule:'第 11 課 35 分鐘，<b class="g">沒有堂課</b>：這裏顯示課堂練習（第一次作答，共 10 題，包括快檢題）、兩關自評和「方案單」。方案單按達成標準評分：四格齊全、感知有傳感器和量度內容、決策有條件、執行是動作、層和原因配合。'},
+ c11:{name:'第 11 課 自動駕駛',kind:'rec',total:10,sa:'plan',saName:'方案單',und:2,rule:'第 11 課 V13（不計已替換的舊題）35 分鐘，<b class="g">沒有堂課</b>：這裏顯示課堂練習（第一次作答，共 10 題，包括快檢題）、兩關自評和「方案單」。方案單按達成標準評分：四格齊全、感知有傳感器和量度內容、決策有條件、執行是動作、層和原因配合。'},
  w10:{name:'第 9 課 手機傳感器',kind:'task',total:22,rule:'堂課 A–C 自動評分（/16），D 部分由老師評分（/5）。結束堂課後才開始或交卷的算作<b class="g">補做</b>。CSV 填入 D 分數後，「百分制總分」= (A–C ＋ D) ÷ 21 × 100，補做再扣 50 分（最低 0 分）。'}
 };
 let cur=LS.get('panel.lesson')||'ch8', DATA={}, CTLS={}, loading=false;
@@ -152,14 +152,14 @@ function students(){ const g={}; Object.keys(DATA).forEach(uid=>{ const r=cleanR
     const subs=list.filter(r=>r.sub>0).sort((a,b)=>a.sub-b.sub); if(subs.length){ o.task=subs[0].task||{}; o.sub=subs[0].sub; o.mk=subs[0].mk||0; }
     o.flags=[]; if(list.length>1) o.flags.push(`${list.length} 個瀏覽器登入`); if(subs.length>1) o.flags.push(`交卷 ${subs.length} 次（只計第一次）`);
     if(L[cur].kind==='prac'){ o.cat='補做'; o.c=Object.values(prac).filter(x=>x.ok).length; o.n=Object.keys(prac).length; o.s50=Math.round(o.c/L[cur].total*500)/10; if(lastT>MK_DEADLINE) o.flags.push('截止後仍有作答'); }
-    else if(L[cur].kind==='rec'){ o.cat='紀錄'; o.c=Object.values(prac).filter(x=>x.ok).length; o.n=Object.keys(prac).length; const u=Object.values(o.und||{}); o.uy=u.filter(v=>v===1).length; o.un=u.filter(v=>v===0).length; o.idea=(o.sa||{})[L[cur].sa]||''; }
+    else if(L[cur].kind==='rec'){ if(cur==='c11'){for(const old of ['ceeq-4','ceeq-5','gap-2'])delete prac[old];} o.cat='紀錄'; o.c=Object.values(prac).filter(x=>x.ok).length; o.n=Object.keys(prac).length; const u=Object.values(o.und||{}); o.uy=u.filter(v=>v===1).length; o.un=u.filter(v=>v===0).length; o.idea=(o.sa||{})[L[cur].sa]||''; }
     else { const C=CTLS[o.cls]||{}, closedAt=C.closed?C.at||0:0; o.cat=!o.sub?(o.unl?'作答中':'未交'):((o.mk||(closedAt&&o.sub>closedAt+30000))?'補做':'準時'); o.sc=TASK_IDS.filter(k=>o.task&&o.task[k]===KEY()[k]).length; if(o.sub>MK_DEADLINE) o.flags.push('截止後才交卷'); }
     return o; }).filter(o=>CLS==='ALL'||o.cls===CLS).sort((a,b)=>a.cls<b.cls?-1:a.cls>b.cls?1:a.no-b.no); }
 const catTag=c=>`<span class="cat ${c==='補做'?'mk':c==='準時'?'on':'no'}">${c}</span>`;
 function render(){ ui(); document.querySelectorAll('#tabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.k===cur)); document.querySelectorAll('#clsBar .btn').forEach(b=>b.classList.toggle('on',b.dataset.c===CLS)); $('#rule').innerHTML=L[cur].rule; const S=students();
   if(L[cur].kind==='prac'){ $('#sum').innerHTML=`<div>補做人數<b>${S.length}</b></div><div>完成全部 34 題<b>${S.filter(r=>r.n>=34).length}</b></div>`;
     $('#tbl').innerHTML='<tr><th>學生</th><th>類別</th><th>練習答對</th><th>已答</th><th>練習分（/50）</th><th>最後作答</th><th>備註</th></tr>'+(S.length?S.map(r=>`<tr><td>${esc(r.cls)}-${z2(r.no)} ${esc(r.name)}</td><td>${catTag(r.cat)}</td><td class="r">${r.c} / 34</td><td class="r">${r.n} / 34</td><td class="r"><b class="g">${r.s50}</b></td><td>${r.lastT?tstr(r.lastT):''}</td><td>${r.flags.map(f=>`<span class="flag">⚠ ${esc(f)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="7" class="muted">還沒有學生補做。</td></tr>'); }
-  else if(L[cur].kind==='rec'){ const T=L[cur].total; $('#sum').innerHTML=`<div>已登入<b>${S.length}</b></div><div>完成全部 ${T} 題<b>${S.filter(r=>r.n>=T).length}</b></div><div>${L[cur].und===2?'兩':'四'}關都明白<b>${S.filter(r=>r.uy>=L[cur].und).length}</b></div>`;
+  else if(L[cur].kind==='rec'){ if(cur==='c11'){for(const old of ['ceeq-4','ceeq-5','gap-2'])delete prac[old];} const T=L[cur].total; $('#sum').innerHTML=`<div>已登入<b>${S.length}</b></div><div>完成全部 ${T} 題<b>${S.filter(r=>r.n>=T).length}</b></div><div>${L[cur].und===2?'兩':'四'}關都明白<b>${S.filter(r=>r.uy>=L[cur].und).length}</b></div>`;
     $('#tbl').innerHTML=`<tr><th>學生</th><th>練習答對</th><th>已答</th><th>自評明白</th><th>自評未明白</th><th>${L[cur].saName}</th><th>最後作答</th><th>備註</th></tr>`+(S.length?S.map(r=>`<tr><td>${esc(r.cls)}-${z2(r.no)} ${esc(r.name)}</td><td class="r"><b class="g">${r.c}</b> / ${T}</td><td class="r">${r.n} / ${T}</td><td class="r">${r.uy}</td><td class="r">${r.un}</td><td class="tx">${esc(r.idea)}</td><td>${r.lastT?tstr(r.lastT):''}</td><td>${r.flags.map(f=>`<span class="flag">⚠ ${esc(f)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="8" class="muted">還沒有學生紀錄。</td></tr>'); }
   else { $('#sum').innerHTML=`<div>準時交卷<b>${S.filter(r=>r.cat==='準時').length}</b></div><div>補做<b>${S.filter(r=>r.cat==='補做').length}</b></div><div>未交<b>${S.filter(r=>!r.sub).length}</b></div>`;
     $('#tbl').innerHTML=`<tr><th>學生</th><th>類別</th><th>交卷時間</th><th>A–C（/16）</th>${TASK_IDS.map(k=>`<th>${k}</th>`).join('')}<th>D1</th><th>D2</th><th>備註</th></tr>`+(S.length?S.map(r=>{ const T=r.task||{}; return `<tr><td>${esc(r.cls)}-${z2(r.no)} ${esc(r.name)}</td><td>${catTag(r.cat)}</td><td>${r.sub?tstr(r.sub):''}</td><td class="r"><b class="g">${r.sub?(KEYOK()?r.sc:'🔒'):''}</b></td>${TASK_IDS.map(k=>`<td class="${!T[k]?'u':!KEYOK()?'u':T[k]===KEY()[k]?'y':'n'}">${T[k]?(!KEYOK()?esc(T[k]):T[k]===KEY()[k]?'✔':'✘'):'－'}</td>`).join('')}<td class="tx">${esc(T.D1||'')}</td><td class="tx">${esc([T.D2f,T.D2s,T.D2d,T.D2e].filter(Boolean).join('｜'))}</td><td>${r.flags.map(f=>`<span class="flag">⚠ ${esc(f)}</span>`).join('')}</td></tr>`; }).join(''):'<tr><td colspan="30" class="muted">還沒有資料。</td></tr>'); } }
@@ -167,7 +167,7 @@ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 $('#csv').onclick=()=>{ if(L[cur].kind==='task'&&!KEYOK()){ $('#upd').innerHTML='<span class="err">請先按「🔒 解鎖」輸入老師密碼，才可以計分</span>'; return; } const S=students(); let head, rows;
   if(L[cur].kind==='prac'){ head=['班別','學號','姓名','類別','最後作答','練習分（/50）','堂課分（/50，同事網站，老師填）','百分制總分（填堂課分後自動計；補做扣 50 分）','備註','練習答對（/34）','已答'];
     rows=S.map((r,i)=>{ const n=i+2; return [r.cls,r.no,csvTxt(r.name),r.cat,r.lastT?tstr(r.lastT):'',r.s50,'',`=IF(G${n}="","",MAX(0,ROUND(F${n}+G${n},0)-IF(D${n}="補做",50,0)))`,r.flags.join('；'),r.c,r.n]; }); }
-  else if(L[cur].kind==='rec'){ const T=L[cur].total; head=['班別','學號','姓名','練習第一次答對（/'+T+'）','練習已答','自評明白','自評未明白',L[cur].saName,'最後作答','備註'];
+  else if(L[cur].kind==='rec'){ if(cur==='c11'){for(const old of ['ceeq-4','ceeq-5','gap-2'])delete prac[old];} const T=L[cur].total; head=['班別','學號','姓名','練習第一次答對（/'+T+'）','練習已答','自評明白','自評未明白',L[cur].saName,'最後作答','備註'];
     rows=S.map(r=>[r.cls,r.no,csvTxt(r.name),r.c,r.n,r.uy,r.un,csvTxt(r.idea),r.lastT?tstr(r.lastT):'',r.flags.join('；')]); }
   else { head=['班別','學號','姓名','類別','交卷時間','A–C 分數（/16）','D 分數（/5，老師填）','百分制總分（填 D 分後自動計；補做扣 50 分）','備註'].concat(TASK_IDS,['D1','D2功能','D2感知','D2決策','D2執行']);
     rows=S.map((r,i)=>{ const n=i+2, T=r.task||{}; return [r.cls,r.no,csvTxt(r.name),r.cat,r.sub?tstr(r.sub):'',r.sub?r.sc:'','',r.sub?`=IF(G${n}="","",MAX(0,ROUND((F${n}+G${n})/21*100,0)-IF(D${n}="補做",50,0)))`:'',r.flags.join('；')].concat(TASK_IDS.map(k=>csvTxt(T[k]||'')),[T.D1,T.D2f,T.D2s,T.D2d,T.D2e].map(csvTxt)); }); }
