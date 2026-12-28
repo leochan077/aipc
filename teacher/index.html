@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-leG45vJEPgc73tLgxzEQIHEz258wm4luTSSykT+ZHGU='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iaKwWS4d1yxfluF4TD5qK7ghySxBpdXH1dU5xOwLgD0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -114,6 +114,10 @@ const WORLDS=[
    {no:10,title:'物聯網傳感器與執行器',meta:'單元四 · 第 11 週 · 教師版 · 35 分鐘',topics:['即時','全班 L','面板 D','沒有堂課'],file:'ch10.html',open:true},
    {no:11,title:'自動駕駛與三層分工',meta:'單元五 · 第 14 週 · 教師版 · 35 分鐘',topics:['即時','全班 L','面板 D','方案單'],file:'ch11.html',open:true}
  ]},
+ {unit:'小測',name:'小測報告：智能駕駛（12 月 29 日、1 月 5 日）',lessons:[
+   {tool:true,title:'投影：重溫、要求、評分表',meta:'和學生看同一頁。沒有答案，可以放心投影',topics:['短重溫','抽號 R','大字','淺色'],file:'../ch12.html',note:'← → 鍵轉頁',btn:'打開投影頁'},
+   {tool:true,title:'收檔後台',meta:'開放收檔、查看未交學號、下載全班 PPT',topics:['開放／關閉','未交學號','全班 ZIP'],file:'files.html',note:'用收檔後台密碼登入',btn:'打開收檔後台'}
+ ]},
  {unit:'成績',name:'老師成績面板',lessons:[
    {tool:true,title:'高二成績面板',meta:'第 8 課補做練習（5A）、第 9 課堂課和補做、第 10、11 課課堂紀錄（各班）',topics:['準時／補做','CSV 自動扣分'],file:'panel.html'}
  ]}
@@ -127,7 +131,7 @@ const REC_UNUSED={
  w10:()=>{ const w=get('u4.w10.who'); if(!w) return ''; const r=get(`u4.w10.${w.cls}.${w.no}`)||{}; const n=Object.keys(r.prac||{}).length; return `${w.cls}-${z2(w.no)} 在這部電腦：練習已答 ${n} / 25 題 · ${r.sub?(r.mk?'堂課已補做 ✔':'堂課已交卷 ✔'):'堂課未交卷'}`; }
 };
 document.getElementById('map').innerHTML=WORLDS.map(W=>`<section class="world"><h2><span class="w">${esc(W.unit)}</span>${esc(W.name)}</h2><div class="levels">${W.lessons.map(L=>{
-  if(L.tool) return `<article class="lv open"><div class="top"><span class="no">TOOL</span><span class="pill on">老師用</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec none">用 Firebase 老師帳號登入；計分前先解鎖。</p><a class="go" href="${esc(L.file)}">打開成績面板 ▶</a></article>`;
+  if(L.tool) return `<article class="lv open"><div class="top"><span class="no">TOOL</span><span class="pill on">老師用</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec none">${esc(L.note||'用 Firebase 老師帳號登入；計分前先解鎖。')}</p><a class="go" href="${esc(L.file)}">${esc(L.btn||'打開成績面板')} ▶</a></article>`;
   if(L.boss) return `<article class="lv boss"><div class="top"><span class="no">BOSS</span><span class="pill boss">測驗</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec none">${esc(L.note||'')}</p></article>`;
   const rec='';
   return `<article class="lv ${L.open?'open':'soon'}"><div class="top"><span class="no">第<b>${L.no}</b>課</span><span class="pill ${L.open?'on':'soon'}">${L.open?'已開放':'即將開放'}</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec none">${L.open?'打開後先按「🔒 解鎖」':'準備中'}</p>${L.open?`<a class="go" href="${esc(L.file)}">打開第 ${L.no} 課教師版 ▶</a>`:'<span class="go off" aria-disabled="true">未開放</span>'}</article>`; }).join('')}</div></section>`).join('');

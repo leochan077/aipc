@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6crZ4ckaepPjcZjN7i7/bU2eXo4EbxqTKsnesaMaA18='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T1NrQPb8zo5wez7FiwJIQie/BoHryb0+bWVMOK3cY3s='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>高二信息系統任務地圖</title>
@@ -96,7 +96,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:900;margin:0;line-height:1.12;text
 
   <section class="tips" aria-label="使用提示">
     <div class="tip"><b>每次用同一部電腦、同一個瀏覽器。</b>答案會先存在這部電腦；換電腦、換瀏覽器或用無痕視窗，之前的紀錄會看不到。</div>
-    <div class="tip"><b>當日沒有上課？</b>可以在 2027 年 2 月 1 日（台灣時間）前補做，補做的<b>總分扣 50 分</b>。第 8 課：直接進入作答。第 9 課：老師結束堂課後，在堂課頁按「開始補做」。</div>
+    <div class="tip"><b>當日沒有上課？</b>可以在 2027 年 2 月 1 日（台灣時間）前補做，補做的<b>總分扣 50 分</b>。第 8 課：直接進入作答。第 9 課：老師結束堂課後，在堂課頁按「開始補做」。<b>小測報告不設補測。</b></div>
     <div class="tip"><b>每課最後一頁有堂課或成績卡。</b>老師要求時，按 Win + Shift + S 截圖交給老師。</div>
     <div class="tip"><b>老師的堂課網站：</b><a href="https://school-file.com/classwork" target="_blank" rel="noopener">school-file.com/classwork</a></div>
   </section>
@@ -118,6 +118,9 @@ const WORLDS=[
  ]},
  {unit:'單元五',name:'智能硬件系統案例',lessons:[
    {no:11,title:'自動駕駛與三層分工',meta:'單元五 · 第 14 週 · 12 月 15 日',topics:['攝像頭','雷達','LiDAR','網絡延遲','終端、邊緣、雲端'],file:'ch11.html',open:true,rec:'c11'}
+ ]},
+ {unit:'單元六',name:'綜合專題',lessons:[
+   {no:12,title:'小測報告：智能駕駛',meta:'單元六 · 12 月 29 日開始 · 1 月 5 日最後一日',topics:['短重溫','PPT 要求','評分表','交檔'],file:'ch12.html',open:true,none:'不用登入。在「交檔」頁輸入學號'}
  ]}
 ];
 const get=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
@@ -133,7 +136,7 @@ const REC={
 document.getElementById('map').innerHTML=WORLDS.map(W=>`<section class="world"><h2><span class="w">${esc(W.unit)}</span>${esc(W.name)}</h2><div class="levels">${W.lessons.map(L=>{
   if(L.boss) return `<article class="lv boss"><div class="top"><span class="no">BOSS</span><span class="pill boss">測驗</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec none">${esc(L.note||'')}</p></article>`;
   let rec=''; try{ rec=L.rec&&REC[L.rec]?REC[L.rec]():''; }catch(e){}
-  return `<article class="lv ${L.open?'open':'soon'}"><div class="top"><span class="no">第<b>${L.no}</b>課</span><span class="pill ${L.open?'on':'soon'}">${L.open?'已開放':'即將開放'}</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec${rec?'':' none'}">${rec?esc(rec):(L.open?'這部電腦未有紀錄':'老師上課時開放')}</p>${L.open?`<a class="go" href="${esc(L.file)}">進入第 ${L.no} 課 ▶</a>`:'<span class="go off" aria-disabled="true">未開放</span>'}</article>`; }).join('')}</div></section>`).join('');
+  return `<article class="lv ${L.open?'open':'soon'}"><div class="top"><span class="no">第<b>${L.no}</b>課</span><span class="pill ${L.open?'on':'soon'}">${L.open?'已開放':'即將開放'}</span></div><h3>${esc(L.title)}</h3><p class="meta">${esc(L.meta)}</p><div class="topics">${L.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="rec${rec?'':' none'}">${rec?esc(rec):(L.none?esc(L.none):L.open?'這部電腦未有紀錄':'老師上課時開放')}</p>${L.open?`<a class="go" href="${esc(L.file)}">進入第 ${L.no} 課 ▶</a>`:'<span class="go off" aria-disabled="true">未開放</span>'}</article>`; }).join('')}</div></section>`).join('');
 })();
 </script>
 </body>
