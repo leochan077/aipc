@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OkJtJeiM1wSPwYSdm7vDAwRYpKMCW+NEIlSivijAJC4='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4cfJ4kYb2tuZ2Cx1m/7g9iNb7GpfQcZlgYfRi6TwhIw='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -54,22 +54,9 @@ h3{font-size:1.18rem;font-weight:900}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
 .stack{display:grid;gap:1.1rem}
-.tl{list-style:none;padding:0;display:grid;gap:.5rem;margin-top:.8rem}
-.tl li{display:grid;grid-template-columns:5.6rem 1fr;gap:.8rem;align-items:start;border-top:2px dashed var(--line);padding-top:.5rem}
-.tl li:first-child{border-top:0;padding-top:0}
-.tl .t{font-weight:800;color:var(--goldt);white-space:nowrap}
-.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .pills .btn[aria-pressed=true]{background:var(--gold);color:#15123B;border-color:var(--gold)}
 .rc{display:none}.rc.on{display:grid;gap:1.1rem}
-.q .opts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0 .4rem}
-.q .btn.ok{background:var(--green);color:#08331D;border-color:var(--green)}
-html.light .q .btn.ok{color:#fff}
-.q .btn.no{border-color:var(--red);opacity:.75}
-.q .why{min-height:1.6em;font-weight:700}
-.wx td.k,.wx th.k{outline:4px solid var(--gold);outline-offset:-4px}
-.wx td{font-size:.95rem}
-.wx td b{font-size:1.15rem;margin-right:.25em}
 .sc{display:flex;flex-direction:column;gap:.5rem;padding:0;overflow:hidden}
 .sc svg{display:block;width:100%;height:auto;border-bottom:3px solid var(--line)}
 .sc>div{padding:.3rem 1rem 1rem;display:grid;gap:.45rem}
@@ -106,16 +93,174 @@ html.light .q .btn.ok{color:#fff}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid2,.pg,.form,.rules{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}h1{font-size:1.8rem}}
 @media(max-width:600px){.grid3{grid-template-columns:1fr}}
+/* Classroom reading and guided review */
+html,body{overflow-x:clip}
+h1,h2,h3,p,li,dd,dt,.btn,.px,.stack,.grid2>*,.pg>*{min-width:0;overflow-wrap:break-word}
+p,li,dd{text-wrap:pretty}
+.introText p,.dates p,.keylist p,h1,h2,h3,.whyHere{text-wrap:balance}
+h1,h2,h3{line-height:1.35}
+h1:focus,h2:focus,h3:focus{outline:0}
+html.light h1{text-shadow:none}
+main{max-width:71rem;padding:1.25rem 1.35rem 2.2rem}
+header{gap:.36rem;padding:.5rem .8rem}
+nav{justify-content:center;gap:.36rem}
+header .btn{padding:.3rem .55rem;min-height:44px}
+.btn{line-height:1.36}
+.btn:active:not(:disabled){box-shadow:none}
+.btn.main:hover{border-color:var(--ink);background:#ffdf68}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:1.5rem;align-items:center;padding:1.4rem}
+.intro h1{font-size:2rem}
+.intro h2{font-size:1.13rem;color:var(--blue);margin:1rem 0 .25rem}
+.intro p{font-size:1.08rem}
+.intro .taskLine{margin:.7rem 0 1rem}
+.view{margin:0;background:var(--bg3);border:3px solid var(--line)}
+.bridge{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption{font-weight:700;padding:.65rem .9rem;border-top:3px solid var(--line)}
+.dates,.concepts,.example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.dates{margin-top:1.25rem}
+.dates h2,.reason>h3{font-size:1.26rem;margin:0 0 .6rem}
+.dates .talk,.saveTip{margin:.7rem 0}
+.todo li+li{margin-top:.34rem}
+.todo li::marker{color:var(--blue);font-weight:800}
+.saveTip{margin-bottom:0;border-top:2px dashed var(--line);padding-top:.6rem}
+.saveTip b{color:var(--green)}
+.pills{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
+.pills .btn[aria-pressed=true]{background:var(--gold);color:var(--onb);border-color:var(--gold)}
+#rp{width:fit-content}
+.rc{display:none}
+.rc.on{display:block}
+#pickBox{padding:.45rem .9rem;margin:0 0 .7rem;width:fit-content}
+#pickN{font-weight:900;font-size:1.3rem}
+.concepts,.example{align-items:start}
+.keylist{list-style:none;counter-reset:review;padding:0}
+.keylist li{position:relative;counter-increment:review;padding:.62rem 0 .65rem 2.8rem}
+.keylist li+li{border-top:2px dashed var(--line)}
+.keylist li:first-child{padding-top:.1rem}
+.keylist li::before{content:counter(review);position:absolute;left:0;display:grid;place-items:center;width:2rem;height:2rem;background:var(--bg3);border:2px solid var(--line);color:var(--blue);font: .82rem var(--pix)}
+.keylist p{margin-top:.22rem}
+.keylist b,.directory dt,.extra dt{color:var(--blue)}
+.directory{padding:1rem}
+dl{margin:.55rem 0}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:.45rem 0;gap:.4rem;border-top:1px solid var(--line)}
+dt{font-weight:800}
+dd{margin:0}
+.directory p{font-size:.95rem}
+.move{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:1rem;justify-content:space-between}
+.move .main{margin-left:auto}
+#visibility{margin-bottom:.6rem}
+#observe{min-height:4.6rem}
+.reason{background:var(--bg2);border:3px solid var(--line);padding:1rem}
+.reason .keylist li{padding-bottom:.45rem}
+.reason .keylist h3{font-size:1.08rem}
+.whyHere,.hint{margin-top:.8rem}
+.whyHere{padding:.75rem;background:var(--bg3)}
+.hint{color:var(--mute)}
+.extra{margin-top:1rem;border-top:2px dashed var(--line);padding-top:.5rem}
+summary{color:var(--blue);font-weight:700;cursor:pointer;min-height:44px;padding:.4rem 0}
+.extra dl div{grid-template-columns:8rem minmax(0,1fr)}
+.quizTop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem}
+.quizTop h2{margin:0}
+#count{color:var(--blue);font-weight:800}
+.quizNote{margin:.45rem 0 1rem;color:var(--mute)}
+.quiz{padding:1.25rem}
+#practice{max-width:54rem;margin:auto}
+.story{font-size:1.08rem}
+.quiz h3{font-size:1.28rem;margin:.6rem 0 .85rem}
+.answers{display:grid;gap:.55rem;counter-reset:option}
+.answers .btn{counter-increment:option;justify-content:flex-start;text-align:left;gap:.8rem;padding:.55rem .85rem}
+.answers .btn::before{content:counter(option,upper-alpha);font:normal .76rem var(--pix);flex:none}
+.answers .btn:disabled{opacity:.78}
+.answers .btn.ok{border-color:var(--green);color:var(--green);background:var(--bg2)}
+.answers .btn.no{border-color:var(--red);color:var(--red);background:var(--bg2)}
+.reply{min-height:2.9rem;margin-top:.8rem;font-weight:700}
+#complete p+p{margin-top:1rem}
+#sampleNav{margin:.7rem 0 1rem}
+#sampleNav .btn{padding:.4rem .65rem}
+#pages .pg{border:0;padding-top:0}
+#pages h3{margin-bottom:.4rem}
+#pages .pg{container-type:inline-size}
+#pages .mock{align-self:start;aspect-ratio:auto;min-height:27cqw;overflow:visible}
+#pages .mock .three .bx p{text-wrap:balance}
+@media(min-width:941px) and (max-height:830px) {
+  html.big main{padding-top:.75rem}
+  html.big .pills{margin-bottom:.6rem}
+  html.big #review h2{font-size:1.33rem;margin-bottom:.7rem}
+  html.big .rc .keylist li{padding-block:.3rem}
+  html.big .rc .keylist p{margin-top:.08rem}
+  html.big .rc .reason{padding:.55rem .7rem;line-height:1.45}
+  html.big .reason>h3{margin-bottom:.25rem}
+  html.big .example figcaption{padding-block:.4rem}
+  html.big #review h2{margin-bottom:.48rem}
+  html.big .rc .reason .keylist li{padding-block:.18rem}
+  html.big .rc .hint{margin-top:.5rem}
+  html.big .rc .reason p{line-height:1.45}
+  html.big .rc .whyHere{margin-top:.3rem;padding:.45rem}
+  html.big .rc .move{margin-top:.55rem}
+  html.big .rc .directory{padding:.65rem}
+  html.big .rc .directory dl div{padding:.32rem 0}
+  html.big #visibility .btn,html.big #rp .btn{padding-block:.25rem;min-height:2.2rem}
+}
+#ppt .pt{white-space:nowrap}
+#ppt .lead{margin-bottom:.7rem}
+.sc p{font-size:1.02rem}
+#score th,#score td{line-height:1.45}
+#score .num{vertical-align:middle}
+@media(max-width:1160px){
+  header .btn{padding:.25rem .4rem}
+  nav .btn i{display:none}
+}
+@media(max-width:940px){
+  header{position:static;justify-content:space-between}
+  header nav{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  header .btn{white-space:normal;line-height:1.2}
+  header #big{margin-left:auto}
+  html{scroll-padding-top:.6rem}
+  .intro,.concepts,.example,.dates{grid-template-columns:minmax(0,1fr)}
+  .intro{gap:1.1rem}
+  .intro h1{font-size:1.8rem}
+  .intro .view{width:100%;max-width:34rem;margin-inline:auto}
+  .example .view{max-width:34rem}
+}
+@media(max-width:670px){
+  html{font-size:17px}html.big{font-size:20px}
+  main{padding:.9rem .8rem 2rem}
+  h2{font-size:1.32rem}
+  header{padding:.5rem}
+  .intro h1{font-size:1.52rem}
+  .px,.reason{padding:.8rem}
+  .sc{padding:0}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .intro p,.intro h2{font-size:1rem}
+  .intro h2{margin-top:.65rem}
+  .pills{gap:.32rem}
+  #rp{display:grid;width:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #rp .btn{padding:.35rem .2rem;font-size:.94rem}
+  .extra dl div,.directory dl div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .move .btn{padding:.45rem .5rem}
+  .answers .btn{padding:.55rem .5rem;gap:.5rem}
+  .quiz h3{font-size:1.14rem}
+  .whyHere{padding:.6rem}
+  .keylist li{padding-left:2.45rem}
+  .keylist li::before{width:1.72rem;height:1.72rem}
+  .dates h2{font-size:1.18rem}
+  .talk b{white-space:nowrap}
+  .mock{min-height:10rem;aspect-ratio:auto}
+  #score td,#score th,#ppt td,#ppt th{padding:.4rem}
+  #score th:first-child{width:27%}
+  .pg .pt{margin-left:.35rem}
+  #drop .btn{white-space:normal}
+}
+@media(max-width:370px){header .btn,#rp .btn{font-size:.88rem}}
 </style>
 </head>
 <body>
 <header>
   <a class="btn" href="index.html">⌂ 主頁</a>
   <nav aria-label="分頁">
-    <button class="btn" data-t="plan"><i>1</i>流程</button>
-    <button class="btn" data-t="review"><i>2</i>短重溫</button>
+    <button class="btn" data-t="plan"><i>1</i>我的任務</button>
+    <button class="btn" data-t="review"><i>2</i>複習</button>
     <button class="btn" data-t="scene"><i>3</i>選場景</button>
-    <button class="btn" data-t="ppt"><i>4</i>PPT 要求</button>
+    <button class="btn" data-t="ppt"><i>4</i>做 PPT</button>
     <button class="btn" data-t="score"><i>5</i>評分表</button>
     <button class="btn drop" data-t="drop"><i>6</i>交檔／取回</button>
   </nav>
@@ -123,123 +268,177 @@ html.light .q .btn.ok{color:#fff}
   <button class="btn" id="light" aria-pressed="false">淺色</button>
 </header>
 <main>
-
-<!-- ============ 1 流程 ============ -->
+<!-- 1 我的任務 -->
 <section class="tab" id="plan">
-  <h1>小測報告：智能駕駛</h1>
-  <p class="lead">選一個駕駛場景，用 5 頁 PPT 說明：汽車怎樣用<b class="g">傳感器</b>看清環境，再<b class="g">決策</b>和<b class="g">執行</b>。2 人一組，也可以 1 人一組。</p>
-  <div class="grid2">
-    <div class="px gold"><h2>12 月 29 日：開始做</h2>
-      <ol class="tl">
-        <li><span class="t">10 分鐘</span><span>短重溫第 8 至 11 課</span></li>
-        <li><span class="t">10 分鐘</span><span>老師講 PPT 要求和評分表</span></li>
-        <li><span class="t">5 分鐘</span><span>分組、選場景、下載範本、寫好第 1 頁</span></li>
-        <li><span class="t">約 20 分鐘</span><span>寫第 2、3 頁，然後<b class="gr">第一次交檔</b></span></li>
-        <li><span class="t">約 20 分鐘</span><span>寫第 4、5 頁。已完成的組可以即日匯報</span></li>
-        <li><span class="t">最後 5 分鐘</span><span><b class="gr">再交一次檔</b>，見到「已收到」才關機</span></li>
-      </ol></div>
-    <div class="px"><h2>1 月 5 日：完成和匯報</h2>
-      <ol class="tl">
-        <li><span class="t">開堂</span><span>到分頁 6 <b class="gr">取回</b>自己的 PPT，補完未做好的部分</span></li>
-        <li><span class="t">之後</span><span>交最後版本，然後逐組匯報</span></li>
-        <li><span class="t">2 人組</span><span>匯報 3 分鐘，答問 1 分鐘</span></li>
-        <li><span class="t">1 人組</span><span>匯報 2 分鐘，答問 1 分鐘</span></li>
-      </ol>
-      <p style="margin-top:1rem"><b class="r">1 月 5 日是最後一日，之後不設補測。</b></p></div>
-  </div>
-  <ul class="rules">
-    <li class="px"><h3>課堂內做得完</h3><p>不用回家做。填好範本的 5 頁，就是一份完整報告。</p></li>
-    <li class="px red"><h3>關機會清除檔案</h3><p>學校電腦重新開機後，桌面和下載的檔案都會消失。所以每堂都要交檔。</p></li>
-    <li class="px"><h3>內容先，美觀後</h3><p>影片、動畫和特效不計分。先寫好內容，有時間才加圖片。</p></li>
-  </ul>
-</section>
-
-<!-- ============ 2 重溫 ============ -->
-<section class="tab" id="review">
-  <div class="pills" id="rp" role="group" aria-label="重溫卡">
-    <button class="btn">感知、決策、執行</button><button class="btn">六種傳感器</button><button class="btn">怎樣互補</button><button class="btn">放在哪一層</button><button class="btn" id="pickB" style="margin-left:auto">抽號 R</button>
-  </div>
-  <div class="px gold" id="pickBox" hidden style="margin-bottom:1rem;text-align:center"><span style="font-size:2.4rem;font-weight:900" id="pickN"></span> <b>號同學</b></div>
-  <div class="rc"><h2>重溫一：感知 → 決策 → 執行</h2>
-    <div class="scroll"><table><thead><tr><th>例子</th><th>感知：傳感器量度</th><th>決策：用條件判斷</th><th>執行：做出動作</th></tr></thead><tbody>
-      <tr><td><b>手機自動調光</b><br><span class="m">第 9 課</span></td><td>環境光傳感器量到光線很暗</td><td><b class="g">如果</b>光線太暗，<b class="g">就</b>要調低亮度</td><td>螢幕變暗</td></tr>
-      <tr><td><b>智能冷氣</b><br><span class="m">第 10 課</span></td><td>溫濕度傳感器量到 31°C</td><td><b class="g">如果</b>高過 28°C，<b class="g">就</b>要開冷氣</td><td>繼電器接通冷氣機</td></tr>
-      <tr><td><b>自動剎車</b><br><span class="m">第 11 課</span></td><td>攝像頭認出行人，雷達量到距離</td><td><b class="g">如果</b>行人太近，<b class="g">就</b>要剎車</td><td>剎車系統令車減速</td></tr>
-    </tbody></table></div>
-    <p>報告第 4 頁就是寫這三步。決策一定要有「<b class="g">如果……就……</b>」。</p>
-    <div class="px q" data-a="1"><h3>快問：「室溫高過 28°C，所以要開冷氣。」這是哪一步？</h3><div class="opts"><button class="btn">感知</button><button class="btn">決策</button><button class="btn">執行</button></div><p class="why" data-w="決策：它用「高過 28°C」這個條件作判斷。量到溫度是感知，冷氣開動是執行。"></p></div>
-  </div>
-  <div class="rc"><h2>重溫二：六種傳感器</h2>
-    <div class="scroll"><table><thead><tr><th>傳感器</th><th>量度甚麼</th><th>強項</th><th>弱點</th></tr></thead><tbody>
-      <tr><td><b>攝像頭</b></td><td>前方的彩色影像</td><td>認得顏色、文字和圖案</td><td>黑夜、逆光、大雨大霧看不清；難直接量距離</td></tr>
-      <tr><td><b>毫米波雷達</b></td><td>前車的距離和接近速度</td><td>不靠光線，電波能穿過雨和霧</td><td>難分辨細節，讀不到路牌的字</td></tr>
-      <tr><td><b>LiDAR（激光雷達）</b></td><td>物件的距離和立體形狀</td><td>自己發出激光，黑夜也能用</td><td>較貴；大雨大霧時激光被散射</td></tr>
-      <tr><td><b>超聲波</b></td><td>近處障礙物的距離</td><td>便宜，近距離準</td><td>只看約 3–5 米，車速快時不適用</td></tr>
-      <tr><td><b>衛星定位</b></td><td>車在地圖上的位置</td><td>知道車在哪一條街</td><td>隧道和地下停車場收不到訊號</td></tr>
-      <tr><td><b>加速度計＋陀螺儀</b></td><td>車速的變化和車的轉動</td><td>沒有衛星訊號，也能推算位置</td><td>時間愈長，誤差可能愈大</td></tr>
-    </tbody></table></div>
-    <div class="px q" data-a="2"><h3>快問：黑夜沒有街燈，要量出行人的立體形狀。用哪一種？</h3><div class="opts"><button class="btn">攝像頭</button><button class="btn">超聲波</button><button class="btn">LiDAR</button><button class="btn">衛星定位</button></div><p class="why" data-w="LiDAR：它自己發出激光，不靠街燈，也能量出立體形狀。"></p></div>
-  </div>
-  <div class="rc"><h2>重溫三：一種看不清，另一種補上</h2>
-    <p>先選環境。找出 <b class="r">✘</b> 或 <b class="g">△</b> 的傳感器，再在<b>同一欄</b>找一個 <b class="gr">✔</b> 來補上。</p>
-    <div class="pills" id="wxb" role="group" aria-label="環境"></div>
-    <div class="scroll"><table class="wx" id="wxt"></table></div>
-    <div class="px gold"><p id="wxs" style="font-weight:700"></p></div>
-    <div class="px q" data-a="0"><h3>快問：太陽正對車頭，攝像頭看不清前車。哪一種可以補上前車的距離？</h3><div class="opts"><button class="btn">毫米波雷達</button><button class="btn">衛星定位</button><button class="btn">加速度計</button><button class="btn">陀螺儀</button></div><p class="why" data-w="毫米波雷達：它用電波量距離，不受陽光影響。其餘三種都量不到前車。"></p></div>
-  </div>
-  <div class="rc"><h2>重溫四：決策放在哪一層？</h2>
-    <div class="grid3">
-      <div class="px red"><h3>終端：車上的電腦</h3><p>要<b>即時</b>，不可以等網絡。</p><p class="m">例：行人衝出，立即剎車</p></div>
-      <div class="px gold"><h3>邊緣：路口或停車場的電腦</h3><p>照顧<b>一個地方</b>的多部車。</p><p class="m">例：停車場安排車位</p></div>
-      <div class="px"><h3>雲端：遠方的數據中心</h3><p><b>全城</b>、大量數據、不急。</p><p class="m">例：更新全城地圖</p></div>
+  <div class="intro px">
+    <div class="introText">
+      <h1>智能駕駛小測報告</h1>
+      <h2>今日學習目標</h2>
+      <p>我能為一個駕駛場景選出兩種傳感器，解釋它們怎樣互補，並說明汽車怎樣判斷和行動。</p>
+      <p class="taskLine">一人或二人一組，堂上完成 <b>5 頁 PPT</b> 並口頭匯報。</p>
+      <button class="btn main" data-step="0">開始複習</button>
     </div>
-    <p>連回第 8 課：AI PC 在本機推論，不用等網絡。這和「終端」是同一個道理。</p>
-    <div class="px q" data-a="1"><h3>快問：校門外的路口電腦，通知附近的車「有學生過馬路」。這是哪一層？</h3><div class="opts"><button class="btn">終端</button><button class="btn">邊緣</button><button class="btn">雲端</button></div><p class="why" data-w="邊緣：它照顧一個路口附近的多部車，不只一部車，也不是全城。"></p></div>
+    <figure class="view">
+      <canvas class="bridge" width="320" height="128" role="img" aria-label="跨海大橋上，紅車跟着一輛藍色貨車。"></canvas>
+      <figcaption>前車突然減速，紅車怎樣知道兩車愈來愈近？</figcaption>
+    </figure>
+  </div>
+  <div class="dates">
+    <section class="px">
+      <h2>12 月 29 日　製作報告</h2>
+      <ol class="todo">
+        <li>複習後，選一個場景，下載 PPT 範本。</li>
+        <li>完成第 1 至 3 頁後，先交一次檔案。</li>
+        <li>完成第 4、5 頁後可即日匯報。下課前再交最新版。</li>
+      </ol>
+      <p class="saveTip"><b>關機會清除檔案。</b>記下 4 位取件碼，見到「已收到」才關機。</p>
+    </section>
+    <section class="px">
+      <h2>1 月 5 日　交稿及匯報</h2>
+      <p>用取件碼取回 PPT，完成後交最後版本，再上台匯報。<br>當天截止，不設補測。</p>
+      <p class="talk"><b>二人組</b> 講 3 分鐘　<b>一人組</b> 講 2 分鐘<br>每組另有 1 分鐘答問。</p>
+      <button class="btn" data-tab="drop">取回上次的 PPT</button>
+    </section>
   </div>
 </section>
 
+<!-- 2 複習 -->
+<section class="tab" id="review" aria-label="第 8 至 11 課複習">
+  <div id="rp" class="pills" role="group" aria-label="複習步驟">
+    <button class="btn" data-step="0">1　看重點</button>
+    <button class="btn" data-step="1">2　看例子</button>
+    <button class="btn" data-step="2">3　做練習</button>
+  </div>
+  <div class="px gold" id="pickBox" hidden role="status"><b id="pickN"></b> 號</div>
+  <div class="rc">
+    <h2>第 8 至 11 課複習　智能車要解決哪四個問題？</h2>
+    <div class="concepts">
+      <ol class="keylist">
+        <li><h3>需要甚麼資料？</h3><p>傳感器量度周圍的情況。手機可測光暗，汽車可測車距。</p></li>
+        <li><h3>一種傳感器夠用嗎？</h3><p>攝像頭拍下物件的外形，雷達補上距離。兩種資料配合，就是<b>互補</b>。</p></li>
+        <li><h3>有了資料，怎樣行動？</h3><p>冷氣機量度室溫是<b>感知</b>，判斷是否製冷是<b>決策</b>，啟動製冷是<b>執行</b>。</p></li>
+        <li><h3>在哪裏處理資料？</h3><p><b>終端</b>在車上判斷，<b>邊緣</b>在路口協調車輛，<b>雲端</b>整合全城路況。</p></li>
+      </ol>
+      <div class="px directory">
+        <h3>六種傳感器能提供甚麼資料？</h3>
+        <dl>
+          <div><dt>攝像頭</dt><dd>顏色、文字和物件的影像</dd></div>
+          <div><dt>毫米波雷達</dt><dd>前車的距離和接近速度</dd></div>
+          <div><dt>激光雷達（LiDAR）</dt><dd>物件的距離和立體形狀</dd></div>
+          <div><dt>超聲波傳感器</dt><dd>利用回音量度近處的距離</dd></div>
+          <div><dt>衛星定位</dt><dd>車輛在地圖上的位置</dd></div>
+          <div><dt>加速度計＋陀螺儀</dt><dd>車輛的加速度和轉動</dd></div>
+        </dl>
+        <p class="m">報告中，加速度計和陀螺儀合計為一種。</p>
+      </div>
+    </div>
+    <div class="move"><button class="btn main" data-step="1">看例子「大霧跟車」</button></div>
+  </div>
+  <div class="rc">
+    <h2>起霧後，紅車怎樣知道車距在縮短？</h2>
+    <div class="example">
+      <div>
+        <div class="pills" id="visibility" role="group" aria-label="比較同一段路的能見度">
+          <button class="btn" aria-pressed="true">晴天</button>
+          <button class="btn" aria-pressed="false">大霧</button>
+        </div>
+        <figure class="view">
+          <canvas class="bridge" width="320" height="128" role="img" aria-label="紅車跟着藍色貨車"></canvas>
+          <figcaption id="observe" aria-live="polite"></figcaption>
+        </figure>
+        <p class="hint">試切換天氣。兩車位置不變，哪種資料變得難以取得？</p>
+      </div>
+      <div class="reason">
+        <h3>前車突然減速</h3>
+        <ol class="keylist">
+          <li><h3>感知</h3><p>毫米波雷達用電波量距離，較少受霧影響。車距從 30 米縮至 24 米，兩車正愈來愈近。</p></li>
+          <li><h3>決策</h3><p><b>如果</b>車距小於當時所需的安全距離，車上的電腦<b>就</b>發出減速指令。</p></li>
+          <li><h3>執行</h3><p>剎車系統收到指令，令紅車減速。</p></li>
+        </ol>
+        <p class="whyHere"><b>為甚麼由終端決定？</b> 車仍在前進，不能等網絡回覆。車上直接處理資料，就像 AI PC 在本機運算。</p>
+      </div>
+    </div>
+    <div class="move"><button class="btn" data-step="0">回看重點</button><button class="btn main" data-step="2">試做 3 題</button></div>
+    <details class="extra">
+      <summary>換個環境，傳感器有甚麼限制？</summary>
+      <dl>
+        <div><dt>黑夜</dt><dd>光線不足，攝像頭較難拍清細節。激光雷達會自行發射激光，可量度物件的立體形狀。</dd></div>
+        <div><dt>大雨或濃霧</dt><dd>雨滴或霧滴會令光散射，影響攝像頭和激光雷達。毫米波雷達較少受霧影響，但不能讀出路牌文字。</dd></div>
+        <div><dt>逆光</dt><dd>強光可能遮蓋影像細節。雷達可量度車距，卻不能分辨紅燈和綠燈。</dd></div>
+        <div><dt>隧道</dt><dd>衛星訊號可能中斷。由入口的已知位置和速度開始，利用加速度和轉動資料可短暫推算位置，時間愈長，誤差可能愈大。</dd></div>
+        <div><dt>狹窄車位</dt><dd>超聲波適合低速時量度近處的距離，量度範圍有限，不能用來看清遠處的路況。</dd></div>
+      </dl>
+    </details>
+  </div>
+  <div class="rc" id="practice">
+    <div class="quizTop"><h2>換你判斷　送書機械人</h2><span id="count"></span></div>
+    <p class="quizNote">三題自我練習，可重試，不計入小測分數。</p>
+    <div class="px quiz">
+      <div id="question">
+        <p class="story"></p>
+        <h3 tabindex="-1"></h3>
+        <div class="answers"></div>
+        <p class="reply" role="status"></p>
+      </div>
+      <div id="complete" hidden>
+        <h3 tabindex="-1">把剛才的想法用在你的報告</h3>
+        <p>想想你選的場景。如果一種傳感器失靈，車會缺少甚麼資料？另一種傳感器怎樣補上？</p>
+        <p class="m">用自己的話說一遍，再把理由寫在 PPT 第 2、3 頁。</p>
+      </div>
+    </div>
+    <div class="move">
+      <button class="btn" id="quizBack">回看例子</button>
+      <button class="btn main" id="quizNext" disabled>下一題</button>
+    </div>
+  </div>
+</section>
 <!-- ============ 3 場景 ============ -->
 <section class="tab" id="scene">
-  <h2>選一個場景</h2>
-  <p class="lead">每個場景最多 3 組，先報先得。選好後，向老師報學號和場景。★ 愈多，愈有挑戰；三種難度的評分標準相同。</p>
+  <h2>你想解決哪一個駕駛難題？</h2>
+  <p class="lead">先和組員討論最大的危險，再向老師報學號和場景。每個場景最多 3 組，先報先得。星號愈多，挑戰愈大，評分標準相同。</p>
   <div class="grid3" id="scs"></div>
+  <div class="move"><button class="btn" data-step="0">回看傳感器</button><button class="btn main" data-tab="ppt">下載範本及製作 PPT</button></div>
 </section>
 
 <!-- ============ 4 PPT ============ -->
 <section class="tab" id="ppt">
-  <h2>PPT 要求：一共 5 頁</h2>
+  <h2>你的 5 頁 PPT 要寫甚麼？</h2>
   <div class="grid2" style="margin-bottom:1.6rem">
-    <div class="px gold"><h3>先下載範本</h3><p style="margin:.4rem 0 .8rem">範本已經有 5 頁和句式，填好就可以。下載後開啟，按「啟用編輯」。</p>
+    <div class="px gold"><h3>先下載範本</h3><p style="margin:.4rem 0 .8rem">填上班別、學號、姓名和場景。二人組先決定誰負責第 1、2 頁，誰負責第 3、4 頁。</p>
       <a class="btn main" id="tpl" href="ppt-template.pptx" download="5A_學號_學號_場景.pptx">⬇ 下載 PPT 範本</a></div>
-    <div class="px"><h3>通用規定</h3><ul>
+    <div class="px"><h3>製作前先看</h3><ul>
       <li>檔名：<b>5A_學號_學號_場景</b>，例如 5A_31_32_雨夜行車</li>
       <li>字體 24 號或以上，每頁最多 5 行字</li>
-      <li>可以插入影片，但<b>影片不計分</b>。檔案最大 100 MB，超過 20 MB 要傳幾分鐘</li>
+      <li>檔案上限 100 MB。超過 20 MB 較費時，請預留交檔時間。影片不計分</li>
       <li>資料來源最少 1 個，課程網站也算</li>
       <li>可以用 AI 查資料，但要自己核對、用自己的話寫，並在第 5 頁註明</li></ul></div>
   </div>
-  <p class="lead">左邊是示範「大霧跟車」。示範場景不可以選，但可以參考寫法。</p>
+  <p class="lead">按頁碼看「大霧跟車」的寫法。這是示範，請用你選的場景完成報告。</p>
+  <div id="sampleNav" class="pills" role="group" aria-label="選擇 PPT 示範頁">
+    <button class="btn">1 場景</button><button class="btn">2 傳感器</button><button class="btn">3 互補</button><button class="btn">4 判斷與行動</button><button class="btn">5 總結</button>
+  </div>
   <div class="stack" id="pages">
     <div class="pg"><div class="mock"><h4>大霧跟車</h4><p>5A 班　31 陳小明、32 李小華</p><p><b>時間和地點：</b>早上 7 時，跨海大橋上</p><p><b>發生甚麼事：</b>橋上有大霧，前車突然減速。</p><p><b>最大的危險：</b>看不清前車，太遲剎車會撞上去。</p></div>
       <div><h3>第 1 頁　場景<span class="pt">10 分</span></h3><p class="m">2 人組由組員 A 負責</p><ul><li>班別、學號、姓名</li><li>時間和地點</li><li>發生甚麼事</li><li>最大的危險是甚麼，會有甚麼後果</li></ul><p class="lab">句式</p><p class="sent">最大的危險是＿＿，可能會＿＿。</p></div></div>
-    <div class="pg"><div class="mock"><h4>用哪兩種傳感器？</h4><div class="two"><div class="bx"><p><b>毫米波雷達</b></p><p>量度甚麼：前車的距離和接近速度</p><p>為甚麼適合：電波能穿過大霧</p></div><div class="bx y"><p><b>攝像頭</b></p><p>量度甚麼：路牌和行車線的影像</p><p>為甚麼適合：只有它認得路牌的文字</p></div></div></div>
+    <div class="pg"><div class="mock"><h4>用哪兩種傳感器？</h4><div class="two"><div class="bx"><p><b>毫米波雷達</b></p><p>量度甚麼：前車的距離和接近速度</p><p>為甚麼適合：較少受霧影響，能追蹤車距</p></div><div class="bx y"><p><b>攝像頭</b></p><p>量度甚麼：路牌和行車線的影像</p><p>為甚麼適合：能辨認霧中仍看得清的近處行車線</p></div></div></div>
       <div><h3>第 2 頁　傳感器<span class="pt">24 分</span></h3><p class="m">2 人組由組員 A 負責</p><ul><li>選 <b>2 種</b>傳感器，每種 12 分</li><li>每種寫：量度甚麼</li><li>每種寫：為甚麼適合<b>這個場景</b></li></ul><p class="lab">句式</p><p class="sent">我們用＿＿量度＿＿，因為在這個場景＿＿。</p><p class="m">「加速度計＋陀螺儀」合起來算 1 種。</p></div></div>
-    <div class="pg"><div class="mock"><h4>弱點和互補</h4><div class="bx y"><p><b>攝像頭的弱點：</b>大霧遮住視線，看不清遠處的前車。</p></div><p style="text-align:center;font-weight:900">↓ 由另一種補上</p><div class="bx"><p><b>毫米波雷達補上：</b>前車的距離和接近速度。因為電波能穿過大霧。</p></div></div>
+    <div class="pg"><div class="mock"><h4>弱點和互補</h4><div class="bx y"><p><b>攝像頭的弱點：</b>大霧遮住視線，看不清遠處的前車。</p></div><p style="text-align:center;font-weight:900">↓ 由另一種補上</p><div class="bx"><p><b>毫米波雷達補上：</b>前車的距離和接近速度。電波較少受霧影響。</p></div></div>
       <div><h3>第 3 頁　弱點和互補<span class="pt">16 分</span></h3><p class="m">2 人組由組員 B 負責</p><ul><li>哪一種傳感器在這裏會變差（不一定是第 2 頁選的）</li><li>這個場景為甚麼會令它變差</li><li>由哪一種補上，補上甚麼資料</li></ul><p class="lab">句式</p><p class="sent">＿＿在這裏會看不清，因為＿＿。＿＿可以補上＿＿。</p></div></div>
-    <div class="pg"><div class="mock"><h4>感知 → 決策 → 執行</h4><div class="three"><div class="bx"><p><b>感知</b></p><p>雷達量到前車愈來愈近</p></div><div class="bx y"><p><b>決策</b></p><p>如果少於安全距離，就要減速</p></div><div class="bx"><p><b>執行</b></p><p>剎車系統令車減速</p></div></div><p><b>放在哪一層：</b>終端（車上的電腦）</p><p><b>原因：</b>要即時剎車，不可以等網絡傳送。</p></div>
+    <div class="pg"><div class="mock"><h4>感知 → 決策 → 執行</h4><div class="three"><div class="bx"><p><b>感知</b></p><p>雷達量到<br>車距縮短</p></div><div class="bx y"><p><b>決策</b></p><p>如果車距太短<br>就下令減速</p></div><div class="bx"><p><b>執行</b></p><p>剎車系統<br>令車減速</p></div></div><p><b>放在哪一層：</b>終端（車上的電腦）</p><p><b>原因：</b>要即時剎車，不可以等網絡傳送。</p></div>
       <div><h3>第 4 頁　三步和層級<span class="pt">20 分</span></h3><p class="m">2 人組由組員 B 負責</p><ul><li>感知：哪種傳感器，量到甚麼</li><li>決策：要有「如果……就……」</li><li>執行：車做出甚麼動作</li><li>決策放在終端、邊緣還是雲端，為甚麼</li></ul><p class="lab">句式</p><p class="sent">如果＿＿，就要＿＿。決策放在＿＿，因為＿＿。</p></div></div>
-    <div class="pg"><div class="mock"><h4>總結和來源</h4><p><b>一句總結：</b>大霧中，雷達量距離，攝像頭認路牌，車上的電腦即時決定減速。</p><p><b>分工：</b>陳小明做第 1、2 頁；李小華做第 3、4 頁。</p><p><b>資料來源：</b>課程網站第 11 課</p><p><b>AI 使用：</b>沒有使用</p></div>
+    <div class="pg"><div class="mock"><h4>總結和來源</h4><p><b>一句總結：</b>大霧中，雷達補足影像缺少的車距資料，車上的電腦即時決定減速。</p><p><b>分工：</b>陳小明做第 1、2 頁；李小華做第 3、4 頁。</p><p><b>資料來源：</b>課程網站第 11 課</p><p><b>AI 使用：</b>沒有使用</p></div>
       <div><h3>第 5 頁　總結和來源<span class="pt">10 分</span></h3><p class="m">全組一起做。分數包括整份 PPT 的版面</p><ul><li>用一句話總結</li><li>分工（1 人組寫「全部由我完成」）</li><li>最少 1 個資料來源</li><li>有沒有用 AI，用來做甚麼</li></ul><p class="lab">句式</p><p class="sent">在＿＿，＿＿負責＿＿，＿＿負責＿＿，由＿＿決定＿＿。</p></div></div>
   </div>
-  <h2 style="margin-top:2.2rem">寫到甚麼程度才夠？</h2>
+  <details class="extra"><summary>這樣寫夠清楚嗎？比較兩種寫法</summary>
   <div class="scroll"><table><thead><tr><th>部分</th><th class="r">寫得不夠</th><th class="gr">寫得好</th></tr></thead><tbody>
     <tr><td><b>危險</b></td><td>很危險。</td><td>看不清前車，太遲剎車會撞上去。</td></tr>
-    <tr><td><b>傳感器</b></td><td>用雷達，因為很好用。</td><td>用毫米波雷達量度前車的距離，因為電波能穿過大霧。</td></tr>
+    <tr><td><b>傳感器</b></td><td>用雷達，因為很好用。</td><td>用毫米波雷達量度前車的距離，因為電波較少受霧影響。</td></tr>
     <tr><td><b>互補</b></td><td>攝像頭和雷達一起用。</td><td>大霧遮住攝像頭的視線，由雷達補上前車的距離。</td></tr>
-    <tr><td><b>決策</b></td><td>車會自己判斷。</td><td>如果和前車少於安全距離，就要減速。</td></tr>
+    <tr><td><b>決策</b></td><td>車會自己判斷。</td><td>如果車距小於安全距離，就要減速。</td></tr>
     <tr><td><b>執行</b></td><td>車會安全。</td><td>剎車系統令車減速。</td></tr>
     <tr><td><b>層級</b></td><td>放在終端。</td><td>放在終端，因為要即時剎車，不可以等網絡。</td></tr>
-  </tbody></table></div>
+  </tbody></table></div></details>
+  <div class="move"><button class="btn" data-tab="scene">回看場景</button><button class="btn main" data-tab="score">查看評分及交檔清單</button></div>
 </section>
 
 <!-- ============ 5 評分 ============ -->
@@ -257,7 +456,7 @@ html.light .q .btn.ok{color:#fff}
     <tr><th>個人分</th><th class="num">20</th><th>各人分開計</th></tr>
   </tbody></table></div>
   <div class="grid2" style="margin-top:1.4rem">
-    <div class="px gold"><h3>只用課堂時間，怎樣拿分？</h3><ul style="margin-top:.5rem"><li>先填好第 1 至 4 頁，這裏已佔 70 分。</li><li>每格寫一句完整的話，不用長文。</li><li>影片、動畫、特效、第 3 種傳感器都不會加分。</li><li>老師會問你負責的頁，所以要明白自己寫了甚麼。</li></ul></div>
+    <div class="px gold"><h3>匯報前，試着回答這三個問題</h3><ul style="margin-top:.5rem"><li>如果只用一種傳感器，會缺少甚麼資料？</li><li>甚麼情況下，車上的電腦要發出指令？</li><li>如果網絡突然中斷，你的方案還能運作嗎？</li></ul><p style="margin-top:.6rem">試着不看稿，用自己的話解釋你負責的部分。影片、特效及第三種傳感器不另加分。</p></div>
     <div class="px green"><h3>交檔前檢查</h3><ul class="chk" style="margin-top:.6rem">
       <li><label><input type="checkbox">第 1 頁有班別、學號、姓名</label></li>
       <li><label><input type="checkbox">2 種傳感器都寫了量度甚麼和原因</label></li>
@@ -267,8 +466,8 @@ html.light .q .btn.ok{color:#fff}
       <li><label><input type="checkbox">第 5 頁有資料來源</label></li>
       <li><label><input type="checkbox">每一格都已填寫，並按 Ctrl + S 儲存</label></li></ul></div>
   </div>
+  <div class="move"><button class="btn" data-tab="ppt">回看 PPT 要求</button><button class="btn main" data-tab="drop">交檔或取回 PPT</button></div>
 </section>
-
 <!-- ============ 6 交檔 ============ -->
 <section class="tab" id="drop">
   <div class="grid2">
@@ -310,44 +509,375 @@ const TPL_SIZE=47304;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- 分頁 ---------- */
 const TABS=['plan','review','scene','ppt','score','drop'];
-let tab='plan', card=0;
-function show(t,push){ if(!TABS.includes(t)) t='plan'; tab=t;
+let tab='plan',card=0,slide=0;
+const cards=$$('.rc'),samples=$$('#pages .pg');
+function show(t,push) {
+  if(!TABS.includes(t)) t='plan';
+  tab=t;
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id===t));
-  $$('nav .btn').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));
-  if(push) history.replaceState(null,'','#'+t); scrollTo(0,0); if(t==='drop') status(); }
+  $$('nav .btn').forEach(b=>b.setAttribute('aria-current',String(b.dataset.t===t)));
+  if(push) history.replaceState(null,'','#'+t);
+  scrollTo(0,0);
+  if(t==='drop') status();
+}
+function focusAt(el){
+  if(!el) return;
+  el.tabIndex=-1;
+  el.focus({preventScroll:true});
+}
+function moveTo(t){
+  show(t,true);
+  focusAt(t==='review'?cards[card].querySelector('h2'):$('#'+t+' h1, #'+t+' h2'));
+}
 $$('nav .btn').forEach(b=>b.onclick=()=>show(b.dataset.t,true));
+$$('[data-tab]').forEach(b=>b.onclick=()=>moveTo(b.dataset.tab));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-function setCard(i){ card=Math.max(0,Math.min(3,i)); $$('.rc').forEach((c,j)=>c.classList.toggle('on',j===card)); $$('#rp .btn:not(#pickB)').forEach((b,j)=>b.setAttribute('aria-pressed',j===card)); $('#pickBox').hidden=true; }
-$$('#rp .btn:not(#pickB)').forEach((b,i)=>b.onclick=()=>setCard(i));
+function setCard(i){
+  card=Math.max(0,Math.min(cards.length-1,i));
+  cards.forEach((c,j)=>c.classList.toggle('on',j===card));
+  $$('#rp .btn').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===card)));
+  $('#pickBox').hidden=true;
+}
+$$('[data-step]').forEach(b=>b.onclick=()=>{
+  setCard(+b.dataset.step);
+  if(tab!=='review')moveTo('review');
+  else {scrollTo(0,0);if(!b.closest('#rp'))focusAt(cards[card].querySelector('h2'))}
+});
 const NOS=[1,2,3,4,7,8,9,10,12,13,15,16,17,19,20,21,22,23,24,25,26,27,28]; let bag=[];
 function draw(){ if(!bag.length) bag=NOS.slice(); $('#pickN').textContent=bag.splice(Math.floor(Math.random()*bag.length),1)[0]; $('#pickBox').hidden=false; }
-$('#pickB').onclick=draw;
-addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey) return;
+function sample(i){
+  slide=i;
+  samples.forEach((s,j)=>s.hidden=j!==slide);
+  $$('#sampleNav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===slide)));
+}
+$$('#sampleNav button').forEach((b,i)=>b.onclick=()=>sample(i));
+sample(0);
+addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey) return;
   if((e.key==='r'||e.key==='R')&&tab==='review') return draw();
-  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
-  if(tab==='review'&&card+d>=0&&card+d<4){ setCard(card+d); scrollTo(0,0); return; }
-  const n=TABS.indexOf(tab)+d; if(n>=0&&n<TABS.length){ if(TABS[n]==='review') setCard(d>0?0:3); show(TABS[n],true); } });
-function toggle(id,cls,key){ const b=$(id), set=v=>{ document.documentElement.classList.toggle(cls,v); b.setAttribute('aria-pressed',v); store.set(key,v?'1':'0'); }; b.onclick=()=>set(!document.documentElement.classList.contains(cls)); set(store.get(key)==='1'); }
-toggle('#big','big','c12.big'); toggle('#light','light','c12.light');
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+  if(!d) return;
+  if(tab==='review'&&card+d>=0&&card+d<cards.length){setCard(card+d);scrollTo(0,0);return;}
+  if(tab==='ppt'&&slide+d>=0&&slide+d<samples.length){sample(slide+d);return;}
+  const n=TABS.indexOf(tab)+d;
+  if(n>=0&&n<TABS.length){
+    if(TABS[n]==='review') setCard(d>0?0:cards.length-1);
+    if(TABS[n]==='ppt') sample(d>0?0:samples.length-1);
+    show(TABS[n],true);
+  }
+});
+function toggle(id,cls,key,initial){
+  const b=$(id),set=v=>{document.documentElement.classList.toggle(cls,v);b.setAttribute('aria-pressed',String(v));b.textContent=cls==='light'?(v?'轉深色':'轉淺色'):(v?'標準字':'大字')};
+  b.onclick=()=>{const v=!document.documentElement.classList.contains(cls);set(v);store.set(key,v?'1':'0')};
+  const saved=store.get(key);set(saved===null?initial:saved==='1');
+}
+toggle('#big','big','c12.big',false);
+toggle('#light','light','c12.light',store.get('aipc.home.theme')!=='dark');
 
-/* ---------- 快問 ---------- */
-$$('.q').forEach(q=>{ const a=+q.dataset.a, w=q.querySelector('.why'); q.querySelectorAll('.btn').forEach((b,i)=>b.onclick=()=>{ if(i===a){ b.classList.add('ok'); w.textContent='✔ '+w.dataset.w; } else { b.classList.add('no'); w.textContent='再想一想。'; } }); });
+// The practice is a local, ungraded rehearsal. Revisiting a question keeps its feedback.
+const items=[
+  {story:'圖書館的送書機械人正慢慢靠近書架。光線太暗，攝像頭拍到的影像很模糊。',
+   ask:'它要量度自己和書架之間的距離，可以用甚麼？',
+   options:['環境光傳感器','超聲波傳感器','陀螺儀'],
+   correct:1,
+   feedback:['亮度可以解釋為何影像太暗，但不能告訴你書架有多遠。再找找能量距離的選項。','超聲波傳感器利用回音量度近處的距離，不靠室內燈光。','轉動資料可用來判斷有沒有轉彎，但沒有指出書架有多遠。']},
+  {story:'機械人量到自己愈來愈接近書架，於是準備停車。',
+   ask:'以下哪一句描述電腦作出的「決策」？',
+   options:['傳感器量到與書架的距離正在縮短。','馬達減慢轉動，車輪逐漸停下。','如果距離小於設定值，就發出停車指令。'],
+   correct:2,
+   feedback:['這是感知。它只說明量到甚麼，還未說明電腦按甚麼條件做決定。','這是執行。馬達已經在做動作，想想它之前收到甚麼指令。','這句話同時指出條件和指令。馬達收到指令後才執行。']},
+  {story:'一名學生突然走到機械人前面。此時圖書館的網絡中斷了。',
+   ask:'哪裏最適合判斷是否要立即停下？',
+   options:['機械人本身的電腦（終端）','管理這一層樓的電腦（邊緣）','統計全校借書資料的伺服器（雲端）'],
+   correct:0,
+   feedback:['機械人能直接用自己的傳感器資料作判斷，即使斷網也不用等回覆。','樓層電腦適合協調多部機械人，但斷網時，機械人未必能收到它的指令。','雲端適合處理大量記錄。這次要立即作決定，不能等網絡恢復。']}
+];
+let index=0;
+const answers=[],next=$('#quizNext'),back=$('#quizBack');
+function feedback(){
+  const item=items[index],selected=answers[index],correct=selected===item.correct;
+  $$('.answers button').forEach((b,j)=>{
+    b.classList.toggle('ok',correct&&j===selected);
+    b.classList.toggle('no',!correct&&j===selected);
+    b.setAttribute('aria-pressed',String(j===selected));
+    b.disabled=correct&&j!==selected;
+  });
+  const message=$('.reply');
+  message.className='reply '+(correct?'gr':'r');
+  message.textContent=selected===undefined?'':(correct?'答對了！':'再想想。')+item.feedback[selected];
+  next.disabled=!correct;
+}
+function question(focus){
+  const end=index===items.length;
+  $('#question').hidden=end;$('#complete').hidden=!end;
+  $('#count').textContent=end?'已完成 3 題':'第 '+(index+1)+' 題，共 3 題';
+  next.disabled=false;
+  next.textContent=end?'選報告場景':index===items.length-1?'完成練習':'下一題';
+  back.textContent=end?'再練一次':index===0?'回看例子':'上一題';
+  if(!end){
+    const item=items[index];
+    $('.story').textContent=item.story;
+    $('#question h3').textContent=item.ask;
+    const opts=$('.answers');opts.replaceChildren();
+    item.options.forEach((option,j)=>{
+      const b=document.createElement('button');
+      b.className='btn';b.textContent=option;
+      b.onclick=()=>{answers[index]=j;feedback()};
+      opts.append(b);
+    });
+    feedback();
+  }
+  if(focus){scrollTo(0,0);focusAt($(end?'#complete h3':'#question h3'))}
+}
+back.onclick=()=>{
+  if(index===0){setCard(1);moveTo('review');return;}
+  if(index===items.length){index=0;answers.length=0;}else index--;
+  question(true);
+};
+next.onclick=()=>{
+  if(index===items.length){moveTo('scene');return;}
+  if(answers[index]===items[index].correct){index++;question(true);}
+};
+question(false);
+// 同一段路只改變能見度，兩車、雷達標記及距離保持不變。
+function bridge(screen,fog) {
+  const ctx = screen.getContext('2d', {alpha:false});
+  if (!ctx) return;
+  const W=320, H=128, pi=Math.PI, round=Math.round, sin=Math.sin, cos=Math.cos;
+  const ink='#111535', white='#fffcec', light='#a8f7ff', cyan='#18d9fa', yellow='#ffdf4b';
+  const box=(x,y,w,h,color) => {ctx.fillStyle=color; ctx.fillRect(round(x),round(y),w,h)};
+  const dot=(x,y,color) => box(x,y,1,1,color);
+  function stroke(x,y,x2,y2,color,size=1) {
+    const n=Math.max(Math.abs(x-x2),Math.abs(y-y2),1);
+    for(let i=0;i<=n;i++) box(x+(x2-x)*i/n,y+(y2-y)*i/n,size,size,color);
+  }
+  function disk(x,y,r,c) {
+    for(let i=-r;i<=r;i++) {
+      const span=round(Math.sqrt(r*r-i*i));
+      box(x-span,y+i,2*span+1,1,c);
+    }
+  }
+  function sparkle(x,y,c) {
+    box(x-1,y,3,1,c); box(x,y-2,1,5,c);
+  }
+  function tile(points,c) {
+    const ys=points.map(p=>p[1]);
+    for(let y=Math.min(...ys);y<Math.max(...ys);y++) {
+      const xs=[];
+      for(let j=0;j<points.length;j++) {
+        const a=points[j],b=points[(j+1)%points.length];
+        if((a[1]>y)!==(b[1]>y)) xs.push(round(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1])));
+      }
+      xs.sort((a,b)=>a-b);
+      for(let k=0;k<xs.length;k+=2) box(xs[k],y,xs[k+1]-xs[k]+1,1,c);
+    }
+  }
+  function clouds(x,y,s,night) {
+    const hi=night?'#655eac':'#fffdf6',lo=night?'#3b408c':'#b7e0fc';
+    const shape=[[0,1,44,3],[4,-1,38,3],[9,-4,30,3],[13,-6,14,4],[16,-9,9,3],[29,-6,5,4],[-5,4,16,1],[18,4,32,1]];
+    for(const [dx,dy,w,h] of shape) box(x+dx*s,y+dy*s,w*s,h*s,hi);
+    for(const [dx,dy,w,h] of [[3,3,41,1],[6,2,31,1],[14,1,14,1],[18,0,5,1],[29,0,10,2],[33,-2,4,3],[41,4,12,1]]) box(x+dx*s,y+dy*s,w*s,h*s,lo);
+  }
+  function skyline(night,t,d) {
+    const sky=night?['#171550','#282172','#373390','#5549aa','#8762bc','#e584b1']:['#479afe','#55adff','#67c2ff','#81d5fc','#a5e9ff','#fff4c8'];
+    [0,11,24,36,48,62,80].forEach((y,i,levels)=>{if(i<6)box(0,y,W,levels[i+1]-y,sky[i])});
+    const sun=night?'#ffedaf':'#ffe36a';
+    disk(245,26,16,night?'#524991':'#a0e5ff'); disk(245,26,14,white); disk(245,26,13,sun);
+    if(night){
+      disk(239,21,11,sky[1]);
+      for(let i=0;i<42;i++){
+        const x=(i*79+13)%W,y=(i*i*3+i*11+17)%53;
+        if(Math.abs(x-245)<18 && y>7) continue;
+        dot(x,y,white);
+        if(sin(t*1.5+i*1.83)>.90)sparkle(x,y,white);
+      }
+    }else{
+      for(const yy of [29,33,36]) box(232,yy,27,1,'#fff7b4');
+      for(const [x,y] of [[20,16],[104,28],[165,10],[214,32],[279,11]]) sparkle(x,y,white);
+    }
+    for(const [x,y,s] of [[-29,34,2],[115,24,1],[182,45,1],[279,37,2],[30,52,1]]) {
+      clouds(((x+120+480-(t*.95+d*.014)*s%480)%480)-120,y,s,night);
+    }
+    for(const [xp,yp] of [[181,21],[190,17],[183,13]]) {
+      const x=xp+round(3*sin(t*.46)), y=yp+round(sin(t*.8));
+      const wing=sin(t*4+xp)>.25 ? 2:1;
+      stroke(x-3,y-wing,x,y,night?light:'#285eaa');stroke(x,y,x+3,y-wing,night?light:'#285eaa');
+    }
+    tile([[0,77],[0,49],[22,59],[46,44],[89,65],[116,50],[144,63],[166,57],[180,65],[211,49],[224,55],[247,42],[281,58],[320,43],[320,77]],night?'#564b9d':'#74bedf');
+    const dusk=night?'#453e93':'#88cbea';
+    for(let i=0;i<37;i++) {
+      const x=i*9-3,y=50+(i*33+i*i*13)%17;
+      box(x,y,8,79-y,dusk); box(x+2,y-2,4,3,dusk);
+    }
+    // The deck and antenna of the Macau Tower.
+    const shaft=night?'#b9b9ff':'#fff6e4',shade=night?'#5b5baa':'#6c91c9',edge=night?'#242258':'#33528c';
+    const tower=109;
+    ctx.save();ctx.translate(tower,0);
+    box(-1,7,2,29,edge); box(0,3,1,18,shaft);box(0,5,1,3,'#ff5166');box(0,12,1,3,'#ff5166');
+    box(-2,19,4,10,shade);box(-1,18,2,9,shaft);
+    tile([[-8,81],[-3,37],[3,37],[8,81]],edge);
+    tile([[-6,81],[-2,38],[2,38],[5,81]],shade);
+    tile([[-1,38],[1,38],[2,80],[-4,80]],shaft);
+    for(const [y,w,h,c] of [[26,5,2,edge],[27,4,2,shaft],[29,8,2,edge],[30,7,1,white],[31,8,3,shade],[32,8,1,night?yellow:light],[34,9,1,edge],[35,8,1,shaft],[36,6,2,edge],[37,5,1,night?'#fb73ad':'#ed515d'],[38,4,2,shade]]) box(-w,y,w*2+1,h,c);
+    if(night)sparkle(0,4,'#ff9293');
+    ctx.restore();
+    const buildings=[[0,39,14],[14,50,8],[21,34,15],[37,53,11],[48,44,13],[62,50,10],[73,39,13],[87,54,11],[118,58,6],[124,65,14],[145,55,8],[154,48,12],[251,55,14],[266,38,11],[278,44,12],[290,32,14],[305,48,16]];
+    buildings.forEach(([x,y,w],i)=>{
+      const face=(night?['#372f78','#584697','#282762']:['#4d88ca','#798ace','#4878ba'])[i%3];
+      const wall=night?'#1e1b59':'#365c9f';
+      box(x+2,y-3,w-5,4,wall);box(x,y,w,78-y,face);box(x+w-4,y,4,78-y,wall);
+      box(x,y,w-1,2,night?'#9293eb':'#f5dfcc');box(x,y,1,78-y,night?'#a480cd':light);
+      if(i%3===2) {box(x+5,y-7,1,5,wall);box(x+5,y-8,1,1,night?'#ff6e86':white)}
+      for(let yy=y+4;yy<76;yy+=5) for(let xx=x+2;xx<x+w-4;xx+=4) {
+        const a=(xx*3+yy*7)%9;
+        box(xx,yy,2,3,night?(a<3?'#ffdb70':a<5?'#80e4ff':'#343477'):(a<4?'#aff5ff':'#73bcf2'));
+      }
+    });
+    // Water, reflections, distant viaduct and suspension cables.
+    box(0,76,W,21,night?'#474ba0':'#36b7e5');box(0,81,W,16,night?'#292a77':'#1889cd');
+    for(let j=0;j<85;j++){
+      const y=76+j%14,x=(j*79+round(sin(t*1.9+j)*2))%W;
+      box(x,y,2+j%8,1,night?(j%4?'#5358b8':'#a898ed'):(j%4?'#66dff7':light));
+    }
+    for(let j=0;j<12;j++)box(240+7*sin(t+j*6.6),77+j,5+j%7,1,night?'#ffe499':white);
+    const deck=night?'#232255':'#315489',cables=night?'#fdb796':'#fffbdf';
+    for(let x=115;x<=327;x+=28)box(x,71,3,11,deck);
+    for(const x of [173,258]) {
+      box(x-2,42,5,42,deck); box(x-1,44,2,39,cables);box(x-3,47,7,2,deck);
+      box(x-2,41,5,1,'#ff6970');
+    }
+    for(let x=90;x<320;x++) {
+      const u=((x-88)%85)/85,y=46+round(19*4*u*(1-u));
+      if(x%6===0) box(x,y,1,70-y,cables);
+      box(x,y,1,2,cables);
+    }
+    box(87,69,233,4,deck);box(87,69,233,1,cables);
+    for(let x=90;x<W;x+=7)dot(x,70,night?yellow:light);
+  }
+  function road(night,d) {
+    const rail=night?'#6c74bb':'#b2d9f7', roadColor=night?'#27234f':'#425780';
+    box(0,88,W,2,ink);box(0,88,W,1,rail);
+    for(let x=-(round(d)%18);x<W;x+=18){box(x,88,3,9,ink);box(x,88,1,7,rail)}
+    box(0,95,W,3,night?'#656698':'#ccd7eb');box(0,98,W,30,roadColor);
+    box(0,97,W,2,ink);box(0,99,W,1,night?'#373568':'#6078a6');
+    box(0,101,W,1,night?'#d6b255':yellow);
+    for(let x=-(round(d)%48);x<W;x+=48){
+      box(x,118,26,2,night?'#9fa3d9':'#fff5dc');
+      box(x+12,112,11,1,night?'#393668':'#596993');
+      box(x-6,106,4,1,night?'#353360':'#33456b');
+    }
+    box(0,125,W,3,ink);box(0,124,W,1,rail);
+    for(let x=-(round(d)%32);x<W;x+=32) box(x,125,20,2,night?'#52499a':'#6477a9');
+  }
+  function wheel(x,d) {
+    disk(x,0,9,ink); disk(x,0,7,'#303759'); disk(x,0,5,'#a3c9e9'); disk(x,0,4,ink);
+    for(let i=0;i<5;i++){
+      const a=i*pi*.4+d/9;
+      stroke(x,0,x+round(cos(a)*4),round(sin(a)*4),'#d1e8fa',2);
+    }
+    box(x-1,-1,3,3,'#495eaa');
+  }
+  function car(t,d,v,night) {
+    const x=round(91+4*(1-v));
+    ctx.save(); ctx.translate(x,105);
+    box(-4,6,99,3,ink);box(4,9,81,1,ink);
+    if(night) {
+      tile([[89,-10],[128,-7],[142,1],[87,-3]],'#635a74');
+      box(88,-7,35,1,'#edcc88');
+    }
+    ctx.save();
+    if(v>.7 && sin(d*.12)>.73) ctx.translate(0,-1);
+    const red='#ff4151',shadow='#ac1742', peach='#ff9b80', pink='#fb7081';
+    // Rear fin, roof and windows, outlined at sprite scale.
+    box(3,-27,16,4,ink);box(5,-26,12,1,red);
+    tile([[1,-2],[1,-17],[12,-22],[24,-36],[56,-36],[75,-21],[89,-18],[94,-12],[94,-3],[88,2],[5,2]],ink);
+    tile([[3,-3],[3,-16],[14,-21],[25,-34],[56,-34],[73,-20],[88,-16],[92,-11],[91,-4],[86,0],[5,0]],red);
+    box(25,-34,31,2,peach);
+    tile([[12,-19],[25,-33],[55,-33],[72,-19]],ink);
+    tile([[19,-21],[27,-31],[35,-31],[35,-21]],'#378ac1');
+    tile([[22,-22],[29,-30],[33,-30],[26,-22]],light);
+    tile([[40,-21],[40,-31],[54,-31],[66,-21]],'#44b5e3');
+    tile([[52,-31],[55,-30],[65,-21],[61,-21]],light);
+    tile([[49,-31],[50,-31],[58,-21],[56,-21]],white);
+    // Smiling dashboard mascot looking towards the lights.
+    box(39,-30,13,11,ink);box(40,-29,11,9,cyan);
+    box(42,-27,2,2,ink);box(48,-27,2,2,ink);box(44,-23,4,1,ink);dot(43,-24,ink);dot(48,-24,ink);
+    box(56,-23,7,3,ink);box(59,-22,7,2,red);
+    // Roof lidar, moving scan and reflections.
+    box(33,-39,16,4,ink);box(35,-42,12,5,ink);box(36,-41,10,2,light);
+    box(37+round(3+3*sin(t*4)),-41,3,2,white);box(35,-38,12,1,cyan);
+    for(let i=0;i<3;i++){
+      const r=6+i*4;
+      for(let k=-r;k<=r;k++){
+        const y=round(-43-Math.sqrt(2*r*r-k*k)*.85);
+        const pulse=i===Math.floor(t*2.5)%4;
+        dot(41+k,y,night?ink:'#1b477d');
+        dot(41+k,y-1,pulse?yellow:night?cyan:white);
+        dot(41+k,y-2,night?'#29347c':'#225e99');
+      }
+    }
+    box(5,-18,74,2,peach);box(13,-16,70,2,pink);
+    box(37,-18,1,16,shadow);box(67,-18,1,15,shadow);
+    box(40,-15,6,2,ink);box(29,-15,5,2,ink);
+    box(3,-8,89,7,shadow);box(2,-2,88,3,ink);
+    box(27,-5,36,2,peach);box(33,-8,29,2,red);
+    box(1,-16,12,7,ink);box(2,-15,9,4,v<.45?'#ffcc46':'#e11840');box(2,-14,6,1,white);
+    box(81,-15,10,6,ink);box(82,-14,8,3,white);box(85,-12,6,2,yellow);
+    box(87,-7,7,3,ink);box(1,-6,7,3,'#f8c2ab');
+    for(const axle of [19,73]){
+      disk(axle,0,11,ink);box(axle-4,-12,9,1,peach);
+    }
+    ctx.restore();
+    wheel(19,d);wheel(73,d);
+    for(let i=0;i<3;i++) {
+      const r=5+((t*9+i*5)%15);
+      for(let k=-5;k<=5;k++) box(93+r-k*k*.12,-11+k,1,1,night?light:cyan);
+    }
+    ctx.restore();
+  }
 
-/* ---------- 天氣對照（內容同第 11 課傳感器實驗室） ---------- */
-const WXN=['晴天','黑夜','大雨大霧','逆光','隧道'], M={ok:['✔','gr'],mid:['△','g'],bad:['✘','r']};
-const WX=[['攝像頭',['ok','看得清'],['mid','靠車頭燈'],['bad','視線被遮住'],['bad','太陽直射'],['ok','有燈光']],
-['毫米波雷達',['ok','正常'],['ok','不靠光'],['ok','穿過雨霧'],['ok','不靠光'],['ok','正常']],
-['LiDAR',['ok','正常'],['ok','不靠光'],['mid','激光被散射'],['ok','大致正常'],['ok','正常']],
-['超聲波',['ok','正常'],['ok','不靠光'],['mid','讀數不穩'],['ok','不靠光'],['ok','正常']],
-['衛星定位',['ok','正常'],['ok','不受影響'],['ok','大致正常'],['ok','不受影響'],['bad','收不到訊號']]];
-const WS=['晴天：各種傳感器都正常。但是攝像頭難直接量距離，仍要雷達補上。','黑夜：攝像頭只靠車頭燈，看得較差。雷達和 LiDAR 不靠光，可以補上距離。','大雨大霧：攝像頭看不清。毫米波雷達的電波能穿過雨霧，補上前車的距離和速度。','逆光：太陽直射，攝像頭短暫看不見。毫米波雷達補上前車的距離，但它看不到燈色。','隧道：衛星定位收不到訊號。用加速度計＋陀螺儀，由入口開始推算位置。'];
-$('#wxb').innerHTML=WXN.map(n=>`<button class="btn">${n}</button>`).join('');
-$('#wxt').innerHTML='<thead><tr><th>傳感器</th>'+WXN.map(n=>`<th>${n}</th>`).join('')+'</tr></thead><tbody>'+WX.map(r=>`<tr><td><b>${r[0]}</b></td>`+r.slice(1).map(c=>`<td><b class="${M[c[0]][1]}">${M[c[0]][0]}</b>${c[1]}</td>`).join('')+'</tr>').join('')+'</tbody>';
-function wx(i){ $$('#wxb .btn').forEach((b,j)=>b.setAttribute('aria-pressed',j===i)); $$('#wxt tr').forEach(r=>Array.from(r.children).forEach((c,j)=>c.classList.toggle('k',j===i+1))); $('#wxs').textContent=WS[i]; }
-$$('#wxb .btn').forEach((b,i)=>b.onclick=()=>wx(i)); wx(2);
-
+  skyline(false,0,0);
+  road(false,0);
+  // A blue van in front, viewed from the side.
+  ctx.save();ctx.translate(209,105);
+  box(-2,6,87,3,ink);
+  box(0,-37,56,39,ink);box(2,-35,52,33,'#2276d6');
+  box(3,-34,50,3,light);box(2,-11,52,4,white);
+  tile([[54,-27],[71,-27],[79,-12],[85,-10],[85,1],[54,1]],ink);
+  tile([[56,-25],[70,-25],[77,-10],[83,-8],[83,-1],[56,-1]],'#2e87eb');
+  tile([[58,-23],[68,-23],[73,-13],[58,-13]],'#152753');
+  tile([[60,-22],[67,-22],[70,-15],[60,-15]],light);
+  box(0,-15,6,8,'#a52752');box(0,-14,4,5,'#ff6b77');
+  box(78,-9,6,4,yellow);box(57,-11,6,2,ink);box(8,-28,18,2,white);
+  box(8,-24,12,2,white);wheel(17,0);wheel(66,0);ctx.restore();
+  if(fog) {
+    for(let j=0;j<12;j++){
+      ctx.globalAlpha=.44+j*.035;
+      box(j*27,0,27,H,'#e3edf5');
+    }
+    ctx.globalAlpha=.36;
+    for(let i=0;i<24;i++)box(i*59%316-10,9+i*31%97,33+i*17%80,i%3+1,white);
+    ctx.globalAlpha=1;
+  }
+  ctx.save();ctx.translate(-69,0);car(0,0,0,false);ctx.restore();
+  // The two arrowheads show the same measured gap in both views.
+  box(122,95,85,3,ink);box(123,96,83,1,yellow);
+  for(let i=0;i<5;i++){
+    box(122+i,95-i,2,3+i*2,ink);box(205-i,95-i,2,3+i*2,ink);
+  }
+}
+function weather(i) {
+  $$('#visibility button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const screen=$('#review canvas');
+  bridge(screen,i===1);
+  const caption=i===1?'大霧令影像模糊，雷達仍能量度車距。':'攝像頭拍到貨車的外形和顏色，雷達量度車距。';
+  $('#observe').textContent=caption;
+  screen.setAttribute('aria-label',i===1?'大霧中前車輪廓模糊，雙箭頭標示兩車間距。':'晴天可以看清藍色貨車，雙箭頭標示兩車間距。');
+}
+bridge($('#plan canvas'),false);
+$$('#visibility button').forEach((b,i)=>b.onclick=()=>weather(i));
+weather(0);
 /* ---------- 場景 ---------- */
 const car=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="12" width="64" height="16" fill="${c}"/><rect x="12" y="0" width="36" height="13" fill="${c}"/><rect x="16" y="3" width="13" height="9" fill="#BFE9FF"/><rect x="32" y="3" width="13" height="9" fill="#BFE9FF"/><rect x="8" y="24" width="14" height="10" fill="#0A0826"/><rect x="42" y="24" width="14" height="10" fill="#0A0826"/><rect x="60" y="15" width="6" height="5" fill="#FFD23F"/></g>`;
 const road='<rect y="104" width="320" height="46" fill="#3A3766"/><g fill="#F6F4FF"><rect x="10" y="125" width="34" height="4"/><rect x="80" y="125" width="34" height="4"/><rect x="150" y="125" width="34" height="4"/><rect x="220" y="125" width="34" height="4"/><rect x="290" y="125" width="30" height="4"/></g>';
