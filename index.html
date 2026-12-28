@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>高二電腦｜信息系統任務地圖</title>
-<meta name="description" content="高二信息系統課堂入口，查看練習進度、補做安排及智能駕駛小測報告。">
+<meta name="description" content="高二信息系統課堂入口，預覽各課動畫、查看課程大綱及進入課堂。">
 <script>
 try {
   if (localStorage.getItem('aipc.home.theme') === 'dark') document.documentElement.dataset.mode = 'dark';
@@ -100,8 +100,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 h2 {font-size:var(--text-xl)}
 .info {min-width:0}
 .note,.progress {font-size:var(--text-md);color:var(--color-muted);margin-top:var(--space-2xs)}
-.progress span,.deadline,kbd {display:inline-block;white-space:nowrap}
-kbd {font:inherit;font-weight:700}
+.progress span,.deadline {display:inline-block;white-space:nowrap}
 .progress:empty {display:none}
 .note strong {color:var(--color-ink-2)}
 .enter {min-width:6rem;text-decoration:none;font-size:var(--text-lg)}
@@ -144,16 +143,15 @@ kbd {font:inherit;font-weight:700}
 .playback svg {fill:currentColor;shape-rendering:crispEdges}
 .playback:focus-visible {outline-color:var(--control);box-shadow:0 0 0 4px var(--color-glint)}
 .playback[data-paused="true"] .pause-symbol,.playback[data-paused="false"] .play-symbol {display:none}
-.resources {margin-top:var(--space-lg); font-size:var(--text-md)}
+.resources {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; column-gap:var(--space-md); margin-top:var(--space-lg); font-size:var(--text-md)}
 summary {width:fit-content; min-height:44px; gap:var(--space-sm); font-size:var(--text-lg); font-weight:700; list-style:none}
 summary::-webkit-details-marker {display:none}
 summary .icon {color:var(--color-accent)}
 details[open] summary .vertical {display:none}
 .body {padding:var(--space-xs) 0 var(--space-md) var(--space-xl); color:var(--color-ink-2); max-width:50rem}
-.body p+p, .body div+div, .body p+div {margin-top:var(--space-xs)}
+.body p+p, .body div+div {margin-top:var(--space-xs)}
 h3 {font-size:var(--text-md)}
 .body div {display:grid; grid-template-columns:14rem minmax(0,1fr); gap:var(--space-sm)}
-footer {display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); margin-top:var(--space-md); padding-top:var(--space-sm); border-top:1px solid var(--color-rule); font-size:var(--text-md); color:var(--color-muted)}
 .school {min-height:44px; color:var(--color-accent); text-underline-offset:4px; white-space:nowrap}
 
 @media(hover:hover) {
@@ -207,10 +205,9 @@ summary:active,.school:active {background:var(--color-paper-3)}
   .lesson:not(.featured) .info {grid-column:2}
   .sprite {width:40px;height:40px;grid-row:1 / 3}
   .lesson:not(.featured) .enter {min-width:3.5rem;grid-column:3;grid-row:1 / 3;padding-inline:var(--space-xs);font-size:var(--text-md)}
-  .resources {margin-top:var(--space-sm)}
+  .resources {grid-template-columns:minmax(0,1fr); justify-items:start; margin-top:var(--space-sm)}
   .body {padding-left:0}
   .body div {grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
-  footer {flex-wrap:wrap;gap:var(--space-2xs)}
 }
 @media(max-width:25rem) {
   :root {--gutter:var(--space-sm)}
@@ -338,16 +335,6 @@ summary:active,.school:active {background:var(--color-paper-3)}
     </article>
     <section class="resources" aria-label="課程資料">
       <details>
-        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg>補做及交卷須知</summary>
-        <div class="body">
-          <p>缺課可於 2027 年 2 月 1 日（台灣時間）前補做，<strong>總分扣 50 分</strong>。</p>
-          <p>第 8 課直接進入作答。第 9 課等老師結束堂課後，按「開始補做」。</p>
-          <p><strong>第 12 課小測報告不設補測。</strong></p>
-          <p>如需交截圖，請在最後一頁的堂課或成績卡按 <kbd>Win + Shift + S</kbd> 截圖。</p>
-          <p>答案會先存在本機。換電腦、換瀏覽器或使用無痕模式，都會看不到之前的紀錄。</p>
-        </div>
-      </details>
-      <details>
         <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg>課程大綱及大測範圍</summary>
         <div class="body">
           <div><h3>單元六 綜合專題</h3><p>第 12 課重溫要點、PPT 要求、評分表及交檔。</p></div>
@@ -360,12 +347,9 @@ summary:active,.school:active {background:var(--color-paper-3)}
           <div><h3>大測</h3><p>第 12 週（12 月 1 日），範圍包括小測內容和單元四。</p></div>
         </div>
       </details>
+      <a class="school" href="https://school-file.com/classwork" target="_blank" rel="noopener">老師的堂課網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
     </section>
   </main>
-  <footer>
-    <p>5A 至 5E　請用原來的電腦和瀏覽器查看進度。</p>
-    <a class="school" href="https://school-file.com/classwork" target="_blank" rel="noopener">老師的堂課網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
-  </footer>
 </div>
 <script>
 (() => {
