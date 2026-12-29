@@ -1233,6 +1233,10 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 .gC .ok{border-color:#43B7A0}.gC .ok b{color:#5FD3BB}.gC .no{border-color:#D9705A}.gC .no b{color:#FF9385}.gC .wait{border-color:#EFB440}.gC .wait b{color:#EFB440}#gW{margin:9px 0 0;font-size:18px;line-height:1.4;min-height:25px}
 .gR{gap:10px}.gR .gK{padding:7px 18px}.gR .gK h3{margin:0 0 1px}.gR .gK .body{line-height:1.42}.gR .gB{top:8px}.gPn{padding:8px 16px}.gPn h3{margin:0 0 5px;font-size:18px}.gC>div{padding:3px 12px}#gW{margin:6px 0 0;min-height:24px}
 .brB{grid-template-columns:.8fr 1.25fr 1.1fr}.brB .px{justify-content:center}
+/* 3-7：四項要求集中在一個面板，以細線分隔 */
+.fmt1{flex:1;min-height:0;margin-bottom:12px;padding:6px 34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:.85fr 1fr}
+.fmt1>div{padding:16px 0 12px;display:flex;flex-direction:column;gap:10px;min-width:0}.fmt1>.q1,.fmt1>.q3{padding-right:32px;border-right:2px solid var(--line)}.fmt1>.q2,.fmt1>.q4{padding-left:32px}.fmt1>.q1,.fmt1>.q2{border-bottom:2px solid var(--line)}
+.fmt1 h3{margin:0;font-size:29px;color:var(--npu)}.fmt1 .fname{margin:0}
 </style>
 </head>
 <body>
@@ -1400,11 +1404,11 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 
   <section class="slide" data-id="format" data-name="報告要求及安排" data-stage="3">
     <h2 class="t"><span class="lvl acc">3-7</span>報告要求及安排</h2>
-    <div class="two12 format12">
-      <div class="px npu"><h3>分工</h3><ul class="bl"><li>由組員<b class="n">自行分工</b></li><li>在第 5 頁寫明誰做了甚麼</li><li>一人組完成全部 5 頁</li></ul></div>
-      <div class="px gold"><h3>檔名</h3><p class="fname">班別_學號_學號_場景</p><ul class="bl"><li>例：5A_2_4_雨夜行車</li><li>一人組只寫自己的學號</li></ul></div>
-      <div class="px"><h3>格式</h3><ul class="bl"><li>字體至少 <b class="g">24 號</b></li><li>每頁最多 <b class="g">5 行</b></li><li>影片不計分</li><li>檔案上限 100 MB，超過 20 MB 上載較慢</li></ul></div>
-      <div class="px red"><h3>使用 AI</h3><ul class="bl"><li>可以用來查資料</li><li>要自行核對內容</li><li>用自己的話寫</li><li>在第 5 頁列明用途</li></ul></div>
+    <div class="px npu fmt1">
+      <div class="q1"><h3>分工</h3><ul class="bl"><li>由組員<b class="n">自行分工</b></li><li>在第 5 頁寫明誰做了甚麼</li><li>一人組完成全部 5 頁</li></ul></div>
+      <div class="q2"><h3>檔名</h3><p class="fname">班別_學號_學號_場景</p><ul class="bl"><li>例：5A_2_4_雨夜行車</li><li>一人組只寫自己的學號</li></ul></div>
+      <div class="q3"><h3>格式</h3><ul class="bl"><li>字體至少 <b class="g">24 號</b></li><li>每頁最多 <b class="g">5 行</b></li><li>不要求加入影片</li><li>檔案上限 100 MB，超過 20 MB 上載較慢</li></ul></div>
+      <div class="q4"><h3>使用 AI</h3><ul class="bl"><li>可以用來查資料</li><li>要自行核對內容</li><li>用自己的話寫</li><li>在第 5 頁列明用途</li></ul></div>
     </div>
   </section>
 
