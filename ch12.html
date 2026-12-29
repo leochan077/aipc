@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gOacPP+dnEQ8h3VToXRDZH0YnTqND+3Qq19UbNVgbyA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gpnwdo4M/FQ+JYbbtTjpY+AAM4nG7cmoQeenY+HDbMo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1102,6 +1102,11 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .tok{display:flex;gap:6px;flex-wrap:wrap}.tok i{font-style:normal;font-weight:800;background:var(--npu);color:#0A0826;padding:2px 9px;border:3px solid #0A0826}
 .iso .pl{transition:opacity .5s}.iso .pl.dim{opacity:.2}.iso .t:not(h2){opacity:0;transition:opacity .5s}.iso .t.show{opacity:1}.iso polygon.t.show{opacity:.45}.iso .fog2{transition:opacity .6s}
 .hubc .seg .btn{font-size:18px;padding:8px 13px}
+.labR .sninfo{flex:1;display:flex;flex-direction:column;gap:12px}.snph{display:grid;grid-template-columns:186px 1fr;gap:16px;align-items:start}.snph h3{margin:0 0 4px!important;line-height:1.25}
+#labPh{display:block;padding:0;border:4px solid var(--line);background:#fff;cursor:zoom-in;font:inherit}#labPh:hover{border-color:var(--gold)}#labPh:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#labPh img{display:block;width:178px;height:158px;object-fit:contain}#labPh span{display:block;font-size:15px;font-weight:700;background:var(--line);color:#fff;padding:3px 0}
+.snex{margin:0 0 6px;font-size:17px;line-height:1.35;color:var(--mute)}.snlk{margin:0;font-size:19px;line-height:1.45}
+.wxcap{position:absolute;left:12px;bottom:12px;margin:0;font-size:20px;font-weight:700;background:#0C0A2AEE;border:3px solid currentColor;padding:6px 14px;z-index:2}.wxcap.ok{color:var(--green)}.wxcap.mid{color:var(--gold)}.wxcap.bad{color:#FF8A96}.wxcap[hidden]{display:none}
+.labR .snph h3{font-size:26px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1130,12 +1135,11 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 
   <section class="slide" data-id="lab" data-name="傳感器" data-stage="1" data-intro="1" data-steps="5" data-open="0">
     <div class="intro"><span class="stg">STAGE 1</span><h2>複習：車怎樣看路和行動？</h2><div class="mission"><span class="lab">MISSION</span><p>先重溫報告要用的知識。考試前再到「溫習站」，溫習第 8 至 11 課。</p></div><ol class="route"><li data-n="1">傳感器</li><li class="arrow">▶</li><li data-n="2">互補</li><li class="arrow">▶</li><li data-n="3">感知決策執行</li><li class="arrow">▶</li><li data-n="4">三層分工</li><li class="arrow">▶</li><li data-n="5">大霧示範</li><li class="arrow">▶</li><li data-n="6">練習</li></ol><p class="press">PRESS <span class="ar">→</span> START</p></div>
-    <h2 class="t"><span class="lvl">1-1</span>六種傳感器：各自量度甚麼？<span class="aiNote">拖動畫面可以轉動角度</span><button class="btn sm" id="labPh">看實物相片</button></h2>
+    <h2 class="t"><span class="lvl">1-1</span>六種傳感器：各自量度甚麼？<span class="aiNote">拖動畫面可以轉動角度</span></h2>
     <div class="seg sntabs" id="labS"></div>
     <div class="row grow">
-      <div class="col labL"><div class="g3 lab3"><canvas class="g3c" id="cvLab"></canvas><canvas class="g3o" id="ovLab"></canvas></div><div class="seg wxb" id="labW"></div></div>
-      <div class="col grow labR"><div class="px gold sninfo"><h3 id="labName"></h3><p class="body" id="labHow"></p><div class="cpro"><p><b class="ok">強項</b><span id="labGood"></span></p><p><b class="no">弱點</b><span id="labBad"></span></p></div></div>
-      <div class="px wxnow" id="labNow" aria-live="polite"></div></div>
+      <div class="col labL"><div class="g3 lab3"><canvas class="g3c" id="cvLab"></canvas><canvas class="g3o" id="ovLab"></canvas><p id="labNow" class="wxcap" aria-live="polite" hidden></p></div><div class="seg wxb" id="labW"></div></div>
+      <div class="col grow labR"><div class="px gold sninfo"><div class="snph"><button id="labPh"><img id="labImg" alt=""><span>按相片放大</span></button><div><h3 id="labName"></h3><p class="snex" id="labEx"></p><p class="snlk" id="labLk"></p></div></div><p class="body" id="labHow"></p><div class="cpro"><p><b class="ok">強項</b><span id="labGood"></span></p><p><b class="no">弱點</b><span id="labBad"></span></p></div></div></div>
     </div>
   </section>
 
@@ -1950,10 +1954,12 @@ const quizNext=()=>{if(ans[qi]===Q[qi].c&&qi<2){qi++;quiz();return true}return f
 /* ---------- 3D 傳感器 ---------- */
 $('#labS').innerHTML=D3.KEYS.map((k,i)=>`<button class="btn" data-v="${k}"><i>${i+1}</i>${D3.LAB[k].name}</button>`).join('');
 $('#labW').innerHTML=Object.keys(D3.WXN).map(w=>`<button class="btn" data-v="${w}">${D3.WXN[w]}</button>`).join('');
+const LOOK=['綠色板中央的黑點是鏡頭，白色排線連接電腦。','這是雷達的電路板，不是裝入車身後的樣子。','三部裝置的外圍都有一圈深色環帶。','兩個圓筒：一個發出聲波，一個接收回聲。','手提接收器，接收元件藏在機身內。','板中央的黑色晶片，同時包含兩種傳感器。'];
 function labShow(k){const st=D3.lab();if(k!==undefined)st.s=D3.KEYS[Math.max(0,k)];const s=st.s,w=st.w,o=D3.LAB[s],q=D3.WX[w][s];
  $$('#labS .btn').forEach(b=>b.classList.toggle('on',b.dataset.v===s));$$('#labW .btn').forEach(b=>b.classList.toggle('on',b.dataset.v===w));
  $('#labName').textContent=o.name;$('#labHow').textContent=o.how;$('#labGood').textContent=o.good;$('#labBad').textContent=o.bad;
- $('#labNow').innerHTML=`<p class="wxwhy ${q[0]}"><b>${D3.WXN[w]}</b>　${D3.MK[q[0]]} ${q[1]}</p><div class="wxchips">${D3.KEYS.map(x=>`<span class="${D3.WX[w][x][0]}${x===s?' cur':''}">${D3.MK[D3.WX[w][x][0]]} ${D3.LAB[x].name}</span>`).join('')}</div>`}
+ const pi=D3.KEYS.indexOf(s),p=PH[pi];$('#labImg').src=p.img;$('#labPh').setAttribute('aria-label','放大'+o.name+'的實物相片');$('#labEx').textContent='實物：'+p.example;$('#labLk').textContent=LOOK[pi];
+ const c=$('#labNow');c.hidden=w==='sun';c.className='wxcap '+q[0];c.textContent=D3.WXN[w]+'　'+D3.MK[q[0]]+' '+q[1]}
 $$('#labS .btn').forEach((b,i)=>b.onclick=()=>{step=off(S[cur])+i;draw()});
 $$('#labW .btn').forEach(b=>b.onclick=()=>{D3.lab().w=b.dataset.v;labShow()});
 
