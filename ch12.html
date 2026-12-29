@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PQwChs3hOg/P46/I8wLlt86AuulNnkqLLRR6KR1eAw4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OciqfdU9p7iiKcyl88JUd9hByAqjWeUqnjSeIUVvcWM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1108,6 +1108,10 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .wxcap{position:absolute;left:12px;bottom:12px;margin:0;font-size:20px;font-weight:700;background:#0C0A2AEE;border:3px solid currentColor;padding:6px 14px;z-index:2}.wxcap.ok{color:var(--green)}.wxcap.mid{color:var(--gold)}.wxcap.bad{color:#FF8A96}.wxcap[hidden]{display:none}
 .labR .snph h3{font-size:26px;white-space:nowrap}
 .route{flex-wrap:nowrap;gap:9px;width:100%}.route li:not(.arrow){flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;font-size:23px;line-height:1.35;padding:14px 4px 12px}.route li:not(.arrow)::before{margin:0;font-size:15px}.route li.arrow{flex:none}
+/* 1-6 練習：左邊大畫面，右邊選項撐滿高度 */
+[data-id=quiz] .qL{width:600px;flex:none;gap:14px}[data-id=quiz] .g3.bot3{width:600px;height:auto;flex:1}[data-id=quiz] .qL .px{padding:12px 18px}[data-id=quiz] .qL .body{font-size:23px;line-height:1.5}
+#quizBox{gap:14px}#quizBox .lead{line-height:1.4;margin:0}#quizBox .opts{flex:1;min-height:0;grid-auto-rows:1fr;gap:14px}#quizBox .opts .btn{display:flex;align-items:center;font-size:24px;padding:8px 18px}#quizBox .opts .btn b{font-size:18px;margin-right:16px;flex:none}#quizBox .fb{font-size:22px;padding:10px 16px}#quizBox .small{margin:0;font-size:18px}
+[data-id=quiz] .row{margin-bottom:10px}#qS,#quizBox .fb{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -1817,7 +1821,7 @@ SCN.Fog=new G3('Fog',(S,dt)=>{const s=S.st;s.f=still?s.to||0:mix(s.f||0,s.to||0,
  const far=z-2.3;S.fan(0,2.2,0,.075,far,'#3BE08F',{a:.34,glow:true,y:.08});for(let i=0;i<4;i++){const r=((S.t*7+i*far/4)%far);for(let j=-3;j<=3;j++)S.dot([j*.024*r,.6,2.2+r],'#3BE08F',4)}
 },(S,o)=>{const s=S.st,p=s.p||0,z=5.4+15*(30-6*p*p)/30;s.f<.5?oBox(S,o,corners(0,.6,z+3.1,2.6,3,6.2),'#FFD23F','攝像頭：藍色貨車'):tag(S,o,[0,3.7,z],'攝像頭：看不清','#FF4D5E');tag(S,o,[-.4,.1,2.2+(z-2.3)*.42],'雷達：'+(30-Math.round(6*p*p))+' 米','#3BE08F',34)});
 /* 1-6 圖書機械人 */
-SCN.Bot=new G3('Bot',S=>{const q=S.st.q||0,ap=q===1&&!still?(S.t*.35)%1.4:0,x=q===1?-1.9+Math.min(1,ap)*1.5:q===2?-1.6:-1;S.st.x=x;orbit(S,sway(S,-.42,.3,.12),8.6,3.3,[.5,1.15,0],38);S.sky=NIGHT;S.fog=null;S.amb=q===0?.5:1;
+SCN.Bot=new G3('Bot',S=>{const q=S.st.q||0,ap=q===1&&!still?(S.t*.35)%1.4:0,x=q===1?-1.9+Math.min(1,ap)*1.5:q===2?-1.6:-1;S.st.x=x;orbit(S,sway(S,-.42,.3,.12),8.1,3.1,[.35,1.3,0],38);S.sky=NIGHT;S.fog=null;S.amb=q===0?.5:1;
  S.rect(-14,-8,14,8,'#5a4a78');for(let k=-14;k<14;k+=1.4)S.rect(k,-8,k+.05,8,'#483b64',{y:.03});S.box(0,0,4.4,28,5,.2,'#6d68ab');
  const cols=['#FF4D5E','#FFD23F','#38BDF8','#3BE08F','#A78BFA'];
  const shelf=(sx,sz,ry)=>{const c=Math.cos(ry),s=Math.sin(ry),P=(a,b)=>[sx+a*c+b*s,sz-a*s+b*c];const B=(a,y,b,w,h,d,co)=>{const p=P(a,b);S.box(p[0],y,p[1],w,h,d,co,{ry})};B(0,0,.3,3,3.1,.08,'#5b3b22');for(const a of [-1.5,1.5])B(a,0,0,.12,3.1,.7,'#8a5a34');for(let j=0;j<4;j++){B(0,j*1,0,3,.1,.7,'#8a5a34');if(j<3)for(let i=0;i<11;i++)B(-1.3+i*.26,j+.1,-.05,.2,.55+((i*7+j*3)%4)*.08,.45,cols[(i*3+j)%5])}};
@@ -1962,16 +1966,16 @@ const fogNext=()=>{if(anim)return true;if(fogAt===0)weather(1);else if(fogAt===1
 /* ---------- quiz ---------- */
 const Q=[
  {s:'機械人駛近書架，光線不足，攝像頭拍到的影像模糊。',q:'哪種傳感器能量度機械人與書架之間的距離？',o:['用環境光傳感器，量度書架附近的亮度。','用超聲波傳感器，接收書架反射的聲波。','用陀螺儀，量度機械人轉動的角速度。'],c:1,
-  f:['環境光傳感器量度光暗。這次需要的是距離，哪個選項能量度距離？','超聲波利用回聲測距，補足影像模糊時欠缺的距離資料。這就是互補。','陀螺儀量度轉動。即使知道機械人轉了彎，仍不知道書架有多遠。']},
- {s:'機械人量到與書架的距離逐漸縮短。系統要判斷是否需要停車。',q:'以下哪一句描述電腦作出的「決策」？',o:['傳感器量到與書架的距離正在縮短。','馬達減慢轉動，車輪逐漸停下。','如果距離小於設定值，就發出停車指令。'],c:2,
-  f:['這是感知，只說明量到甚麼。電腦按甚麼條件做決定？','這是執行，馬達已經減速。哪一句說明在甚麼條件下發出指令？','這句話同時指出條件和指令。馬達收到指令後才執行。']},
- {s:'一名學生突然走到機械人前方。機械人的網絡連線中斷，無法聯絡其他電腦。',q:'哪裏最適合判斷是否要立即停下？',o:['終端，由機械人處理自身的傳感器資料。','邊緣，由樓層電腦協調多部機械人。','雲端，由數據中心整合多部機械人的資料。'],c:0,
-  f:['機械人直接用自己的傳感器資料作判斷，斷網也不用等回覆。','網絡已中斷，機械人聯絡不到樓層電腦。','網絡已中斷，而且等候雲端回覆需要時間。']}];
+  f:['環境光傳感器量度光暗。\n這次需要的是距離，哪個選項能量度距離？','超聲波利用回聲測距，\n補足影像模糊時欠缺的距離資料。這就是互補。','陀螺儀量度轉動。\n即使知道機械人轉了彎，仍不知道書架有多遠。']},
+ {s:'機械人量到與書架的距離逐漸縮短。\n系統要判斷是否需要停車。',q:'以下哪一句描述電腦作出的「決策」？',o:['傳感器量到與書架的距離正在縮短。','馬達減慢轉動，車輪逐漸停下。','如果距離小於設定值，就發出停車指令。'],c:2,
+  f:['這是感知，只說明量到甚麼。\n電腦按甚麼條件做決定？','這是執行，馬達已經減速。\n哪一句說明在甚麼條件下發出指令？','這句話同時指出條件和指令。\n馬達收到指令後才執行。']},
+ {s:'一名學生突然走到機械人前方。\n機械人的網絡連線中斷，無法聯絡其他電腦。',q:'哪裏最適合判斷是否要立即停下？',o:['終端，由機械人處理自身的傳感器資料。','邊緣，由樓層電腦協調多部機械人。','雲端，由數據中心整合多部機械人的資料。'],c:0,
+  f:['機械人直接用自己的傳感器資料作判斷，\n斷網也不用等回覆。','網絡已中斷，機械人聯絡不到樓層電腦。','網絡已中斷，而且等候雲端回覆需要時間。']}];
 let qi=0;const ans=[-1,-1,-1],won=[0,0,0];
 function xp(){const n=won.reduce((a,b)=>a+b,0)*100;$('#xpNum').textContent=n;$('#xpFill').style.width=n/3+'%'}
 function quiz(){const q=Q[qi],a=ans[qi];
  $('#qnav').innerHTML=Q.map((_,i)=>`<button class="btn ${i===qi?'on':won[i]?'ok':''}" data-q="${i}" aria-label="第 ${i+1} 題">${won[i]&&i!==qi?'✔':i+1}</button>`).join('');
- $('#quizBox').innerHTML=`<p class="lead" style="font-size:25px">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="btn ${a===i?(i===q.c?'ok':'no'):''}" data-o="${i}"><b>${'ABC'[i]}</b>${o}</button>`).join('')}</div>${a<0?'':`<p class="fb ${a===q.c?'ok':''}" role="status">${a===q.c?'答對了！':'再想想。'}${q.f[a]}</p>`}${won.every(Boolean)?'<p class="small">三題完成！下一關：選場景。想想如果只用一種傳感器，會少了甚麼資料？</p>':''}`;D3.SCN.Bot.st.q=qi;$('#qS').textContent=q.s;
+ $('#quizBox').innerHTML=`<p class="lead" style="font-size:25px">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="btn ${a===i?(i===q.c?'ok':'no'):''}" data-o="${i}"><b>${'ABC'[i]}</b>${o}</button>`).join('')}</div>${a<0?'':`<p class="fb ${a===q.c?'ok':''}" role="status">${a===q.c?'答對了！':'再想想。'}${q.f[a]}</p>`}${won.every(Boolean)?'<p class="small">三題完成！想一想：只用一種傳感器，會少了甚麼資料？</p>':''}`;D3.SCN.Bot.st.q=qi;$('#qS').textContent=q.s;
  $$('[data-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;quiz()});
  $$('#quizBox [data-o]').forEach(b=>b.onclick=()=>{ans[qi]=+b.dataset.o;if(ans[qi]===q.c)won[qi]=1;xp();quiz();$(`#quizBox [data-o="${ans[qi]}"]`).focus({preventScroll:true})});}
 quiz();
