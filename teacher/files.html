@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jp6BtO7BBx9nMiqZojaN+se8ldbEKKcRtEkRckIApJg='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LJJd6FIequIetRX+6bXZfP6gELAreIzwc6uq+/FV8FY='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,6 +69,8 @@ details summary{cursor:pointer;font-weight:700}
 <div id="app" hidden style="display:grid;gap:1.2rem">
   <div class="cls" id="cls" role="group" aria-label="班別"></div>
   <div class="px" id="sw"><div class="row"><h2 id="oT" style="margin-right:auto"></h2><button class="btn main" id="oB"></button></div><p class="m" id="oM"></p></div>
+  <div class="px" id="pkBox"><div class="row"><h2 id="kT" style="margin-right:auto">選題登記</h2><a class="btn" href="../ch12.html#join" target="_blank" rel="noopener">開啟投影名單</a><button class="btn main" id="kB">開放登記</button></div><p class="m" id="kM"></p><p class="err" id="kE" role="alert"></p>
+    <div class="scroll"><table><thead><tr><th>場景</th><th>學號</th><th>登記時間</th><th>刪除</th></tr></thead><tbody id="kL"></tbody></table></div></div>
   <div class="stats"><div class="px"><b class="n" id="sG"></b>已交組數</div><div class="px"><b class="n" id="sN"></b>已交學生</div><div class="px"><b>未交學號</b><div class="nos" id="sM"></div></div></div>
   <div class="px"><div class="row" style="margin-bottom:.8rem"><h2 style="margin-right:auto">檔案</h2><span class="m" id="upd"></span><button class="btn" id="rf">重新整理</button><button class="btn main" id="zip">⬇ 下載全班最新版（ZIP）</button></div>
     <p class="err" id="aErr" role="alert"></p>
@@ -91,12 +93,25 @@ async function call(o,ms=30000,again=true){ let r; const c=new AbortController()
 const z2=n=>String(n).padStart(2,'0');
 const time=s=>{ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Macau',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(s)).map(x=>[x.type,x.value])); return `${+p.month} 月 ${+p.day} 日 ${p.hour}:${p.minute}`; };
 const mb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
-async function load(quiet){ try{ data=await call({a:'t_list'}); paint(); $('#upd').textContent='已用空間 '+mb(data.used)+' / '+(data.total/1073741824).toFixed(1)+' GB'+(data.used_sb?'（後備區 '+mb(data.used_sb)+'）':'')+'　更新於 '+new Date().toLocaleTimeString('zh-HK',{timeZone:'Asia/Macau',hour12:false}); $('#aErr').textContent=''; }catch(e){ if(!quiet) throw e; $('#aErr').textContent=e.message; } }
+/* 選題登記 */
+let pick=null;
+async function callP(o){ let r,j=null; const c=new AbortController(), t=setTimeout(()=>c.abort(),15000);
+  try{ r=await fetch(API+'/functions/v1/ppt-pick',{method:'POST',headers:{'content-type':'application/json',apikey:KEY,authorization:'Bearer '+KEY},body:JSON.stringify(o),signal:c.signal}); j=await r.json(); }catch(e){} finally{ clearTimeout(t); }
+  if(!j||!j.ok) throw new Error(j&&j.msg||'連不到登記系統，請再試一次。'); return j; }
+async function loadP(){ const c=cls; try{ const d=await callP({a:'list',cls:c}); if(c===cls){ pick=d; $('#kE').textContent=''; paintP(); } }catch(e){ if(c===cls) $('#kE').textContent=e.message; } }
+function paintP(){ const d=pick&&pick.cls===cls?pick:null; $('#kB').disabled=!d; $('#kT').textContent=cls+' 選題登記：'+(!d?'正在連線':d.open?'開放中':'未開放'); $('#kT').className=d&&d.open?'gr':'r'; $('#kB').textContent=d&&d.open?'關閉登記':'開放登記';
+  $('#kM').textContent=!d?'':d.open?'學生現在可以登記和更改。選好後請關閉。':'學生現在不能登記或更改，但仍可查看名單和大綱。';
+  $('#kL').replaceChildren(...(d&&d.picks.length?d.picks.map(p=>{ const tr=el('tr'), td=el('td'), b=el('button','btn','刪除'); let sure=0;
+    b.onclick=async()=>{ if(!sure){ sure=1; b.textContent='再按一次確認'; setTimeout(()=>{ sure=0; b.textContent='刪除'; },4000); return; } b.disabled=true; await actP({a:'t_del',id:p.id}); b.disabled=false; };
+    td.append(b); tr.append(el('td','',p.scene),el('td','',p.nos.map(z2).join('、')),el('td','',time(p.at)),td); return tr; }):[(()=>{ const tr=el('tr'), td=el('td','m','未有登記。'); td.colSpan=4; tr.append(td); return tr; })()])); }
+async function actP(o){ $('#kE').textContent=''; const c=cls; try{ const d=await callP({pw,cls:c,...o}); if(c===cls){ pick=d; paintP(); } }catch(e){ $('#kE').textContent=e.message; } }
+$('#kB').onclick=async()=>{ if(!pick||pick.cls!==cls) return; $('#kB').disabled=true; await actP({a:'t_open',open:!pick.open}); $('#kB').disabled=!pick; };
+async function load(quiet){ loadP(); try{ data=await call({a:'t_list'}); paint(); $('#upd').textContent='已用空間 '+mb(data.used)+' / '+(data.total/1073741824).toFixed(1)+' GB'+(data.used_sb?'（後備區 '+mb(data.used_sb)+'）':'')+'　更新於 '+new Date().toLocaleTimeString('zh-HK',{timeZone:'Asia/Macau',hour12:false}); $('#aErr').textContent=''; }catch(e){ if(!quiet) throw e; $('#aErr').textContent=e.message; } }
 $('#login').onsubmit=async e=>{ e.preventDefault(); pw=$('#pw').value.trim(); $('#lErr').textContent=''; $('#go').disabled=true;
   try{ await load(); $('#pw').value=''; $('#login').hidden=true; $('#app').hidden=false; clearInterval(tm); tm=setInterval(()=>{ if(!document.hidden) load(true); },15000); }catch(x){ $('#lErr').textContent=x.message; } $('#go').disabled=false; };
 function groups(){ const m=new Map(); for(const f of data.files.filter(f=>f.cls===cls)){ const k=f.nos.join('-'); if(!m.has(k)) m.set(k,[]); m.get(k).push(f); } const G=[...m.values()]; G.forEach(g=>g.sort((a,b)=>b.ver-a.ver)); return G.sort((a,b)=>a[0].nos[0]-b[0].nos[0]); }
 function paint(){ const c=data.classes.find(x=>x.cls===cls), G=groups();
-  $('#cls').replaceChildren(...data.classes.map(x=>{ const b=el('button','btn',x.cls+(x.is_open?' ●':'')); b.setAttribute('aria-pressed',x.cls===cls); b.onclick=()=>{ cls=x.cls; $('#rosM').textContent=''; $('#delM').textContent=''; $('#del').value=''; paint(); $('#ros').value=data.classes.find(y=>y.cls===cls).roster.join(', '); }; return b; }));
+  $('#cls').replaceChildren(...data.classes.map(x=>{ const b=el('button','btn',x.cls+(x.is_open?' ●':'')); b.setAttribute('aria-pressed',x.cls===cls); b.onclick=()=>{ cls=x.cls; paintP(); loadP(); $('#rosM').textContent=''; $('#delM').textContent=''; $('#del').value=''; paint(); $('#ros').value=data.classes.find(y=>y.cls===cls).roster.join(', '); }; return b; }));
   $('#oT').textContent=cls+' 收檔：'+(c.is_open?'開放中':'已關閉'); $('#oT').className=c.is_open?'gr':'r'; $('#oB').textContent=c.is_open?'關閉收檔':'開放收檔'; $('#oM').textContent=c.is_open?'學生現在可以交檔。下課後請關閉。':'學生現在不能交檔，但仍可以取回檔案。';
   const have=new Set(G.flatMap(g=>g[0].nos)), miss=c.roster.filter(n=>!have.has(n));
   $('#sG').textContent=G.length; $('#sN').textContent=c.roster.length?[...have].filter(n=>c.roster.includes(n)).length+' / '+c.roster.length:have.size;

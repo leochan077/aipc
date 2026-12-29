@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OciqfdU9p7iiKcyl88JUd9hByAqjWeUqnjSeIUVvcWM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q43E1VSDNz5KhdNoiRTkbMjmbh0874q9hk10PntZObs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1120,6 +1120,17 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .brB{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:18px;margin-bottom:10px}.brB .px{display:flex;align-items:center;gap:18px;padding:10px 20px}.brB p{margin:0;font-size:21px;font-weight:700;line-height:1.45}
 .brG{grid-template-columns:1.02fr .9fr 1.12fr}.brG h3{font-size:26px}.brS{grid-template-columns:1fr;gap:3px;font-size:23px;line-height:1.55}.brS li::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold);margin-right:13px;vertical-align:4px}.brP{padding-left:42px;font-size:23px;line-height:2.05}.brG .body{font-size:22px}.brG .px{gap:8px}.brG .px:last-child{gap:13px}
 .brS{gap:2px;font-size:22px;line-height:1.45}.brP{line-height:1.9}.brG .px{padding:12px 20px}.brB{grid-template-columns:1.02fr .9fr 1.12fr}.brB .px{gap:14px;padding:9px 18px}.brB p{font-size:20px}.brG>*,.brB>*{min-width:0}
+/* 2-3 登記　2-4 大綱 */
+[data-id=join] h2 .state{margin-left:18px;font-family:var(--zh)}.state.ok{color:#05301C;background:var(--green);border-color:var(--green)}#jBig,#shT{margin-left:auto}
+.jrow{margin-bottom:10px}.jl{width:340px;flex:none;padding:16px 20px}#jForm,#jDone{display:flex;flex-direction:column;gap:12px;height:100%}#jForm[hidden],#jDone[hidden],.big .jl{display:none}
+.jl .fld{display:block;margin:0}.jl .fld label{font-size:19px;margin-bottom:4px;color:var(--ink)}.jl .inp{width:100%;font-size:23px;padding:8px 10px}.fld2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.jl .fld2 .inp::placeholder{font-size:17px}
+.jmsg{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:#FF9AA5;min-height:25px}.jmsg.ok{color:var(--green)}#jGo{font-size:26px;padding:11px;margin-top:auto}#jFind{font-size:16px;white-space:nowrap;padding:7px 4px}#jGo:disabled{opacity:.55}
+.jok{margin:0;font-size:24px;font-weight:900}#jImg{width:100%;aspect-ratio:2/1;object-fit:cover;border:4px solid var(--gold)}.jwho{margin:0;font-size:25px;font-weight:900}.jscn{margin:0;font-size:25px;font-weight:900;color:var(--gold)}#jDone .btn.on{font-size:21px;margin-top:auto;white-space:nowrap}#jOwn .btn{flex:1}#jOwn[hidden]{display:none}
+.jr{gap:12px}.jsum{margin:0;font-size:24px;font-weight:700}.jsum b{font-size:30px}.jboard{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px 16px;flex:1;min-height:0}
+.jb{background:var(--bg2);border:4px solid var(--line);padding:9px 14px;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}.jb.full{border-color:var(--green)}.jh{display:flex;justify-content:space-between;align-items:center;font-size:22px}.jh span{font-size:19px;font-weight:700;color:var(--npu)}.jb.full .jh span{color:var(--green)}
+.jc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.jc i{font-style:normal;font-size:23px;font-weight:900;text-align:center;background:var(--bg3);border:3px solid var(--npu);padding:4px 2px;white-space:nowrap}.jc i.e{font-size:17px;font-weight:700;color:#8E88C8;border:3px dashed var(--line);background:none;display:grid;place-items:center}.jc i.me{background:var(--gold);color:#1A1440;border-color:var(--gold)}
+.jmiss{margin:0;font-size:19px;line-height:1.4;min-height:27px}.big .jb{padding:5px 14px;gap:5px}.big .jboard{gap:10px 16px}.big .jr{gap:8px}.big .jh{font-size:25px}.big .jh span{font-size:23px}.big .jc i{font-size:31px;line-height:1.2;padding:4px 2px}.big .jc i.e{font-size:20px}.big .jsum{font-size:28px}.big .jmiss{font-size:23px}
+.shH{display:flex;gap:38px;align-items:center;font-size:24px;font-weight:700;border:4px solid var(--gold);background:var(--bg2);padding:9px 20px}.sh{margin-bottom:10px}.sh th{font-size:19px;padding:6px 12px;white-space:nowrap}.sh td{font-size:19px;line-height:1.45;padding:8px 12px;height:74px}.sh td:first-child{white-space:nowrap}.sh td small{display:block;font-size:17px;color:var(--gold);font-weight:700}.sh td:nth-child(2),.sh td:nth-child(5){white-space:nowrap}.sh .hint{color:#BFE9FF}.sh .btn{white-space:nowrap;font-size:17px;padding:6px 10px}.sh td:nth-child(3){width:330px}
 </style>
 </head>
 <body>
@@ -1220,7 +1231,7 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
     <div class="brG">
       <div class="px npu"><h3>六選一：駕駛場景</h3><ul class="brS"><li>雨夜行車</li><li>駛入隧道</li><li>自動泊車</li><li>行人突然衝出</li><li>路口讓救護車</li><li>逆光時看紅綠燈</li></ul><p class="body">每個場景最多 <b class="g">3 組</b>，先報先得。</p></div>
       <div class="px npu"><h3>5 頁 PPT 內容</h3><ol class="brP"><li>場景與潛在危險</li><li>兩種傳感器的功能</li><li>傳感器弱點與互補</li><li>感知、決策與執行</li><li>總結與資料來源</li></ol></div>
-      <div class="px npu"><h3>組別安排</h3><p class="body"><b class="g">一人或二人一組</b></p><p class="body"><b class="n">二人組</b>　甲做第 1、2 頁，<br>乙做第 3、4 頁，一起做第 5 頁</p><p class="body"><b class="n">一人組</b>　完成全部 5 頁</p><p class="body">選好後向老師報學號登記。</p></div>
+      <div class="px npu"><h3>組別安排</h3><p class="body"><b class="g">一人或二人一組</b></p><p class="body"><b class="n">二人組</b>　甲做第 1、2 頁，<br>乙做第 3、4 頁，一起做第 5 頁</p><p class="body"><b class="n">一人組</b>　完成全部 5 頁</p><p class="body">選好後，在 2-3 頁登記學號。</p></div>
     </div>
     <div class="brB">
       <div class="px"><span class="k2">評分</span><p>小組 <b class="g">80</b> ＋ 個人 <b class="g">20</b></p></div>
@@ -1230,14 +1241,39 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
   </section>
 
   <section class="slide" data-id="scene" data-name="選場景" data-stage="2">
-    <h2 class="t"><span class="lvl bonus">2-2</span>選一個場景，再向老師報學號<span class="aiNote">圖片由 AI 生成，沒有指定車上有哪些傳感器</span></h2>
+    <h2 class="t"><span class="lvl bonus">2-2</span>選一個場景，然後登記<span class="aiNote">圖片由 AI 生成，沒有指定車上有哪些傳感器</span></h2>
     <div class="scs" id="scs"></div>
     <p class="sceneAsk" id="sceneAsk">按一個場景。六個場景的評分準則相同。</p>
-    <div id="focus" hidden><img id="fImg" alt=""><div class="col"><h3 id="fName" tabindex="-1"></h3><p class="lead" id="fDesc"></p><div class="px npu slim"><p class="lead" id="fAsk"></p></div><button class="btn sm" id="fHint">需要提示？</button><p class="body" id="fClue" hidden></p><p class="body reg"><b class="g">每個場景限 3 組。</b>向老師報學號，登記後才算選定。</p><span class="seg"><button class="btn" id="reselect">重新選擇</button><button class="btn" data-go="limits">看傳感器限制</button><button class="btn on" data-go="p1">開始做 PPT ▶</button></span></div></div>
+    <div id="focus" hidden><img id="fImg" alt=""><div class="col"><h3 id="fName" tabindex="-1"></h3><p class="lead" id="fDesc"></p><div class="px npu slim"><p class="lead" id="fAsk"></p></div><button class="btn sm" id="fHint">需要提示？</button><p class="body" id="fClue" hidden></p><p class="body reg"><b class="g">每個場景限 3 組。</b>下一步輸入學號，登記後才算選定。</p><span class="seg"><button class="btn" id="reselect">重新選擇</button><button class="btn" data-go="limits">看傳感器限制</button><button class="btn on" id="toJoin">去登記 ▶</button></span></div></div>
+  </section>
+
+  <section class="slide" data-id="join" data-name="選題登記" data-stage="2">
+    <h2 class="t"><span class="lvl bonus">2-3</span>登記學號和場景<span class="state m" id="jSt" role="status">正在連線</span><button class="btn sm" id="jBig">放大名單</button></h2>
+    <div class="row grow jrow">
+      <div class="px gold jl">
+        <div id="jForm">
+          <div class="fld"><label for="jCls">班別</label><select class="inp" id="jCls"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
+          <div class="fld2"><div class="fld"><label for="jN1">你的學號</label><input class="inp" id="jN1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：2"></div>
+          <div class="fld"><label for="jN2">組員學號</label><input class="inp" id="jN2" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="一人組留空"></div></div>
+          <div class="fld"><label for="jSc">場景</label><select class="inp" id="jSc"><option value="">請選擇</option></select></div>
+          <p class="jmsg" id="jMsg" role="alert"></p>
+          <button class="btn on" id="jGo">登記</button>
+          <button class="btn sm" id="jFind">已登記？輸入學號，查看大綱</button>
+        </div>
+        <div id="jDone" hidden><p class="ok jok">✔ 已登記</p><img id="jImg" alt=""><p class="jwho" id="jWho"></p><p class="jscn" id="jScn"></p><button class="btn on" data-go="sheet">看我的報告大綱 ▶</button><span class="seg" id="jOwn"><button class="btn sm" id="jEdit">更改</button><button class="btn sm" id="jCancel">取消登記</button></span><p class="jmsg" id="jWarn" role="alert"></p></div>
+      </div>
+      <div class="col grow jr"><p class="jsum" id="jSum"></p><div class="jboard" id="jBoard"></div><p class="jmiss" id="jMiss"></p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-id="sheet" data-name="我的報告大綱" data-stage="2">
+    <h2 class="t"><span class="lvl bonus">2-4</span>我的報告大綱<button class="btn sm" id="shT" data-go="join">◀ 先登記學號和場景</button></h2>
+    <div class="shH" id="shH"></div>
+    <table class="tb sh"><thead><tr><th>PPT</th><th>主題</th><th>要寫甚麼</th><th>你的場景：想一想</th><th>建議分工</th><th></th></tr></thead><tbody id="shB"></tbody></table>
   </section>
 
   <section class="slide" data-id="limits" data-name="場景限制表" data-stage="2">
-    <h2 class="t"><span class="lvl bonus">2-3</span>換個環境，傳感器有甚麼限制？</h2>
+    <h2 class="t"><span class="lvl bonus">2-5</span>換個環境，傳感器有甚麼限制？</h2>
     <div class="lims" id="lims"></div>
     <p class="sceneAsk use"><b>PPT 第 2 頁</b>　兩種傳感器各提供甚麼資料？<br><b>PPT 第 3 頁</b>　只靠一種，還欠甚麼？另一種如何補足？</p>
   </section>
@@ -2032,7 +2068,7 @@ function draw(){const s=S[cur],k=step-off(s);
  $('#bPrev').disabled=!cur&&!step;$('#bNext').disabled=cur===S.length-1&&step>=max(s);
  $('#bNext').textContent=step<max(s)?'下一步 ▶':'下一頁 ▶';
  D3.show(id,k);ISO.show(id,k);if(id==='lab')labShow(k);
- if(tab!==id){tab=id;document.body.classList.toggle('cover',id==='cover');if(id==='rv')hub();if(/^p\d$/.test(id))lastP=id;if(from){if(from===id)from='';back()}if(id==='drop'){if(localPreview){$('#offlineNote').hidden=false;$('#st').textContent='本機預覽';$('#send').disabled=$('#get').disabled=true}else status()}}
+ if(tab!==id){tab=id;pkShow(id);document.body.classList.toggle('cover',id==='cover');if(id==='rv')hub();if(/^p\d$/.test(id))lastP=id;if(from){if(from===id)from='';back()}if(id==='drop'){if(localPreview){$('#offlineNote').hidden=false;$('#st').textContent='本機預覽';$('#send').disabled=$('#get').disabled=true}else status()}}
  const h='#'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#stage').scrollTop=0}
 function go(i,k){cur=Math.max(0,Math.min(S.length-1,i));step=k==='end'?max(S[cur]):Math.min(k||0,max(S[cur]));draw()}
 /* 直接前往某頁時跳過開場畫面，並顯示全部內容 */
@@ -2201,6 +2237,58 @@ $('#get').onclick=async()=>{ const m=$('#mMsg'), no=num($('#mNo').value), pin=$(
   try{ const d=await call({a:'mine',cls:$('#mCls').value,no,pin}); await grab(d.url,d.name,d.size,p=>{ m.textContent='正在下載 '+Math.floor(p*100)+'%'; });
     m.className='gr'; m.textContent='✔ 已下載：'+d.name+'（'+time(d.at)+' 交，'+mb(d.size)+'）'+(d.newer?'。你的組有更新的版本，用了另一個取件碼。':''); }
   catch(e){ m.className='err'; m.textContent=e.message; } $$('#retrieve .inp,#get').forEach(el=>el.disabled=false); };
+/* ---------- 選題登記和報告大綱 ---------- */
+const PK={cls:'5A',data:null,me:null,tm:0,busy:false};
+const LSg=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},LSs=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pkTok=()=>{let t=PK.tok||LSg('c12.pickTok');if(!/^[0-9a-f]{32}$/.test(t||'')){t=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');LSs('c12.pickTok',t)}return PK.tok=t};
+async function callPick(o,ms=12000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);let r,j=null;
+ try{r=await fetch(API+'/functions/v1/ppt-pick',{method:'POST',headers:{'content-type':'application/json',apikey:KEY,authorization:'Bearer '+KEY},body:JSON.stringify(o),signal:c.signal});j=await r.json()}catch(e){}finally{clearTimeout(t)}
+ if(!j)throw new Error('未能連線，請再試一次。');if(!j.ok){const e=new Error(j.msg||'登記系統出錯，請再試一次。');e.j=j;throw e}return j}
+const jmsg=(t,ok)=>{const m=$('#jMsg');m.textContent=t||'';m.className='jmsg'+(ok?' ok':'')};
+const nosT=a=>a.join('、')+' 號';
+function pkApply(d){if(!d||d.cls!==PK.cls||!d.picks)return;PK.data=d;
+ if(PK.me&&PK.me.cls===d.cls){const p=d.picks.find(x=>x.id===PK.me.id);if(!p){PK.me=null;LSs('c12.pick',null);jmsg('你的登記已被取消，請重新登記。')}}
+ board()}
+function board(){const d=PK.data,n=d?new Set(d.picks.flatMap(p=>p.nos)):new Set(),ros=d?d.roster:[];
+ $('#jBoard').innerHTML=SC.map((s,i)=>{const g=d?d.picks.filter(p=>p.scene===s[0]):[];
+  return `<div class="jb${g.length>=3?' full':''}"><div class="jh"><b>${s[0]}</b><span>${g.length>=3?'已滿':g.length+' / 3'}</span></div><div class="jc">${[0,1,2].map(k=>g[k]?`<i class="${PK.me&&g[k].id===PK.me.id?'me':''}">${g[k].nos.join('、')}</i>`:'<i class="e">空位</i>').join('')}</div></div>`}).join('');
+ $('#jSum').innerHTML=d?`<b class="g">${PK.cls}</b>　已登記 <b class="g">${d.picks.length}</b> 組，<b class="g">${n.size}</b>${ros.length?' / '+ros.length:''} 人`:'正在連線';
+ const miss=ros.filter(x=>!n.has(x));$('#jMiss').innerHTML=d&&ros.length?(miss.length?'<b>未登記學號</b>　'+miss.join('、'):'<b class="ok">全班已登記 ✔</b>'):'';
+ const st=$('#jSt');st.textContent=localPreview?'本機預覽':!d?'正在連線':d.open?'● 開放登記':'○ 未開放登記';st.className='state '+(d&&d.open?'ok':'m');
+ const me=PK.me&&PK.me.cls===PK.cls?PK.me:null;$('#jForm').hidden=!!me&&!PK.edit;$('#jDone').hidden=!me||!!PK.edit;
+ if(me){$('#jWho').textContent=me.cls+'　'+nosT(me.nos);$('#jScn').textContent=me.scene;$('#jImg').src=PIC[SC.findIndex(s=>s[0]===me.scene)];$('#jOwn').hidden=!me.own}
+ [...$('#jSc').options].forEach(o=>{if(o.value){const c=d?d.picks.filter(p=>p.scene===o.value&&!(me&&p.id===me.id)).length:0;o.disabled=c>=3;o.textContent=o.value+(c>=3?'（已滿）':d?`（尚餘 ${3-c} 組）`:'')}});
+ $('#jGo').disabled=PK.busy||localPreview||!d||!d.open;$('#jGo').textContent=PK.busy?'正在登記':d&&!d.open?'等待老師開放':PK.edit?'確認更改':'登記'}
+async function pkLoad(){if(localPreview){board();return}const c=PK.cls;try{const d=await callPick({a:'list',cls:c});if(!PK.busy)pkApply(d)}catch(e){if(c===PK.cls){$('#jSt').textContent='○ 連線中斷，自動重試';$('#jSt').className='state r'}}}
+function pkPoll(on){clearTimeout(PK.tm);if(!on)return;const f=async()=>{if(tab!=='join')return;if(!document.hidden)await pkLoad();clearTimeout(PK.tm);if(tab==='join')PK.tm=setTimeout(f,3000+Math.random()*1000)};f()}
+const pkNos=()=>{const v=[$('#jN1'),$('#jN2')].map(x=>x.value.trim());if(!v[0])return null;const a=v.filter(Boolean).map(Number);return a.some(x=>!Number.isInteger(x)||x<1||x>60)||new Set(a).size!==a.length?null:a};
+function pkSet(p,own){PK.me={cls:PK.cls,id:p.id,nos:p.nos,scene:p.scene,own};PK.edit=false;LSs('c12.pick',PK.me);pkFill();board();sheet()}
+/* 登記後，做 PPT 和交檔頁自動填好 */
+function pkFill(){const m=PK.me;if(!m||busy)return;const i=SC.findIndex(s=>s[0]===m.scene);if(i!==mine)setScene(i);$('#dCls').value=$('#mCls').value=m.cls;$('#dN1').value=$('#mNo').value=m.nos[0];$('#dN2').value=m.nos[1]||''}
+async function pkGo(){if(PK.busy||$('#jGo').disabled)return;const nos=pkNos(),scene=$('#jSc').value;if(!nos)return jmsg('請檢查學號。二人組要填兩個不同的學號。');if(!scene)return jmsg('請選擇場景。');
+ PK.busy=true;jmsg('');board();try{const old=PK.me&&PK.me.own&&PK.me.cls===PK.cls?PK.me:null,d=await callPick({a:'pick',cls:PK.cls,nos,scene,token:pkTok()});PK.data=d;pkSet(d.picks.find(p=>p.id===d.id),true);
+  /* 更改時換了學號，原來的登記要取消 */
+  if(old&&d.picks.some(p=>p.id===old.id)){try{PK.data=await callPick({a:'cancel',cls:PK.cls,id:old.id,token:pkTok()})}catch(e){}}
+ }catch(e){jmsg(e.message);if(e.j&&e.j.picks)PK.data=e.j}
+ PK.busy=false;board()}
+$('#jGo').onclick=pkGo;['#jN1','#jN2'].forEach(s=>$(s).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pkGo()}});
+$('#jFind').onclick=async()=>{const n=+$('#jN1').value.trim();if(!n)return jmsg('先輸入你的學號，再按這裏。');await pkLoad();const p=PK.data&&PK.data.picks.find(x=>x.nos.includes(n));if(!p)return jmsg(n+' 號未登記。');jmsg('');pkSet(p,false);goId('sheet')};
+$('#jEdit').onclick=()=>{PK.edit=true;jmsg('');$('#jN1').value=PK.me.nos[0];$('#jN2').value=PK.me.nos[1]||'';$('#jSc').value=PK.me.scene;board()};
+let pkSure=0;$('#jCancel').onclick=async()=>{const b=$('#jCancel');if(!pkSure){pkSure=setTimeout(()=>{pkSure=0;b.textContent='取消登記'},4000);b.textContent='再按一次確認';return}clearTimeout(pkSure);pkSure=0;b.textContent='取消登記';
+ try{const d=await callPick({a:'cancel',cls:PK.cls,id:PK.me.id,token:pkTok()});PK.me=null;LSs('c12.pick',null);PK.data=d;jmsg('已取消登記。',true);board();sheet()}catch(e){toastJ(e.message)}};
+const toastJ=t=>{$('#jWarn').textContent=t;setTimeout(()=>$('#jWarn').textContent='',6000)};
+$('#jCls').onchange=()=>{PK.cls=$('#jCls').value;PK.data=null;PK.edit=false;jmsg('');board();pkLoad()};
+$('#jBig').onclick=()=>{const s=$('[data-id=join]'),v=s.classList.toggle('big');$('#jBig').textContent=v?'◀ 返回登記':'放大名單'};
+$('#toJoin').onclick=()=>{if(mine>=0)$('#jSc').value=SC[mine][0];from='';goId('join')};
+const OUT=[['場景與<br>潛在危險','時間和地點、事情經過、最大的危險和後果'],['兩種傳感器<br>的功能','寫兩種：傳感器名稱、量度甚麼資料、為甚麼這個場景需要'],['傳感器弱點<br>與互補','哪種有弱點、受甚麼因素影響、由哪種補足、補上甚麼資料'],['感知、決策<br>與執行','量度了甚麼；用「如果……就……」寫決策；汽車的動作；在哪一層決策和原因'],['總結與<br>資料來源','一句總結、資料來源、分工、AI 使用情況']];
+function sheet(){const m=PK.me,i=m?SC.findIndex(s=>s[0]===m.scene):mine,two=m&&m.nos.length>1,w=k=>!m?'—':!two?m.nos[0]+' 號':k<2?m.nos[0]+' 號':k<4?m.nos[1]+' 號':'一起做';
+ $('#shH').innerHTML=(m?`<b class="g">${m.cls}　${nosT(m.nos)}</b>`:'<b class="g">未登記</b>')+`<span>場景　<b>${i>=0?SC[i][0]:'未選擇'}</b></span><span>截止　<b class="no">1 月 5 日</b></span>`;
+ $('#shB').innerHTML=OUT.map((o,k)=>`<tr><td><b>第 ${k+1} 頁</b><small>${PPT[k][1]} 分</small></td><td><b class="n">${o[0]}</b></td><td>${o[1]}</td><td class="hint">${i>=0&&guiding[i][k]||(k===4?'你的方案怎樣減低這個危險？':'先選場景，這裏會顯示提示。')}</td><td><b class="ok">${w(k)}</b></td><td><button class="btn sm" data-p="p${k+1}">開始 ▶</button></td></tr>`).join('');
+ $('#shT').hidden=!!m;$$('#shB [data-p]').forEach(b=>b.onclick=()=>{from='';goId(b.dataset.p);back()})}
+function pkShow(id){if(id==='join'){if(!PK.me&&mine>=0&&!$('#jSc').value)$('#jSc').value=SC[mine][0];board()}pkPoll(id==='join');if(id==='sheet')sheet()}
+SC.forEach(s=>$('#jSc').append(new Option(s[0],s[0])));
+{const m=LSg('c12.pick');if(m&&/^5[A-E]$/.test(m.cls)&&Array.isArray(m.nos)&&SC.some(s=>s[0]===m.scene)){PK.me=m;PK.cls=$('#jCls').value=m.cls}}
+if(PK.me)pkFill();
 
 /* ---------- 溫習站 ---------- */
 const LES=[['8','AI PC 本地推論','r8'],['9','手機傳感器','r9'],['10','物聯網','r10'],['11','自動駕駛','r11']];
