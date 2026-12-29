@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mevEMt3+on6k5nE1aU8DENDlgGAfJ9dEOgel7I16Tis='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7QS12JA5E7T08H4IzQRE3FzWSHiGpDqQSEIMLOz16AQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1176,18 +1176,18 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 /* 3-7 列點 */
 .format12{grid-auto-rows:1fr;flex:1;min-height:0;margin-bottom:10px}.format12 .px{padding:14px 24px;display:flex;flex-direction:column;gap:8px}.format12 h3{margin:0;font-size:29px}.format12 .fname{margin:0}.bl{list-style:none;margin:0;padding:0;font-size:25px;font-weight:700;line-height:1.4;display:flex;flex-direction:column;gap:7px}.bl li{position:relative;padding-left:26px}.bl li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;background:var(--gold)}
 
-/* 4-1 評分：1 個圖形 = 1 分 */
-#score12{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;margin-bottom:10px}
-.scR{font:inherit;color:inherit;text-align:left;display:grid;grid-template-columns:104px 1fr 62px;gap:14px;align-items:center;flex:1;background:var(--bg2);border:4px solid var(--line);padding:3px 16px;box-shadow:5px 5px 0 #0008}button.scR{cursor:pointer}button.scR:hover{border-color:var(--gold)}button.scR:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scN{font-size:16px;font-weight:700;color:var(--mute);line-height:1.25}.scN b{display:block;font-size:24px;color:var(--ink)}.scN small{display:block;font-size:14px;white-space:nowrap}.scR strong{font-family:var(--pix);font-size:25px;color:var(--gold);text-align:right}
-.scI{display:flex;align-items:center;gap:18px}.scI em{font-style:normal;font-weight:900;font-size:18px;color:#1A1440;background:var(--mute);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-right:-8px}.scI em:not(:first-child){margin-left:6px}
-.it{display:flex;flex-direction:column;gap:4px}.il{font-size:18px;font-weight:700;white-space:nowrap;line-height:1.2}.il b{margin-left:7px;font-size:21px}.pp{display:flex;gap:4px}.pp i{width:25px;height:25px;animation:pip .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}@keyframes pip{from{transform:scale(0)}}
-.i0 b{color:#38BDF8}.i1 b{color:#FFD23F}.i2 b{color:#FF7FA3}.i3 b{color:#3BE08F}
+/* 4-1 評分：左邊 7 關，右邊逐關看；1 個圖形 = 1 分 */
+#score12{display:grid;grid-template-columns:340px 1fr;gap:18px;flex:1;min-height:0;margin-bottom:8px}
+.scT{display:flex;flex-direction:column;gap:7px;min-height:0}.scB{font:inherit;color:inherit;text-align:left;cursor:pointer;flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:8px;row-gap:3px;background:var(--bg2);border:3px solid var(--line);padding:2px 12px}.scB:hover{border-color:var(--mute)}.scB:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.scB.on{border-color:var(--gold);background:#2C2470;box-shadow:5px 5px 0 #0008}.scB.me.on{border-color:var(--npu)}
+.scN{font-size:15px;font-weight:700;color:var(--mute);line-height:1.2;white-space:nowrap}.scN b{font-size:21px;color:var(--ink);margin-left:9px}.scB strong{font-size:24px;line-height:1;color:var(--gold)}.scB strong small,.scQ strong small{font-size:15px;margin-left:3px}.scB.me strong{color:var(--npu)}.mini{grid-column:1/-1;display:flex;gap:2px}.mini i{width:10px;height:10px}
+.scD{background:var(--bg2);border:4px solid var(--line);padding:14px 20px 10px;display:flex;flex-direction:column;gap:10px;min-height:0;box-shadow:5px 5px 0 #0008}.scH{display:flex;justify-content:space-between;align-items:center}.scH h3{margin:0;font-size:30px}.scH strong{font-size:32px;color:var(--gold)}
+.scQ{--c:#38BDF8;flex:1;min-height:0;max-height:128px;display:grid;grid-template-columns:44px 1fr auto 78px;gap:14px;align-items:center;background:#120E33;border:2px solid var(--line);border-left:10px solid var(--c);padding:4px 14px}.c1{--c:#FFD23F}.c2{--c:#FF7FA3}.c3{--c:#3BE08F}.l0{--c:#3BE08F}.l1{--c:#FFD23F}.l2{--c:#FF7FA3}.l3{--c:#8A84B8}
+.scQ .no{width:42px;height:42px;display:grid;place-items:center;background:var(--c);color:#120E33;font-size:25px;font-weight:900}.scQ b{font-size:25px;line-height:1.3;display:block}.scQ p{margin:3px 0 0;font-size:20px;color:var(--mute);line-height:1.35}.scQ>strong{font-size:30px;color:var(--c);text-align:right;white-space:nowrap}
+.scQ .pp{display:flex;flex-direction:column;gap:5px}.scQ .pp span{display:flex;gap:5px;justify-content:flex-end}.scQ .pp i{width:27px;height:27px;animation:pip .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}@keyframes pip{from{transform:scale(0)}}
 .s0{background:linear-gradient(135deg,#9BE1FF 0 22%,#38BDF8 22% 74%,#1577AE 74%)}.s1{border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF6CF 0 12%,#FFD23F 34%,#C08F00)}.s2{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(135deg,#FFC2D3 0 38%,#FF7FA3 38% 62%,#C23A66 62%)}.s3{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);background:linear-gradient(160deg,#B4FFD8 0 28%,#3BE08F 28% 70%,#17935A 70%)}
-.scL{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1.35}.scR.me{border-color:var(--npu);grid-template-columns:86px 1fr 48px;gap:10px;padding:3px 14px}.me .scI{gap:12px;align-items:flex-end}.me .it{gap:3px}.me .il{font-size:16px}.me .rg{font-size:16px;font-weight:900}.me .pp{gap:3px}.me .pp i{width:22px;border-radius:3px}.va{height:12px!important;background:#FF6B78}.vb{height:18px!important;background:#FFD23F}.vc{height:26px!important;background:#3BE08F}.me .pp{align-items:flex-end}.la .rg{color:#FF8A95}.lb .rg{color:#FFD23F}.lc .rg{color:#3BE08F}
-.scK{margin-left:auto;font-size:20px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:9px}.scK b{color:var(--gold)}.scK i{width:20px;height:20px}
-#score12{gap:8px;margin-bottom:8px}#score12 .it{padding:3px 9px 5px;gap:3px;border-width:2px}#score12 .scR{padding:3px 14px;min-height:0;min-width:0}#score12 .scI{gap:10px;min-width:0}#score12 .scI em{margin-right:-2px}#score12 .pp i{width:24px;height:24px}#score12 .pp{gap:4px}
-#score12 .scL{flex:1.3}#score12 .me .scI{gap:8px;align-items:stretch}#score12 .me .it{padding:3px 8px;gap:2px;justify-content:space-between}#score12 .me .pp{gap:3px;height:22px;align-items:flex-end;justify-content:center}#score12 .me .pp i{width:20px}#score12 .me .vc{height:22px!important}#score12 .me .rg{line-height:1.2}
+.mini .v{background:var(--npu)}.scQ .v{background:var(--c);border:3px solid var(--c);width:24px;height:24px}.scQ .v.half{background:none}.scQ .v.no0{background:none;border-color:#3A3470}
+.scE{margin:0;font-size:19px;color:var(--mute)}.scK{margin-left:auto;font-size:24px}.scK b{color:var(--gold)}
+.scQ{grid-template-columns:44px 1fr auto 104px}.scQ p em{font-style:normal;color:var(--c);font-weight:700;margin-left:12px}
 </style>
 </head>
 <body>
@@ -1363,24 +1363,14 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
     </div>
   </section>
 
-  <section class="slide" data-id="score" data-name="評分表" data-stage="4" data-intro="1">
+  <section class="slide" data-id="score" data-name="評分表" data-stage="4" data-intro="1" data-steps="6" data-open="1">
     <div class="intro"><span class="stg">STAGE 4</span><h2>評分和交檔</h2><div class="mission"><span class="lab">MISSION</span><p>交檔前核對分數，看看有沒有漏寫。影片、特效和第三種傳感器不另加分。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
-    <h2 class="t"><span class="lvl lid">4-1</span>怎樣得分？<span class="scK"><i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><b>1 個圖形 = 1 分</b>　小組 80 ＋ 個人 20</span></h2>
+    <h2 class="t"><span class="lvl lid">4-1</span>100 分，怎樣拿到手？<span class="scK"><b>1 個圖形 = 1 分</b></span></h2>
     <div class="score12" id="score12"></div>
   </section>
 
-  <section class="slide" data-id="talk" data-name="匯報練習" data-stage="4">
-    <h2 class="t"><span class="lvl lid">4-2</span>匯報前，試答這三題</h2>
-    <p class="sub"><b class="g">① 先試講</b>，不看稿　▶　<b class="g">② 再核對</b>，在 PPT 找出支持的資料　▶　<b class="g">③ 再說一次</b>，補上理由。不用交答案。</p>
-    <div class="three12 talk">
-      <div class="px npu"><span class="big3">Q1</span><p class="lead">如果只用一種傳感器，會缺少甚麼資料？</p><p class="eg">拿走其中一種，哪個判斷會受影響？</p><span class="seg"><button class="btn sm" data-go="p2">第 2 頁</button><button class="btn sm" data-go="p3">第 3 頁</button></span></div>
-      <div class="px gold"><span class="big3">Q2</span><p class="lead">甚麼情況下，車上的電腦要發出指令？</p><p class="eg">從危險說起：甚麼條件觸發指令？車有甚麼動作？</p><span class="seg"><button class="btn sm" data-go="p1">第 1 頁</button><button class="btn sm" data-go="p4">第 4 頁</button></span></div>
-      <div class="px red"><span class="big3">Q3</span><p class="lead">如果網絡突然中斷，你的方案還能運作嗎？</p><p class="eg">資料從哪裏來？決策放在哪一層？</p><span class="seg"><button class="btn sm" data-go="p4">第 4 頁</button></span></div>
-    </div>
-  </section>
-
   <section class="slide" data-id="drop" id="drop" data-name="交檔及取回" data-stage="4">
-    <h2 class="t"><span class="lvl lid">4-3</span>交檔及取回<span class="state m" role="status" id="st">正在連線</span><button class="btn sm" id="recheck" hidden>重新檢查</button></h2>
+    <h2 class="t"><span class="lvl lid">4-2</span>交檔及取回<span class="state m" role="status" id="st">正在連線</span><button class="btn sm" id="recheck" hidden>重新檢查</button></h2>
     <div class="dropRow">
       <div class="px gold">
         <div class="form">
@@ -2000,12 +1990,24 @@ PPT.forEach((p,i)=>$(`[data-id=p${i+1}]`).insertAdjacentHTML('beforeend',`<h2 cl
  <div class="ppt12"><div class="col"><ul class="crit">${p[2].map(c=>`<li><span>${c[0]}</span><b>${c[1]}</b></li>`).join('')}</ul>${p[3]?`<p class="note" style="font-size:18px;color:var(--mute)">${p[3]}</p>`:''}</div>
  <div class="f" data-f="1"><div class="mock"><p class="cap">示例　大霧跟車　第 ${i+1} 頁</p>${p[4]}</div></div></div>
  <div class="px brief"><img class="thumb" alt="" hidden><div><label for="topic${i}">我的場景</label><select class="inp topic" id="topic${i}"><option value="">選擇場景</option></select></div><p class="ask" aria-live="polite"></p><span class="seg"><button class="btn sm" data-look>查傳感器</button>${i===2?'<button class="btn sm on" data-go="drop">交第 1 至 3 頁</button>':''}</span></div>`));
-/* 評分表：1 個圖形 = 1 分，共 100 個。[名稱, 分數, 圖形]；字串是分隔標籤 */
-const SCORE=[['第 1 頁','場景',10,[['時間地點',3,0],['經過',3,1],['危險和後果',4,2]]],['第 2 頁','傳感器',24,['A',['選得合適',3,0],['量度甚麼',4,1],['原因',5,2],'B',['選得合適',3,0],['量度甚麼',4,1],['原因',5,2]]],['第 3 頁','互補',16,[['弱點',4,0],['成因',4,1],['由誰補上',4,2],['補上甚麼',4,3]]],['第 4 頁','行動',20,[['感知',4,0],['條件和指令',6,1],['動作',5,2],['層級和原因',5,3]]],['第 5 頁','總結',10,[['總結',2,0],['來源',2,1],['齊全',3,2],['版面',3,3]]]];
-const LV=[['個人','講解',[['只讀出文字','1–4',4,'a'],['要看稿','5–7',3,'b'],['用自己的話講清楚','8–10',3,'c']],'沒有講 0 分'],['個人','答問',[['答到一部分','1–4',4,'a'],['提示後答到','5–7',3,'b'],['即時答中重點','8–10',3,'c']],'沒有答 0 分']];
-let sN=0;const pips=(n,c)=>Array.from({length:n},()=>`<i class="${c}" style="--d:${sN++*9}ms"></i>`).join('');
-$('#score12').innerHTML=SCORE.map((s,i)=>`<button class="scR" data-go="p${i+1}" title="回看第 ${i+1} 頁要求"><span class="scN">${s[0]}<b>${s[1]}</b></span><span class="scI">${s[3].map(x=>typeof x==='string'?`<em>${x}</em>`:`<span class="it i${x[2]}"><span class="il">${x[0]}<b>${x[1]}</b></span><span class="pp">${pips(x[1],'s'+x[2])}</span></span>`).join('')}</span><strong>${s[2]}</strong></button>`).join('')
- +`<div class="scL">${LV.map(l=>`<div class="scR me"><span class="scN">${l[0]}<b>${l[1]}</b><small>${l[3]}</small></span><span class="scI">${l[2].map(x=>`<span class="it l${x[3]}"><span class="il">${x[0]}</span><span class="pp">${pips(x[2],'v'+x[3])}</span><span class="rg">${x[1]} 分</span></span>`).join('')}</span><strong>10</strong></div>`).join('')}</div>`;
+/* 評分表：左邊 7 關，右邊一次只看一關。[問題, 分數, 大霧跟車示例]；1 個圖形 = 1 分 */
+const SCORE=[
+ ['第 1 頁','發生甚麼事？','說出一件危險的事',[['甚麼時候？在哪裏？',3,'早上 7 時，跨海大橋上'],['發生了甚麼事？',3,'橋上有大霧，前車突然減速'],['最危險的是甚麼？會有甚麼後果？',4,'看不清前車，可能撞上去']]],
+ ['第 2 頁','用哪兩種傳感器？','介紹兩種傳感器，每種 12 分',[['它叫甚麼名字？',3,'毫米波雷達',2],['它量度甚麼？',4,'前車有多遠、接近得多快',2],['這個場景為甚麼需要它？',5,'霧中看不清，也要知道車距',2]]],
+ ['第 3 頁','它做不到甚麼？','找出弱點，再找另一種幫忙',[['哪種傳感器有弱點？',4,'攝像頭看不清遠處的前車'],['為甚麼會這樣？',4,'大霧遮住了視線'],['找哪種傳感器幫忙？',4,'毫米波雷達'],['它補上甚麼資料？',4,'前車的距離']]],
+ ['第 4 頁','車會怎樣做？','由量度到行動，一步一步說',[['車量度到甚麼？',4,'前車愈來愈近'],['用「如果……就……」寫指令',6,'如果車距太短，就下令減速'],['車做了甚麼動作？',5,'剎車系統令車慢下來'],['在哪裏作決定？為甚麼？',5,'車上的電腦，因為要馬上剎車']]],
+ ['第 5 頁','最後檢查','寫好結尾，檢查整份 PPT',[['用一句話說：怎樣減低危險？',2,'雷達補上車距，車可以及早減速'],['資料從哪裏找來？',2,'課程網站第 11 課'],['5 頁都做好了嗎？有寫學號和姓名嗎？',3,'逐頁數一次，看看有沒有漏',0,'做法：'],['字夠大嗎？字太多嗎？',3,'至少 24 號字，每頁最多 5 行',0,'要求：']]],
+ ['個人','講得清楚嗎？','每人自己講，自己得分',[['用自己的話講清楚',8,10],['要看着稿講',5,7],['只把文字讀出來',1,4],['沒有講',0,0]]],
+ ['個人','答到問題嗎？','老師會問你一條問題',[['馬上答中重點',8,10],['老師提示後答到',5,7],['只答到一部分',1,4],['沒有答',0,0]]]];
+const scP=(n,c)=>`<i class="${c}"></i>`.repeat(n),scT=s=>typeof s[3][0][2]==='number'?10:s[3].reduce((a,q)=>a+q[1]*(q[3]||1),0);
+$('#score12').innerHTML=`<div class="scT" role="tablist" aria-label="七個得分部分">${SCORE.map((s,i)=>`<button role="tab" class="scB${i>4?' me':''}"><span class="scN">${s[0]}<b>${s[1]}</b></span><strong>${scT(s)}<small>分</small></strong><span class="mini">${i>4?scP(10,'v'):s[3].map((q,j)=>scP(q[1]*(q[3]||1),'s'+j)).join('')}</span></button>`).join('')}</div><div class="scD" id="scD" aria-live="polite"></div>`;
+let scI=-1;
+function scShow(k){k=Math.max(0,Math.min(6,k));if(k===scI)return;scI=k;const s=SCORE[k];let n=0;const pop=(c,m)=>Array.from({length:m},()=>`<i class="${c}" style="--d:${n++*(k<5?35:14)}ms"></i>`).join('');
+ $$('.scB').forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});
+ $('#scD').innerHTML=`<div class="scH"><h3>${s[2]}</h3><strong>${scT(s)} 分</strong></div>`+s[3].map((q,j)=>k<5?`<div class="scQ c${j}"><span class="no">${j+1}</span><div><b>${q[0]}</b><p>${q[4]||'例：'}${q[2]}${q[3]?`<em>每種 ${q[1]} 分</em>`:''}</p></div><div class="pp">${Array.from({length:q[3]||1},()=>`<span>${pop('s'+j,q[1])}</span>`).join('')}</div><strong>${q[1]*(q[3]||1)}<small>分</small></strong></div>`
+  :`<div class="scQ l${j}"><span class="no">${['★','●','▲','✕'][j]}</span><div><b>${q[0]}</b></div><div class="pp"><span>${pop('v',q[1])}${pop('v half',q[2]-q[1])}${pop('v no0',10-q[2])}</span></div><strong>${q[2]?q[1]+'–'+q[2]:'0'}<small>分</small></strong></div>`).join('')
+  +`<p class="scE">${k<5?'例子是「大霧跟車」，你要寫自己的場景。':'實心是最少分，空心是最多可以再加的分。'}</p>`}
+$$('.scB').forEach((b,i)=>b.onclick=()=>{step=off(S[cur])+i;draw()});
 
 /* ---------- scenes ---------- */
 const SC=[['雨夜行車','晚上下大雨，前車和路牌模糊。','雨夜裏，辨認路牌和量度車距需要同一種資料嗎？'],['駛入隧道','隧道內衛星訊號中斷，前車減速。','收不到衛星，怎樣知道自己在哪裏？'],['自動泊車','停車場車位狹窄，車後有矮柱。','倒車時，如何知道矮柱在哪裏、離車有多近？'],['行人突然衝出','放學時，學生突然從巴士後跑出馬路。','怎樣認出他是「人」？怎樣知道他有多近？'],['路口讓救護車','大廈遮擋視線，救護車駛近路口。','你的車看不到它，誰可以預先通知？'],['逆光時看紅綠燈','傍晚陽光刺眼，難以分辨紅燈和綠燈。','攝像頭看不見，還可以由哪裏知道燈號？']];
@@ -2128,7 +2130,7 @@ function draw(){const s=S[cur],k=step-off(s);
  $('#pgN').textContent=(cur+1)+' / '+S.length;$('#prog i').style.width=(cur+1)/S.length*100+'%';
  $('#bPrev').disabled=!cur&&!step;$('#bNext').disabled=cur===S.length-1&&step>=max(s);
  $('#bNext').textContent=step<max(s)?'下一步 ▶':'下一頁 ▶';
- D3.show(id,k);ISO.show(id,k);if(id==='lab')labShow(k);
+ D3.show(id,k);ISO.show(id,k);if(id==='lab')labShow(k);if(id==='score')scShow(k);
  if(tab!==id){tab=id;notch(id==='cover');$('#notch').classList.toggle('xp',id==='quiz');pkShow(id);document.body.classList.toggle('cover',id==='cover');if(id==='rv')hub();if(/^p\d$/.test(id))lastP=id;if(from){if(from===id)from='';back()}if(id==='drop'){if(localPreview){$('#offlineNote').hidden=false;$('#st').textContent='本機預覽';$('#send').disabled=$('#get').disabled=true}else status()}}
  const h='#'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#stage').scrollTop=0}
 function go(i,k){cur=Math.max(0,Math.min(S.length-1,i));step=k==='end'?max(S[cur]):Math.min(k||0,max(S[cur]));draw()}
@@ -2138,11 +2140,11 @@ function next(){const s=S[cur];if(step<max(s)){step++;draw();return}if(tab==='fo
 function prev(){if(step>0){step--;draw()}else if(cur>0)go(cur-1,'end')}
 $('#bNext').onclick=$('#eR').onclick=next;$('#bPrev').onclick=$('#eL').onclick=prev;
 /* 由試講題或 PPT 頁跳去查資料後，可一鍵返回 */
-let from='',lastP='';const names={talk:'試講題目'};
+let from='',lastP='';
 const visit=id=>{const f=tab;goId(id);from=f;back()};
-function back(){const b=$('#back');b.hidden=!from||from===tab;if(from)b.textContent='◀ 返回　'+(names[from]||S.find(s=>s.dataset.id===from).dataset.name)}
+function back(){const b=$('#back');b.hidden=!from||from===tab;if(from)b.textContent='◀ 返回　'+S.find(s=>s.dataset.id===from).dataset.name}
 $('#back').onclick=()=>{const f=from;from='';goId(f);back()};
-$$('[data-go]').forEach(b=>b.onclick=()=>{if(b.closest('[data-id=talk]'))visit(b.dataset.go);else{from='';goId(b.dataset.go);back()}});
+$$('[data-go]').forEach(b=>b.onclick=()=>{from='';goId(b.dataset.go);back()});
 $$('[data-look]').forEach(b=>b.onclick=()=>visit('lab'));
 $('#resumePPT').onclick=()=>goId('p4');
 new MutationObserver(()=>{$('#resumePPT').hidden=$('#rcpt').hidden||lastP!=='p3'}).observe($('#rcpt'),{attributes:true,attributeFilter:['hidden']});
