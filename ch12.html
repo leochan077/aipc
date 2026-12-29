@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UBIlSKW4kM6LBOEYvDgsJVwePzqlCrUEj7AAkk8CPs8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UJ/uWuHj7hxKasgsBy9QexDz295LBoP3gpg8o/mjg9Q='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1145,6 +1145,17 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 #nav{right:auto;left:50%;transform:translateX(-50%);bottom:11px;height:46px;padding:0 6px;gap:4px;border-radius:23px;background:#05040F;box-shadow:0 0 0 2px var(--line),0 8px 20px #000A}
 #nav .btn{border:0;box-shadow:none;border-radius:17px;height:34px;padding:0 13px;background:none;white-space:nowrap;font-size:15px}#nav .btn:hover{background:var(--bg3)}#nav .btn.big{font-size:17px;padding:0 16px}#nav #bNext{background:var(--gold);color:#1A1440}#nav #bNext:hover{background:#FFE27A}#nav .btn:disabled{opacity:.35}
 #pg{border:0;border-radius:15px;background:var(--bg3);padding:4px 12px;min-width:92px}
+
+/* 2-1 題目橫幅 */
+.brH{position:relative;height:252px;flex:none;border:5px solid var(--gold);box-shadow:8px 8px 0 #000;overflow:hidden;background:#0A0826}#brI{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:50% 62%}
+.brX{position:absolute;inset:0;padding:16px 28px;background:linear-gradient(90deg,#0F0C2E 40%,#0F0C2EE0 54%,#0F0C2E33 78%,#0F0C2E00);display:flex;flex-direction:column;justify-content:space-between}
+.brL{margin:0;font-size:23px;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:14px}.brX h2{margin:0;font-size:52px;font-weight:900;line-height:1.18;color:#fff;text-shadow:4px 4px 0 #000}.brX h2 em{font-style:normal;color:var(--gold)}.brQ{margin:0;font-size:25px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000}.brQ b{color:var(--gold)}
+.brF{position:absolute;right:20px;bottom:14px;margin:0;padding:0;list-style:none;display:flex;gap:26px}.brF li{position:relative;font-size:26px;font-weight:900;color:#1A1440;background:var(--gold);padding:5px 16px;box-shadow:4px 4px 0 #000}.brF li+li::before{content:"▶";position:absolute;left:-23px;top:9px;font-size:18px;color:#fff;text-shadow:0 0 5px #000}
+[data-id=brief]{gap:16px}.brG .px{gap:7px;padding:11px 20px}.brS{grid-template-columns:1fr 1fr;gap:6px 14px;font-size:22px}.brS li::before{margin-right:9px}.brP{line-height:1.55}.brG .px:last-child{gap:9px}.brG .body{line-height:1.45}
+.brH{height:226px}.brX{padding:12px 28px 14px}.brX h2{font-size:50px;line-height:1.14}#brI{width:58%;object-position:50% 70%}
+[data-id=brief]{gap:14px}.brP{line-height:1.42;font-size:22px}.brG .px{gap:5px;padding:9px 20px}.brG h3{font-size:25px}.brB .px{padding:6px 18px}.brG .px:last-child{gap:8px}.brG .body{font-size:21px;line-height:1.4}
+.brH{height:248px}.brX h2{font-size:57px}.brQ{font-size:27px}#brI{filter:brightness(1.35)}
+.brX{background:linear-gradient(90deg,#0F0C2E 42%,#0F0C2EB0 56%,#0F0C2E22 74%,#0F0C2E00)}
 </style>
 </head>
 <body>
@@ -1242,12 +1253,11 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 
   <section class="slide" data-id="brief" data-name="報告總覽" data-stage="2" data-intro="1">
     <div class="intro"><span class="stg">STAGE 2</span><h2>選一個駕駛場景</h2><div class="mission"><span class="lab">MISSION</span><p>選一個危險場景，想想智能車要收集哪兩種資料。每個場景最多 3 組，先報先得。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
-    <h2 class="t"><span class="lvl bonus">2-1</span>小測報告總覽</h2>
-    <div class="px gold brT"><span class="k2">報告題目</span><p>選一個危險的駕駛場景，用 <b class="g">5 頁 PPT</b> 講解：智能車怎樣用<b class="g">兩種傳感器</b>看路、判斷和行動？</p></div>
+    <div class="brH"><img id="brI" alt=""><div class="brX"><p class="brL"><span class="lvl bonus">2-1</span>小測報告題目</p><h2>危險一刻，<br>智能車怎樣<em>化險為夷</em>？</h2><p class="brQ">選一個場景，用 <b>5 頁 PPT</b> 講解<b>兩種傳感器</b>的作用</p></div><ol class="brF"><li>看路</li><li>判斷</li><li>行動</li></ol></div>
     <div class="brG">
       <div class="px npu"><h3>六選一：駕駛場景</h3><ul class="brS"><li>雨夜行車</li><li>駛入隧道</li><li>自動泊車</li><li>行人突然衝出</li><li>路口讓救護車</li><li>逆光時看紅綠燈</li></ul><p class="body">每個場景最多 <b class="g">3 組</b>，先報先得。</p></div>
       <div class="px npu"><h3>5 頁 PPT 內容</h3><ol class="brP"><li>場景與潛在危險</li><li>兩種傳感器的功能</li><li>傳感器弱點與互補</li><li>感知、決策與執行</li><li>總結與資料來源</li></ol></div>
-      <div class="px npu"><h3>組別安排</h3><p class="body"><b class="g">一人或二人一組</b></p><p class="body"><b class="n">二人組</b>　甲做第 1、2 頁，<br>乙做第 3、4 頁，一起做第 5 頁</p><p class="body"><b class="n">一人組</b>　完成全部 5 頁</p><p class="body">選好後，在 2-3 頁登記學號。</p></div>
+      <div class="px npu"><h3>組別：<b class="g">一人或二人</b></h3><p class="body"><b class="n">二人組</b>　甲做第 1、2 頁，<br>乙做第 3、4 頁，一起做第 5 頁</p><p class="body"><b class="n">一人組</b>　完成全部 5 頁</p><p class="body">選好後，在 2-3 頁登記學號。</p></div>
     </div>
     <div class="brB">
       <div class="px"><span class="k2">評分</span><p>小組 <b class="g">80</b> ＋ 個人 <b class="g">20</b></p></div>
@@ -2020,7 +2030,7 @@ $('#reselect').onclick=()=>{const p=mine;setScene(-1);$$('.sc')[p]?.focus({preve
 $('#fHint').onclick=()=>{$('#fClue').hidden=false;$('#fHint').hidden=true};
 TOP.forEach(t=>t.onchange=()=>setScene(t.selectedIndex-1));
 $('#dSc').addEventListener('change',e=>choose(e.target.selectedIndex-1));
-choose(-1);
+choose(-1);$('#brI').src=PIC[0];
 
 /* ---------- fog demo ---------- */
 const bridge=(f,p)=>Object.assign(D3.SCN.Fog.st,{to:f?1:0,p:p||0,br:false});
