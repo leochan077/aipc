@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Iy82vYTRgKj+n4Lg6iLJECS4VhX5DSSX4e7HRk6U+I='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9g9o4K/e0wNA1Yy1JaaNfXpVZJO3W59K0gVrj6nExgE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>教師版 · 小測報告：智能駕駛</title>
@@ -1240,6 +1240,14 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 /* 3-1 至 3-5：每頁要包含的內容 */
 .inc{flex:1;padding:20px 26px;display:flex;flex-direction:column;gap:16px}.inc h3{margin:0;font-size:26px}.inc .bl{font-size:25px;gap:13px}.inc .note{margin:auto 0 0;font-size:18px;line-height:1.5;color:var(--mute)}
 .ppt12:has(.inc){grid-template-columns:560px 1fr}.inc h3{font-size:28px}.inc .bl{font-size:28px;gap:17px;line-height:1.35}.inc .bl li::before{top:14px}.inc .note{font-size:20px}.ppt12:has(.inc)>.f{display:flex;flex-direction:column}.ppt12:has(.inc) .mock{flex:1}
+
+/* 教師版 2-3 分組名單 */
+#jNames{margin-left:auto}#jNames+#jBig{margin-left:0}#jBig[hidden],.jrow[hidden],.nmBox[hidden],.nmF[hidden],.nmV[hidden]{display:none}
+.nmBox{flex:1;min-height:0;display:flex;margin-bottom:10px}.nmF{margin:auto;width:560px;padding:26px 32px;display:flex;flex-direction:column;gap:14px}.nmF h3{margin:0;font-size:28px}.nmF p{margin:0;font-size:20px;line-height:1.5}.nmF .inp{font-size:24px;padding:10px 14px;width:100%}.nmF .btn{font-size:24px;padding:10px}
+.nmV{flex:1;min-width:0;display:grid;grid-template-columns:1fr 372px;gap:20px}.nmV section{padding:12px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}.nmV h3{margin:0;font-size:27px;display:flex;justify-content:space-between;align-items:baseline}.nmV h3 b{font-size:22px}.nmA h3{color:var(--npu)}.nmB h3{color:var(--red)}
+#nmAl{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,54px);gap:0 24px;align-content:start}#nmBl{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,54px);gap:0 14px;align-content:start}
+.nmR{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--line);min-width:0}.nmQ{display:flex;gap:14px}.nmR small{font-size:16px;font-weight:700;color:var(--mute);white-space:nowrap}
+.nmW{display:flex;align-items:center;gap:7px;white-space:nowrap}.nmW i{font-style:normal;font-family:var(--pix);font-size:14px;color:var(--gold);min-width:26px;text-align:right}.nmW b{font-size:24px;font-weight:900}#nmBl .nmW{border-bottom:2px solid var(--line)}.nmZ{grid-column:1/-1;font-size:22px;font-weight:700;margin:10px 0}.nmZ.ok{color:var(--green)}
 html.beam{--bg:#F2F6FC;--bg2:#FFFFFF;--bg3:#E1EAF8;--line:#7489AE;--edge:#A9BAD4;--ink:#0B1A30;--mute:#2B405F;--dim:#475A76;--gold:#8A4B00;--green:#00623C;--red:#B0142B;--npu:#00558F;--cpu:#8F3E00;--gpu:#7A1C76;--ram:#4A2796;color-scheme:light}
 html.beam,html.beam body{background:#F2F2FC}
 html.beam #hud{background:#EEEEFB}
@@ -3565,6 +3573,27 @@ $$('.tl button').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw()});
 const h0=location.hash.slice(1),alias={review:'lab',sensors:'lab',ppt:'p1',schedule:'plan'};
 if(h0&&S.some(s=>s.dataset.id===(alias[h0]||h0)))goId(alias[h0]||h0);else go(0,0);
 addEventListener('hashchange',()=>{const i=location.hash.slice(1);if(i!==tab)goId(alias[i]||i)});
+/* 教師版 2-3：分組名單。姓名只在老師輸入密碼後由資料庫讀取，不會寫入網頁或瀏覽器儲存 */
+{const N={pw:'',map:{},busy:false},box=document.createElement('div'),btn=document.createElement('button'),big=$('#jBig'),sl=$('[data-id=join]');
+btn.className='btn sm';btn.id='jNames';btn.textContent='分組名單';big.before(btn);
+box.className='nmBox';box.hidden=true;box.innerHTML=`<form id="nmF" class="px gold nmF"><h3>顯示學生姓名</h3><p>請輸入收檔後台密碼。<br>重新整理網頁後要再輸入。</p><input class="inp" id="nmP" type="password" autocomplete="current-password" aria-label="收檔後台密碼"><p class="jmsg" id="nmE" role="alert"></p><button class="btn on" id="nmG">顯示名單</button></form>
+<div id="nmV" class="nmV" hidden><section class="px npu nmA"><h3>已有組<b id="nmAc"></b></h3><div id="nmAl"></div></section><section class="px red nmB"><h3>未有組<b id="nmBc"></b></h3><div id="nmBl"></div></section></div>`;
+sl.append(box);
+const row=sl.querySelector('.jrow'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const who=n=>{const e=el('span','nmW');e.append(el('i','',n),el('b','',(N.map[PK.cls]||{})[n]||'—'));return e};
+function paintN(){if(box.hidden)return;const m=N.map[PK.cls],d=PK.data;$('#nmF').hidden=!!m;$('#nmV').hidden=!m;if(!m)return;
+ const ros=d&&d.roster.length?d.roster:Object.keys(m).map(Number),P=d?[...d.picks].sort((a,b)=>a.nos[0]-b.nos[0]):[],has=new Set(P.flatMap(p=>p.nos)),no=ros.filter(n=>!has.has(n));
+ $('#nmAc').textContent=d?P.length+' 組　'+has.size+' 人':'正在連線';$('#nmBc').textContent=d?no.length+' 人':'';
+ $('#nmAl').replaceChildren(...(P.length?P.map(p=>{const r=el('div','nmR'),q=el('div','nmQ');q.append(...p.nos.map(who));r.append(q,el('small','',p.scene));return r}):[el('p','nmZ',d?'未有同學登記。':'正在連線')]));
+ $('#nmBl').replaceChildren(...(!d?[]:no.length?no.map(who):[el('p','nmZ ok',ros.length?'全班已有組 ✔':'未輸入名單')]))}
+async function getN(){const c=PK.cls;if(!N.pw||N.map[c]||N.busy)return;N.busy=true;$('#nmG').disabled=true;$('#nmE').textContent='';
+ try{const d=await callPick({a:'t_names',cls:c,pw:N.pw});if(d.names.length)N.map[c]=Object.fromEntries(d.names.map(x=>[x.no,x.name]));else $('#nmE').textContent=c+' 未有姓名名單。'}
+ catch(e){if(e.j)N.pw='';$('#nmE').textContent=e.message}
+ N.busy=false;$('#nmG').disabled=false;paintN()}
+$('#nmF').onsubmit=e=>{e.preventDefault();N.pw=$('#nmP').value.trim();$('#nmP').value='';if(!N.pw){$('#nmE').textContent='請輸入密碼。';return}getN()};
+const view=on=>{box.hidden=!on;row.hidden=on;big.hidden=on;btn.textContent=on?'◀ 返回登記':'分組名單';if(on){getN();paintN();if(!N.map[PK.cls])$('#nmP').focus()}};
+btn.onclick=()=>{view(box.hidden);btn.blur();if(!box.hidden&&!N.map[PK.cls])$('#nmP').focus()};
+const board0=board;board=function(){board0();paintN()};}
 
 /* 教師版：淺色／深色投影 */
 {const K='lesson12.projection.t',b=$('#bTheme'),R=document.documentElement;
