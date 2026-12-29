@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+wBOJIEz/8UZdlSqS5YJH4zbllTNMf0usAuR8j0L28='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-swGMgjEdnOJu4u55aPNumEU2NEFermwN7ZQY+kSlr6g='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1194,6 +1194,18 @@ body:not(.exam) #nEx,body:not(.exam) .toRep,body.exam #nMore,body.exam #quick .h
 body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{border-color:var(--green)}body.exam #prog i{background:var(--green)}#quick .toRep{background:var(--bg3);margin-left:4px}
 .nx#nEx{flex-shrink:0}
 .open .nx#nEx{max-width:600px}body.exam .nxp{display:none}
+/* 4-1 儀表板風格：斜格、低飽和色 */
+#score12{--a:#5BB8F0;--b:#EFB440;--e:#D3DBEA;--g:#43B7A0}
+#score12 .s0,#score12 .s1,#score12 .s2,#score12 .s3,#score12 .v{border:0;border-radius:0;clip-path:polygon(32% 0,100% 0,68% 100%,0 100%)}
+#score12 .s0{background:var(--a)}#score12 .s1{background:var(--b)}#score12 .s2{background:var(--e)}#score12 .s3{background:var(--g)}
+.c0{--c:var(--a)}.c1{--c:var(--b)}.c2{--c:var(--e)}.c3{--c:var(--g)}.l0{--c:var(--g)}.l1{--c:var(--b)}.l2{--c:#D9705A}.l3{--c:#7E88A6}
+#score12 .mini{gap:0;margin-top:3px}#score12 .mini i{width:11px;height:9px}.mini .s0+.s1,.mini .s1+.s2,.mini .s2+.s3{margin-left:6px}#score12 .mini .v{background:var(--a)}
+.scB{border-width:2px;border-color:#34406B;background:#131A35}.scB.on,.scB.me.on{border-color:var(--b);background:#1D2850;box-shadow:inset 6px 0 0 var(--b)}.scB strong,.scB.me strong{color:var(--ink)}.scB.on strong{color:var(--b)}.scB strong small{color:#98A4C6}.scB .scN,.scE,.scQ p{color:#A9B4D4}
+.scD{background:#131A35;border:2px solid #34406B;box-shadow:none}.scH{border-bottom:2px solid #34406B;padding-bottom:10px}.scH strong{color:var(--b)}
+.scQ{background:#0C1228;border:0;border-left:5px solid var(--c)}.scQ .no{background:none;border:2px solid var(--c);color:var(--c);font-size:23px}.scQ[class*=" l"]{grid-template-columns:1fr auto 118px}.scQ[class*=" l"] .no{display:none}
+#score12 .scQ .pp span{gap:0}#score12 .scQ .pp i{width:27px;height:32px;margin-left:-3px;animation:seg .28s ease-out both;animation-delay:var(--d)}@keyframes seg{from{opacity:0;transform:translateX(-8px)}}
+#score12 .scQ .v{background:var(--c)}#score12 .scQ .v.half{background:var(--c);opacity:.38;animation:none}#score12 .scQ .v.no0{background:#27304F;animation:none}
+.scK b{color:var(--ink);font-size:22px}
 </style>
 </head>
 <body>
@@ -1371,7 +1383,7 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 
   <section class="slide" data-id="score" data-name="評分表" data-stage="4" data-intro="1" data-steps="6" data-open="1">
     <div class="intro"><span class="stg">STAGE 4</span><h2>評分和交檔</h2><div class="mission"><span class="lab">MISSION</span><p>交檔前核對分數，看看有沒有漏寫。影片、特效和第三種傳感器不另加分。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
-    <h2 class="t"><span class="lvl lid">4-1</span>100 分，怎樣拿到手？<span class="scK"><b>1 個圖形 = 1 分</b></span></h2>
+    <h2 class="t"><span class="lvl lid">4-1</span>100 分，怎樣拿到手？<span class="scK"><b>1 格 = 1 分</b></span></h2>
     <div class="score12" id="score12"></div>
   </section>
 
@@ -2012,7 +2024,7 @@ function scShow(k){k=Math.max(0,Math.min(6,k));if(k===scI)return;scI=k;const s=S
  $$('.scB').forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});
  $('#scD').innerHTML=`<div class="scH"><h3>${s[2]}</h3><strong>${scT(s)} 分</strong></div>`+s[3].map((q,j)=>k<5?`<div class="scQ c${j}"><span class="no">${j+1}</span><div><b>${q[0]}</b><p>${q[4]||'例：'}${q[2]}${q[3]?`<em>每種 ${q[1]} 分</em>`:''}</p></div><div class="pp">${Array.from({length:q[3]||1},()=>`<span>${pop('s'+j,q[1])}</span>`).join('')}</div><strong>${q[1]*(q[3]||1)}<small>分</small></strong></div>`
   :`<div class="scQ l${j}"><span class="no">${['★','●','▲','✕'][j]}</span><div><b>${q[0]}</b></div><div class="pp"><span>${pop('v',q[1])}${pop('v half',q[2]-q[1])}${pop('v no0',10-q[2])}</span></div><strong>${q[2]?q[1]+'–'+q[2]:'0'}<small>分</small></strong></div>`).join('')
-  +`<p class="scE">${k<5?'例子是「大霧跟車」，你要寫自己的場景。':'實心是最少分，空心是最多可以再加的分。'}</p>`}
+  +`<p class="scE">${k<5?'例子是「大霧跟車」，你要寫自己的場景。':'亮格是最少分，暗色格是最多可以再加的分。'}</p>`}
 $$('.scB').forEach((b,i)=>b.onclick=()=>{step=off(S[cur])+i;draw()});
 
 /* ---------- scenes ---------- */
