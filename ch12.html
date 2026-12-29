@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IncnYU2wInxqLRgkL1NJBuNoiDBj49MjjL7zQ1Gu6BM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ztSuUNH7VVVtIAiQPuzXcZk7Qq1hsIR7+VBNq6WO9Hc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1237,6 +1237,9 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 .fmt1{flex:1;min-height:0;margin-bottom:12px;padding:6px 34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:.85fr 1fr}
 .fmt1>div{padding:16px 0 12px;display:flex;flex-direction:column;gap:10px;min-width:0}.fmt1>.q1,.fmt1>.q3{padding-right:32px;border-right:2px solid var(--line)}.fmt1>.q2,.fmt1>.q4{padding-left:32px}.fmt1>.q1,.fmt1>.q2{border-bottom:2px solid var(--line)}
 .fmt1 h3{margin:0;font-size:29px;color:var(--npu)}.fmt1 .fname{margin:0}
+/* 3-1 至 3-5：每頁要包含的內容 */
+.inc{flex:1;padding:20px 26px;display:flex;flex-direction:column;gap:16px}.inc h3{margin:0;font-size:26px}.inc .bl{font-size:25px;gap:13px}.inc .note{margin:auto 0 0;font-size:18px;line-height:1.5;color:var(--mute)}
+.ppt12:has(.inc){grid-template-columns:560px 1fr}.inc h3{font-size:28px}.inc .bl{font-size:28px;gap:17px;line-height:1.35}.inc .bl li::before{top:14px}.inc .note{font-size:20px}.ppt12:has(.inc)>.f{display:flex;flex-direction:column}.ppt12:has(.inc) .mock{flex:1}
 </style>
 </head>
 <body>
@@ -1383,7 +1386,7 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
   </section>
 
   <section class="slide" data-id="p1" data-name="PPT 第 1 頁" data-stage="3" data-intro="1" data-steps="1">
-    <div class="intro"><span class="stg">STAGE 3</span><h2>製作 5 頁 PPT</h2><div class="mission"><span class="lab">MISSION</span><p>左邊是要求，按 → 看右邊的示例。用自己的話寫，不要照抄示例。</p></div><ol class="route"><li data-n="1">場景與<br>潛在危險</li><li class="arrow" aria-hidden="true">▶</li><li data-n="2">兩種傳感器<br>的功能</li><li class="arrow" aria-hidden="true">▶</li><li data-n="3">傳感器弱點<br>與互補</li><li class="arrow" aria-hidden="true">▶</li><li data-n="4">感知、決策<br>與執行</li><li class="arrow" aria-hidden="true">▶</li><li data-n="5">總結與<br>資料來源</li></ol><p class="press">PRESS <span class="ar">→</span> START</p></div>
+    <div class="intro"><span class="stg">STAGE 3</span><h2>製作 5 頁 PPT</h2><div class="mission"><span class="lab">MISSION</span><p>左邊列出每頁要包含的內容，紅字是重點。按 → 看右邊的示例。用自己的話寫，不要照抄示例。</p></div><ol class="route"><li data-n="1">場景與<br>潛在危險</li><li class="arrow" aria-hidden="true">▶</li><li data-n="2">兩種傳感器<br>的功能</li><li class="arrow" aria-hidden="true">▶</li><li data-n="3">傳感器弱點<br>與互補</li><li class="arrow" aria-hidden="true">▶</li><li data-n="4">感知、決策<br>與執行</li><li class="arrow" aria-hidden="true">▶</li><li data-n="5">總結與<br>資料來源</li></ol><p class="press">PRESS <span class="ar">→</span> START</p></div>
   </section>
   <section class="slide" data-id="p2" data-name="PPT 第 2 頁" data-stage="3" data-steps="1"></section>
   <section class="slide" data-id="p3" data-name="PPT 第 3 頁" data-stage="3" data-steps="1"></section>
@@ -2209,18 +2212,18 @@ return {SCN,LAB,WX,WXN,MK,KEYS,lab:labInit,show(id,k){const n=ON[id];if(n)SCN[n]
 
 /* ---------- PPT pages ---------- */
 const PPT=[
- ['場景與危險',[['事情在甚麼時間、甚麼地點發生？'],['當時發生了甚麼事？'],['最大的危險是甚麼？可能造成甚麼後果？']],'在本頁寫上班別、學號和姓名。',
+ ['場景與危險',['<b class="no">班別</b>、<b class="no">學號</b>、<b class="no">姓名</b>','事件發生的<b class="no">時間</b>和<b class="no">地點</b>','<b class="no">發生甚麼事</b>','<b class="no">最大的危險</b>','可能造成的<b class="no">後果</b>'],'',
   '<h3>大霧跟車</h3><p>班別　學號及姓名</p><p><b>時間和地點：</b>早上 7 時，跨海大橋上</p><p><b>發生甚麼事：</b>橋上有大霧，前車突然減速。</p><p><b>最大的危險：</b>看不清前車，未及剎車可能追撞前車。</p>'],
- ['兩種傳感器',[['選擇適合場景的傳感器，寫出名稱。'],['說明它量度甚麼，或收集哪種資料。'],['解釋為甚麼這個場景需要這些資料。']],'寫兩種傳感器。加速度計與陀螺儀合計為一種。',
+ ['兩種傳感器',['兩種傳感器的<b class="no">名稱</b>','各自量度的<b class="no">資料</b>','場景需要這些資料的<b class="no">原因</b>'],'加速度計與陀螺儀合計為一種。',
   '<h3>用哪兩種傳感器？</h3><div class="bxs"><div class="bx"><p><b>毫米波雷達</b></p><p>量度車距和接近速度</p><p>霧中仍能追蹤車距</p></div><div class="bx y"><p><b>攝像頭</b></p><p>拍下路牌和行車線</p><p>協助辨認近處行車線</p></div></div>'],
- ['弱點和互補',[['哪種傳感器會受影響？有甚麼弱點？'],['場景中的甚麼因素造成這個弱點？'],['哪種傳感器可以補足它的不足？'],['具體補上甚麼資料？']],'可選用第 2 頁以外的傳感器。做完這一頁，先交一次檔。',
+ ['弱點和互補',['受影響的<b class="no">傳感器</b>和它的<b class="no">弱點</b>','造成弱點的<b class="no">場景因素</b>','負責補足的<b class="no">另一種傳感器</b>','它<b class="no">補上的資料</b>'],'可選用第 2 頁以外的傳感器。<br>做完這一頁，先交一次檔。',
   '<h3>弱點和互補</h3><div class="bx y"><p><b>攝像頭的弱點：</b>大霧遮住視線，看不清遠處的前車。</p></div><p style="text-align:center;font-weight:900">▼ 由另一種補上</p><div class="bx"><p><b>毫米波雷達補上：</b>前車的距離和接近速度。電波較少受霧影響。</p></div>'],
- ['判斷與行動',[['感知：哪種傳感器量度了甚麼？'],['決策：用「如果……就……」寫條件和指令。'],['執行：汽車收到指令後有甚麼實際動作？'],['在終端、邊緣還是雲端作決策？原因是甚麼？']],'',
+ ['判斷與行動',['<b class="no">感知</b>：傳感器量度到的資料','<b class="no">決策</b>：用<b class="no">「如果……就……」</b>寫指令','<b class="no">執行</b>：汽車的實際動作','<b class="no">在哪裏決策</b>：終端、邊緣或雲端','選擇這一層的<b class="no">原因</b>'],'',
   '<h3>感知 ▶ 決策 ▶ 執行</h3><div class="bxs"><div class="bx"><p><b>感知</b></p><p>雷達量到<br>車距縮短</p></div><div class="bx y"><p><b>決策</b></p><p>如果車距不足，就下令減速</p></div><div class="bx"><p><b>執行</b></p><p>剎車系統<br>令車減速</p></div></div><p><b>放在哪一層：</b>終端（車上的電腦）</p><p><b>原因：</b>要即時剎車，不可以等網絡傳送。</p>'],
- ['總結和來源',[['用一句話總結方案如何減低危險。'],['列出至少一個資料來源，例如課程網站。'],['整份報告：五頁齊全，列出學號和姓名。'],['整份報告：字體至少 24 號，每頁最多 5 行。']],'還要寫分工和 AI 使用情況。一人組寫「全部由我完成」。',
+ ['總結和來源',['<b class="no">一句總結</b>：方案怎樣減低危險','<b class="no">資料來源</b>：至少一個','<b class="no">分工</b>：誰做了甚麼','<b class="no">AI 使用情況</b>：用來做甚麼'],'一人組的分工寫「全部由我完成」。<br>沒有用 AI，也要寫明。',
   '<h3>總結和來源</h3><p><b>一句總結：</b>大霧中，雷達補上車距資料。車距不足時，車上的電腦下令減速。</p><p><b>分工：</b>甲製作第 1、2 頁，乙製作第 3、4 頁，共同完成第 5 頁。</p><p><b>資料來源：</b>課程網站第 11 課</p><p><b>AI 使用：</b>沒有使用</p>']];
 PPT.forEach((p,i)=>$(`[data-id=p${i+1}]`).insertAdjacentHTML('beforeend',`<h2 class="t"><span class="lvl acc">3-${i+1}</span>第 ${i+1} 頁　${p[0]}</h2>
- <div class="ppt12"><div class="col"><ul class="crit">${p[1].map(c=>`<li><span>${c[0]}</span></li>`).join('')}</ul>${p[2]?`<p class="note" style="font-size:18px;color:var(--mute)">${p[2]}</p>`:''}</div>
+ <div class="ppt12"><div class="col"><div class="px inc"><h3>這一頁要包含</h3><ul class="bl">${p[1].map(c=>`<li>${c}</li>`).join('')}</ul>${p[2]?`<p class="note">${p[2]}</p>`:''}</div></div>
  <div class="f" data-f="1"><div class="mock"><p class="cap">示例　大霧跟車　第 ${i+1} 頁</p>${p[3]}</div></div></div>
  <div class="px brief"><img class="thumb" alt="" hidden><div><label for="topic${i}">我的場景</label><select class="inp topic" id="topic${i}"><option value="">選擇場景</option></select></div><p class="ask" aria-live="polite"></p><span class="seg"><button class="btn sm" data-look>查傳感器</button>${i===2?'<button class="btn sm on" data-go="drop">提交第 1 至 3 頁</button>':''}</span></div>`));
 /* ---------- scenes ---------- */
