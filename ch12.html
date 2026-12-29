@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UrHWEe0xy/vC30h/KLN1ipQ8rukBn8AOipQbsUWfkq8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BRxLmSeSNxt4oXOxaobUPa4svWx1upz3SIPQd8ku9cw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1617,6 +1617,7 @@ class G3{
  const dark=this.cv.id==='cvLab'&&['night','tunnel'].includes(this.st.w);
  if(!dark)for(const face of this.F)if(face.L===0){const id='#'+face.c.map(v=>v.toString(16).padStart(2,'0')).join('');if(map[id])face.c=HEX(map[id])}
  }
+ if(isBeam())beamMap(this);
  this.view(); this.render();
     const o=this.ox; o.setTransform(OS,0,0,OS,0,0); o.clearRect(0,0,this.w,this.h); this.labelBoxes=[];if(this.draw2) this.draw2(this,o); }
   start(){ if(this.run) return; this.run=true;this.drew=false;let last=performance.now(); const tick=now=>{ if(!this.run) return;
@@ -2006,6 +2007,11 @@ function road(S,z0,z1,o){ o=o||{}; S.rect(-80,z0,80,z1,o.night?'#0E0C2C':'#26225
 const SCN={};
 function startScene(id){ Object.keys(SCN).forEach(k=>{ if(k!==id) SCN[k].stop(); }); if(SCN[id]) SCN[id].start(); }
 
+
+/* 淺色投影：把 3D 場景的夜空、地面和路面換成淺色 */
+const BM={'#445775':'#93a2ba','#0b0930':'#c3d8f0','#2b2672':'#f1f6fd','#07061e':'#c3d8f0','#141142':'#f1f6fd','#1a1750':'#dde7f4','#2f2a78':'#b4c4dc','#17143f':'#dde7f4','#262164':'#b4c4dc','#2a2670':'#8592ab'},BL={'#38bdf8':'#0077c8','#ff4d5e':'#d81e38','#ffd23f':'#b87a00','#a78bfa':'#6b42d8','#3be08f':'#00885a'};
+function beamMap(S){const h=c=>typeof c==='string'?c.toLowerCase():'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');S.sky=S.sky.map(c=>BM[h(c)]||c);
+ for(const f of S.F){const m=BM[h(f.c)];if(m)f.c=HEX(m)}for(const l of [...S.Ls,...S.Ps]){const m=typeof l.col==='string'&&BL[l.col.toLowerCase()];if(m)l.col=m}}
 
 const LAB={
  cam:{name:'攝像頭',col:'#FFD23F',how:'拍下彩色影像，再由電腦（AI）認出影像裏有甚麼。',good:'認得顏色、文字和圖案：交通燈、路牌、行車線',bad:'黑夜、逆光、大霧大雨看不清；一個鏡頭難直接量距離',old:'想像隔着滿是雨水的車窗看路牌。哪個字最難看清？',adv:'進階：一個攝像頭每秒約產生 20–40 MB 數據。'},

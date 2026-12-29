@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ZVuca5OO6OzAhP8QP4+VuHZIz0vKzp4kS2A8sTwmCg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ri1Xtj54nSVnGsTXKRFDK4WroCVByFd3pbuYJNReeUs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>教師版 · 小測報告：智能駕駛</title>
@@ -1232,6 +1232,267 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 .gC{display:grid;grid-template-columns:1.25fr 1.15fr .8fr;gap:10px}.gC>div{background:#131A35;border-left:4px solid #4A5887;border-radius:0 6px 6px 0;padding:6px 12px;min-width:0}.gC small{display:block;font-size:15px;color:#A9B4D4}.gC b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gC .ok{border-color:#43B7A0}.gC .ok b{color:#5FD3BB}.gC .no{border-color:#D9705A}.gC .no b{color:#FF9385}.gC .wait{border-color:#EFB440}.gC .wait b{color:#EFB440}#gW{margin:9px 0 0;font-size:18px;line-height:1.4;min-height:25px}
 .gR{gap:10px}.gR .gK{padding:7px 18px}.gR .gK h3{margin:0 0 1px}.gR .gK .body{line-height:1.42}.gR .gB{top:8px}.gPn{padding:8px 16px}.gPn h3{margin:0 0 5px;font-size:18px}.gC>div{padding:3px 12px}#gW{margin:6px 0 0;min-height:24px}
+html.beam{--bg:#F2F6FC;--bg2:#FFFFFF;--bg3:#E1EAF8;--line:#7489AE;--edge:#A9BAD4;--ink:#0B1A30;--mute:#2B405F;--dim:#475A76;--gold:#8A4B00;--green:#00623C;--red:#B0142B;--npu:#00558F;--cpu:#8F3E00;--gpu:#7A1C76;--ram:#4A2796;color-scheme:light}
+html.beam,html.beam body{background:#F2F2FC}
+html.beam #hud{background:#EEEEFB}
+html.beam #hudStage{color:#1A1440;background:#FFD23F;box-shadow:3px 3px 0 rgba(60,85,130,.28)}
+html.beam .xpbar{background:#FFFFFF}
+html.beam .xpbar i{background:repeating-linear-gradient(90deg,#FFD23F 0 10px,#D9A916 10px 12px)}
+html.beam .lvl{color:#1A1440;background:#7CCDF8;box-shadow:4px 4px 0 rgba(60,85,130,.28)}
+html.beam .lvl.bonus{background:#FFD23F}
+html.beam .lvl.boss{background:#FF8A95;color:#101925}
+html.beam .px{box-shadow:6px 6px 0 rgba(60,85,130,.28)}
+html.beam .btn.on{background:#FFD23F;color:#1A1440}
+html.beam .btn.ok{background:#7BE8B4;color:#05301C}
+html.beam .btn.no{background:#FF8A95;color:#101925}
+html.beam #pg{background:#EEEEFB}
+html.beam #jump{background:rgba(246,245,253,0.9)}
+html.beam .jp{background:#E6E5F8}
+html.beam .jp.cur{background:#DAD7F1}
+html.beam .jp .jx{border:2px solid #A9BAD4}
+html.beam .jp .jx.y{background:#7BE8B4;color:#05301C}
+html.beam .jp .jx.n{background:#FF8A95;color:#101925}
+html.beam #bar{background:#EEEEFB}
+html.beam #bar i{background:#7CCDF8}
+html.beam #toast{background:#FFFFFF}
+html.beam #unlock{background:rgba(247,247,253,0.72)}
+html.beam #notes{color:#1A1440;border-top:5px solid #AA8200}
+html.beam #notesHead{border-bottom:1px solid #A0861F}
+html.beam #notesClose{color:#5C5C5C;background:#EDB6BE}
+html.beam #notesClose:focus-visible{outline:3px solid #A9BAD4}
+html.beam .bdg{background:#FFFFFF;box-shadow:4px 4px 0 rgba(60,85,130,.28)}
+html.beam .bdg.got{background:#FBF9F1}
+html.beam .cover h1{text-shadow:none}
+html.beam .cover .ques b{text-shadow:none}
+html.beam .bubble{border:4px solid #A9BAD4;box-shadow:4px 4px 0 rgba(60,85,130,.28)}
+html.beam .map .nd{box-shadow:4px 4px 0 rgba(60,85,130,.28)}
+html.beam .intro .stg{color:#1A1440;background:#FFD23F;box-shadow:5px 5px 0 rgba(60,85,130,.28)}
+html.beam .intro h2{text-shadow:none}
+html.beam .intro .mission{box-shadow:6px 6px 0 rgba(60,85,130,.28)}
+html.beam #pop{background:rgba(247,247,253,0.8)}
+html.beam .art{background:#F0F0FB}
+html.beam #pkNum{text-shadow:none}
+html.beam #pkMax{background:#FFFFFF}
+html.beam #hudMode{color:#1A1440;background:#7BE8B4}
+html.beam b.a{color:#954900}
+html.beam b.y{color:#A008B7}
+html.beam b.l{color:#725700}
+html.beam b.d{color:#05638D}
+html.beam b.p{color:#116C3F}
+html.beam .chipz span{background:#EEEEFB}
+html.beam .chipz span.lit{background:#FFD23F;color:#1A1440}
+html.beam .pipe .pa i{background:#FFD23F}
+html.beam .it{background:#E6E5F8}
+html.beam .hs.on circle{stroke:#A9BAD4}
+html.beam .hs:focus-visible circle{stroke:#8A8A8A}
+html.beam .und .btn.picked{background:#FFD23F;color:#1A1440}
+html.beam .und .ubar{background:#FFFFFF}
+html.beam .und .ubar .g{background:#7BE8B4}
+html.beam .und .ubar .r{background:#FF8A95}
+html.beam .sa textarea,html.beam .ta{background:#FFFFFF}
+html.beam .wall .card{color:#1A1440;border:3px solid #A9BAD4}
+html.beam .bus{background:#F0F0FB}
+html.beam .mems{background:#F0F0FB}
+html.beam .meter .mb{background:#FFFFFF}
+html.beam .meter .mb i{background:#FFB870}
+html.beam .axis .ab{background:#FFFFFF}
+html.beam .axis.x .an{color:#BD0012}
+html.beam .axis.y .an{color:#116C3F}
+html.beam .axis.z .an{color:#05638D}
+html.beam .tilt{background:#F0F0FB}
+html.beam canvas.cv{background:#F0F0FB}
+html.beam .gyrobox{background:#F0F0FB}
+html.beam .cmp th{background:#EEEEFB}
+html.beam .cmp .ca{color:#954900}
+html.beam .cmp .cg{color:#A008B7}
+html.beam .pd .cur{background:#FFFFFF}
+html.beam .pd .cur i{background:#FFD23F}
+html.beam .prox{background:#F0F0FB}
+html.beam .tof{background:#F0F0FB}
+html.beam .formula{background:#EEEEFB}
+html.beam .depth svg{background:#F0F0FB}
+html.beam .tk{background:#E6E5F8}
+html.beam .tk .tops .btn.sel{background:#FFD23F;color:#1A1440}
+html.beam .lockmsg{background:#FFFFFF}
+html.beam .review .rv{background:#E6E5F8}
+html.beam .subcard .ansl span{background:#E6E5F8}
+html.beam .opts .btn .lc{background:#FFFFFF}
+html.beam #liveM{background:rgba(246,245,253,0.9)}
+html.beam .inp{background:#FFFFFF}
+html.beam #dash{background:#F2F2FC}
+html.beam .st.online .on2{background:#7BE8B4}
+html.beam .st .bar{background:#FFFFFF}
+html.beam .st .bar i{background:#FFD23F}
+html.beam .qtab th{background:#EEEEFB}
+html.beam .qtab tr.low td{background:#F9E7EB}
+html.beam .qtab .rate{background:#7BE8B4}
+html.beam #stuId{background:rgba(246,245,253,0.9)}
+html.beam #navL .btn.on{background:#FFD23F;color:#1A1440}
+html.beam select.btn{background-image:linear-gradient(45deg,transparent 50%,#FFD23F 50%),linear-gradient(135deg,#FFD23F 50%,transparent 50%)}
+html.beam select option{background:#DEDDF4;color:#532DFF}
+html.beam .dayc .dk{color:#1A1440;background:#7CCDF8}
+html.beam .walk{background:#F0F0FB}
+html.beam .axlb{stroke:#A9BAD4}
+html.beam .stepbox{background:#F0F0FB}
+html.beam .ph3d .fr{background:#FFFFFF}
+html.beam .ph3d .scr3 .nt{background:#FFFFFF}
+html.beam .ph3d .scr3 .ap{border:2px solid #A9BAD4}
+html.beam .ph3d .bk{background:#CCC9E9;border:5px solid #A9BAD4}
+html.beam .ph3d .bk span{color:#532DFF}
+html.beam .ph3d .bk .cam{background:#EEEEFB;border:3px solid #A9BAD4}
+html.beam .ph3d .bk .cam b{border:2px solid #A9BAD4}
+html.beam .ph3d .sl,html.beam .ph3d .sr{background:#BBB8E2;border:3px solid #A9BAD4}
+html.beam .ph3d .tp,html.beam .ph3d .bm{background:#BBB8E2;border:3px solid #A9BAD4}
+html.beam .ph3d .bm .usb{background:#FFFFFF}
+html.beam #undM{background:rgba(246,245,253,0.82)}
+html.beam .tag2{color:#1A1440}
+html.beam .dk2 .s{background:#7CCDF8}
+html.beam .iotbox{background:#ECEBFA}
+html.beam .sntabs .btn i{background:#FFD23F;color:#1A1440}
+html.beam .snbox{background:#ECEBFA}
+html.beam .snread{background:#FFFFFF}
+html.beam .ah .at{color:#1A1440}
+html.beam .ab svg{background:#ECEBFA}
+html.beam .sw-on .sw-knob{fill:#116C3F}
+html.beam .sntabs .btn.on i{background:#E7E4F7}
+html.beam #nav .btn.more{background:#FFD23F;color:#1A1440}
+html.beam #rotTip{background:#F2F2FC}
+html.beam #rotTip .ph{border:4px solid #AA8200}
+html.beam #rotTip h2{color:#725700}
+html.beam #rotTip button{border:3px solid #AA8200;color:#0A0820}
+html.beam #rotTip button.alt{border-color:#7489AE}
+html.beam .g3{background:#F0F0FB;box-shadow:6px 6px 0 rgba(60,85,130,.28)}
+html.beam .g3::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,0.08) 0 2px,transparent 2px 4px)}
+html.beam .g3cap{background:rgba(240,240,251,0.88);box-shadow:4px 4px 0 rgba(60,85,130,.28)}
+html.beam .sntabs .btn i{background:#FFD23F;color:#1A1440}
+html.beam .sntabs .btn.on i{background:#E7E4F7}
+html.beam .wxchips .cur{outline:3px solid #8A8A8A}
+html.beam #quick button.cur{color:#1A1440;background:#7CCDF8}
+html.beam #quick .hot.cur{background:#FFD23F}
+html.beam .sens svg{background:#F0F0FB}
+html.beam .art12{background:#F0F0FB}
+html.beam .art12 text{fill:#532DFF}
+html.beam .meter{background:#FFFFFF}
+html.beam .qL svg{background:#F0F0FB}
+html.beam .fb{background:#F9EDF9}
+html.beam .fb.ok{background:#EDFAF8}
+html.beam .sc[aria-pressed=true]{background:#DDD8EC}
+html.beam .crit li b{color:#1A1440;background:#FFD23F}
+html.beam .mock{color:#1A1440;border:6px solid #A9BAD4;box-shadow:8px 8px 0 rgba(60,85,130,.28)}
+html.beam .mock .bx{border:4px solid #A9BAD4}
+html.beam .tb th{background:#EEEEFB}
+html.beam .fname{background:#FFFFFF}
+html.beam .sr i{background:#FFFFFF}
+html.beam .sr i u{background:repeating-linear-gradient(90deg,#FFD23F 0 10px,#D9A916 10px 12px)}
+html.beam .sr.me i u{background:repeating-linear-gradient(90deg,#7CCDF8 0 10px,#2391c4 10px 12px)}
+html.beam .inp{background:#FFFFFF}
+html.beam .dz{background:#F0F0FB}
+html.beam .dz.over{background:#D9E8F5}
+html.beam .err{color:#BD0013}
+html.beam .upbar{background:#FFFFFF}
+html.beam .upbar i{background:#7BE8B4}
+html.beam .rcpt{background:#EDFAF8}
+html.beam .state.gr{color:#05301C;background:#7BE8B4}
+html.beam .state.r{color:#101925;background:#FF8A95}
+html.beam #prog{background:#EEEEFB}
+html.beam #prog i{background:#7CCDF8}
+html.beam #fImg{box-shadow:8px 8px 0 rgba(60,85,130,.28)}
+html.beam #quick .rvb.cur{background:#7BE8B4;color:#05301C}
+html.beam .hero{box-shadow:8px 8px 0 rgba(60,85,130,.28);background:#F0F0FB}
+html.beam .hero .tag{background:rgba(240,240,251,0.901961)}
+html.beam .motion{background:rgba(240,240,251,0.901961)}
+html.beam .heroT h1{text-shadow:none}
+html.beam .hs i{background:#FFFFFF}
+html.beam .hs u{background:#7BE8B4}
+html.beam #accV p{background:#FFFFFF}
+html.beam #accV .x{color:#BD0012}
+html.beam #accV .y{color:#116C3F}
+html.beam #accV .z{color:#05638D}
+html.beam .wxt td.bad{background:#F9EDF9}
+html.beam .tl .bar{background:#FFFFFF}
+html.beam .tl .bar u{background:#7BE8B4}
+html.beam .tl .done b{background:#7BE8B4;color:#05301C}
+html.beam .tl .cur b{background:#FFD23F;border-color:#8A8A8A;color:#1A1440}
+html.beam .isoV{background:#ECEBF9}
+html.beam .isoT .exam{background:#EDFAF8}
+html.beam .isoT .btn.ok{background:#7BE8B4;color:#05301C}
+html.beam .isoT .btn.no{background:#F0CCD8}
+html.beam .tok i{background:#7CCDF8;color:#0A0826;border:3px solid #A9BAD4}
+html.beam #labPh span{color:#5C5C5C}
+html.beam .wxcap{background:rgba(238,238,251,0.933333)}
+html.beam .wxcap.bad{color:#BD0013}
+html.beam .brS li::before{background:#FFD23F}
+html.beam .state.ok{color:#05301C;background:#7BE8B4}
+html.beam .jmsg{color:#BE0015}
+html.beam .jc i.e{color:#5950AE}
+html.beam .jc i.me{background:#FFD23F;color:#1A1440}
+html.beam .sh .hint{color:#006396}
+html.beam .notch{background:#F9F9FD}
+html.beam #hudHome:hover{background:#FFD23F;color:#1A1440}
+html.beam #quick button.cur{background:#7CCDF8;color:#1A1440}
+html.beam #quick .rvb.cur{background:#7BE8B4;color:#05301C}
+html.beam #quick .hot,html.beam #quick .hot.cur{background:#FFD23F;color:#1A1440}
+html.beam #nav{background:#F9F9FD}
+html.beam #nav #bNext{background:#FFD23F;color:#1A1440}
+html.beam #f1 b{color:#BD0012}
+html.beam #f2 span::before{background:#7CCDF8}
+html.beam #f3 em{color:#006396}
+html.beam .bl li::before{background:#FFD23F}
+html.beam .scB.on{background:#D3D0F0}
+html.beam .scQ{--c:#05638D;background:#EBEAF9}
+html.beam .c1{--c:#725700}
+html.beam .c2{--c:#BC0035}
+html.beam .c3{--c:#116C3F}
+html.beam .l0{--c:#116C3F}
+html.beam .l1{--c:#725700}
+html.beam .l2{--c:#BC0035}
+html.beam .l3{--c:#5D5695}
+html.beam .mini .v{background:#7CCDF8}
+html.beam .scQ .v.no0{border-color:#7489AE}
+html.beam body.exam #hudStage{background:#7BE8B4}
+html.beam body.exam #prog i{background:#7BE8B4}
+html.beam #score12{--a:#0E6295;--b:#7C560A;--e:#445E8E;--g:#26695B}
+html.beam .l2{--c:#A23B25}
+html.beam .l3{--c:#545D79}
+html.beam .scB{border-color:#7489AE;background:#E9ECF7}
+html.beam .scB.on,html.beam .scB.me.on{background:#DDE2F3}
+html.beam .scB strong small{color:#4C5C89}
+html.beam .scB .scN,html.beam .scE,html.beam .scQ p{color:#495B91}
+html.beam .scD{background:#E9ECF7;border:2px solid #7489AE}
+html.beam .scH{border-bottom:2px solid #7489AE}
+html.beam .scQ{background:#EEF1FA}
+html.beam #score12 .scQ .v.no0{background:#DEE2EF}
+html.beam .upG{--a:#0E6295;--b:#7C560A;--l:#D2D7E9;--p:#E9ECF7;--q:#EEF1FA;--m:#495B91}
+html.beam .upG .inp{border:1px solid #7489AE}
+html.beam .upG .inp[aria-invalid=true],html.beam .upG .dz[aria-invalid=true]{border-color:#ED5743}
+html.beam .upG .btn{border:1px solid #7489AE;background:#DDE2F3}
+html.beam .upG .dz{border:2px dashed #7489AE}
+html.beam .dz:hover,html.beam .upG .dz.over{background:#E2E7F7}
+html.beam .dz.has{border-color:#379583}
+html.beam .dz.has .dzx{color:#0C1228}
+html.beam .upG .err{color:#B81500}
+html.beam .upG .rcpt{border-left:6px solid #379583}
+html.beam .upG .rcpt .big{color:#1D6858}
+html.beam .upG #mMsg.gr{color:#1D6858}
+html.beam .upG #mMsg.err{color:#B81500}
+html.beam #drop .state.gr{background:#E7F7F4;color:#1D6858;border-color:#379583}
+html.beam #drop .state.r{background:#F3E7E9;color:#B81500;border-color:#D76952}
+html.beam .gR .gK.sel{background:#CDCDED;outline:3px solid #8A8A8A}
+html.beam .gPn{background:#EEF1FA;border:1px solid #7489AE}
+html.beam .gPn h3 small{color:#495B91}
+html.beam .gC>div{background:#E9ECF7;border-left:4px solid #7489AE}
+html.beam .gC small{color:#495B91}
+html.beam .gC .ok{border-color:#379583}
+html.beam .gC .ok b{color:#1D6858}
+html.beam .gC .no{border-color:#D76952}
+html.beam .gC .no b{color:#B81500}
+html.beam .gC .wait{border-color:#B57D0F}
+html.beam .gC .wait b{color:#7C560A}
+/* 淺色投影：手動微調 */
+html.beam .brH{--ink:#F6F4FF;--mute:#BDB7EC;--gold:#FFD23F;--npu:#38BDF8;--red:#FF4D5E;color:#F6F4FF}
+html.beam svg path[stroke="#2A2670"]{stroke:#D3DDED}
+html.beam #bTheme{white-space:nowrap}
+html.beam #labPh span{background:#3F5680;color:#fff}
 </style>
 </head>
 <body>
@@ -1550,7 +1811,7 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
   <button class="btn" id="back" hidden></button>
   <div id="photo" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="phT"><div class="px gold"><div class="jh"><h3 id="phT"></h3><button class="btn sm" id="phClose">關閉</button></div><div class="phRow"><img id="phImg" alt=""><div class="col"><p class="lead" id="phUse"></p><p class="body" id="phLook"></p><p class="note">相片：<span id="phBy"></span>，<a id="phLic" target="_blank" rel="noreferrer"></a>，已縮小。<br><a id="phSrc" target="_blank" rel="noreferrer">Commons 原圖</a>　<a id="phDoc" target="_blank" rel="noreferrer">用途參考</a></p><span class="seg"><button class="btn" id="phPrev">◀ 上一張</button><button class="btn" id="phNext">下一張 ▶</button></span></div></div></div></div>
   <button class="edge l" id="eL" aria-label="上一步">◀</button><button class="edge r" id="eR" aria-label="下一步">▶</button>
-  <div id="nav"><button class="btn big" id="bPrev">◀ 上一步</button><button id="pg" title="選頁（G）"><span id="pgN">1 / 1</span><small>☰ 選頁</small></button><button class="btn big" id="bNext">下一步 ▶</button><button class="btn" id="bPick">抽號 R</button><button class="btn" id="bFull">全螢幕 F</button></div>
+  <div id="nav"><button class="btn big" id="bPrev">◀ 上一步</button><button id="pg" title="選頁（G）"><span id="pgN">1 / 1</span><small>☰ 選頁</small></button><button class="btn big" id="bNext">下一步 ▶</button><button class="btn" id="bPick">抽號 R</button><button class="btn" id="bTheme" title="切換投影配色（P）">淺色 P</button><button class="btn" id="bFull">全螢幕 F</button></div>
   <div id="prog"><i></i></div>
   <div id="picker" hidden><div class="px gold pk"><span class="k">PLAYER</span><span id="pkNum">00</span><span class="pkt">號同學</span><span class="seg"><button class="btn on" id="pkAgain">再抽</button><button class="btn" id="pkClose">關閉</button></span></div></div>
   <div id="jump" hidden><div class="px gold"><div class="jh"><h3>選頁</h3><button class="btn sm" id="jClose">關閉</button></div><div id="jumpGrid"></div></div></div>
@@ -1618,6 +1879,7 @@ class G3{
  const dark=this.cv.id==='cvLab'&&['night','tunnel'].includes(this.st.w);
  if(!dark)for(const face of this.F)if(face.L===0){const id='#'+face.c.map(v=>v.toString(16).padStart(2,'0')).join('');if(map[id])face.c=HEX(map[id])}
  }
+ if(isBeam())beamMap(this);
  this.view(); this.render();
     const o=this.ox; o.setTransform(OS,0,0,OS,0,0); o.clearRect(0,0,this.w,this.h); this.labelBoxes=[];if(this.draw2) this.draw2(this,o); }
   start(){ if(this.run) return; this.run=true;this.drew=false;let last=performance.now(); const tick=now=>{ if(!this.run) return;
@@ -2007,6 +2269,11 @@ function road(S,z0,z1,o){ o=o||{}; S.rect(-80,z0,80,z1,o.night?'#0E0C2C':'#26225
 const SCN={};
 function startScene(id){ Object.keys(SCN).forEach(k=>{ if(k!==id) SCN[k].stop(); }); if(SCN[id]) SCN[id].start(); }
 
+
+/* 淺色投影：把 3D 場景的夜空、地面和路面換成淺色 */
+const BM={'#445775':'#93a2ba','#0b0930':'#c3d8f0','#2b2672':'#f1f6fd','#07061e':'#c3d8f0','#141142':'#f1f6fd','#1a1750':'#dde7f4','#2f2a78':'#b4c4dc','#17143f':'#dde7f4','#262164':'#b4c4dc','#2a2670':'#8592ab'},BL={'#38bdf8':'#0077c8','#ff4d5e':'#d81e38','#ffd23f':'#b87a00','#a78bfa':'#6b42d8','#3be08f':'#00885a'};
+function beamMap(S){const h=c=>typeof c==='string'?c.toLowerCase():'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');S.sky=S.sky.map(c=>BM[h(c)]||c);
+ for(const f of S.F){const m=BM[h(f.c)];if(m)f.c=HEX(m)}for(const l of [...S.Ls,...S.Ps]){const m=typeof l.col==='string'&&BL[l.col.toLowerCase()];if(m)l.col=m}}
 
 const LAB={
  cam:{name:'攝像頭',col:'#FFD23F',how:'拍下彩色影像，再由電腦（AI）認出影像裏有甚麼。',good:'認得顏色、文字和圖案：交通燈、路牌、行車線',bad:'黑夜、逆光、大霧大雨看不清；一個鏡頭難直接量距離',old:'想像隔着滿是雨水的車窗看路牌。哪個字最難看清？',adv:'進階：一個攝像頭每秒約產生 20–40 MB 數據。'},
@@ -3315,6 +3582,13 @@ $$('.tl button').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw()});
 const h0=location.hash.slice(1),alias={review:'lab',sensors:'lab',ppt:'p1',schedule:'plan'};
 if(h0&&S.some(s=>s.dataset.id===(alias[h0]||h0)))goId(alias[h0]||h0);else go(0,0);
 addEventListener('hashchange',()=>{const i=location.hash.slice(1);if(i!==tab)goId(alias[i]||i)});
+
+/* 教師版：淺色／深色投影 */
+{const K='lesson12.projection.t',b=$('#bTheme'),R=document.documentElement;
+const set=(on,save)=>{R.classList.toggle('beam',on);b.textContent=on?'深色 P':'淺色 P';b.setAttribute('aria-pressed',String(on));if(save)try{localStorage.setItem(K,on?'light':'dark')}catch(e){}};
+let v=null;try{v=localStorage.getItem(K)}catch(e){}set(v!=='dark');
+b.onclick=()=>{set(!R.classList.contains('beam'),true);b.blur()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^p$/i.test(e.key))b.click()})}
 
 })();
 </script>
