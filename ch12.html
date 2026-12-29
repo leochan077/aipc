@@ -1112,6 +1112,14 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 [data-id=quiz] .qL{width:600px;flex:none;gap:14px}[data-id=quiz] .g3.bot3{width:600px;height:auto;flex:1}[data-id=quiz] .qL .px{padding:12px 18px}[data-id=quiz] .qL .body{font-size:23px;line-height:1.5}
 #quizBox{gap:14px}#quizBox .lead{line-height:1.4;margin:0}#quizBox .opts{flex:1;min-height:0;grid-auto-rows:1fr;gap:14px}#quizBox .opts .btn{display:flex;align-items:center;font-size:24px;padding:8px 18px}#quizBox .opts .btn b{font-size:18px;margin-right:16px;flex:none}#quizBox .fb{font-size:22px;padding:10px 16px}#quizBox .small{margin:0;font-size:18px}
 [data-id=quiz] .row{margin-bottom:10px}#qS,#quizBox .fb{white-space:pre-line}
+/* 2-1 報告總覽 */
+.brT{display:flex;align-items:center;gap:18px;padding:12px 20px}.brT p{margin:0;font-size:24px;font-weight:700;line-height:1.5}.brT .k2,.brB .k2{font-family:var(--zh);font-size:20px;font-weight:900;margin:0;flex:none;color:var(--gold)}.brB .k2.rd{color:var(--red)}
+.brG{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:18px;flex:1;min-height:0}.brG .px{padding:14px 20px;display:flex;flex-direction:column;gap:9px}.brG h3{margin:0;font-size:24px;color:var(--npu)}.brG .body{font-size:20px;line-height:1.5;margin:0}
+.brS{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:9px 12px;font-size:21px;font-weight:700}.brS li{white-space:nowrap}.brG .brS+.body{margin-top:auto}
+.brP{margin:0;padding-left:30px;font-size:21px;font-weight:700;line-height:1.72}.brP li::marker{color:var(--gold);font-family:var(--pix);font-size:15px}
+.brB{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:18px;margin-bottom:10px}.brB .px{display:flex;align-items:center;gap:18px;padding:10px 20px}.brB p{margin:0;font-size:21px;font-weight:700;line-height:1.45}
+.brG{grid-template-columns:1.02fr .9fr 1.12fr}.brG h3{font-size:26px}.brS{grid-template-columns:1fr;gap:3px;font-size:23px;line-height:1.55}.brS li::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold);margin-right:13px;vertical-align:4px}.brP{padding-left:42px;font-size:23px;line-height:2.05}.brG .body{font-size:22px}.brG .px{gap:8px}.brG .px:last-child{gap:13px}
+.brS{gap:2px;font-size:22px;line-height:1.45}.brP{line-height:1.9}.brG .px{padding:12px 20px}.brB{grid-template-columns:1.02fr .9fr 1.12fr}.brB .px{gap:14px;padding:9px 18px}.brB p{font-size:20px}.brG>*,.brB>*{min-width:0}
 </style>
 </head>
 <body>
@@ -1205,16 +1213,31 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
     <div class="row grow"><div class="col qL"><div class="g3 bot3"><canvas class="g3c" id="cvBot"></canvas><canvas class="g3o" id="ovBot"></canvas></div><div class="px"><p class="body" id="qS"></p></div></div><div class="col grow c12" id="quizBox"></div></div>
   </section>
 
-  <section class="slide" data-id="scene" data-name="選場景" data-stage="2" data-intro="1">
+  <section class="slide" data-id="brief" data-name="報告總覽" data-stage="2" data-intro="1">
     <div class="intro"><span class="stg">STAGE 2</span><h2>選一個駕駛場景</h2><div class="mission"><span class="lab">MISSION</span><p>選一個危險場景，想想智能車要收集哪兩種資料。每個場景最多 3 組，先報先得。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
-    <h2 class="t"><span class="lvl bonus">2-1</span>選一個場景，再向老師報學號<span class="aiNote">圖片由 AI 生成，沒有指定車上有哪些傳感器</span></h2>
+    <h2 class="t"><span class="lvl bonus">2-1</span>小測報告總覽</h2>
+    <div class="px gold brT"><span class="k2">報告題目</span><p>選一個危險的駕駛場景，用 <b class="g">5 頁 PPT</b> 講解：智能車怎樣用<b class="g">兩種傳感器</b>看路、判斷和行動？</p></div>
+    <div class="brG">
+      <div class="px npu"><h3>六選一：駕駛場景</h3><ul class="brS"><li>雨夜行車</li><li>駛入隧道</li><li>自動泊車</li><li>行人突然衝出</li><li>路口讓救護車</li><li>逆光時看紅綠燈</li></ul><p class="body">每個場景最多 <b class="g">3 組</b>，先報先得。</p></div>
+      <div class="px npu"><h3>5 頁 PPT 內容</h3><ol class="brP"><li>場景與潛在危險</li><li>兩種傳感器的功能</li><li>傳感器弱點與互補</li><li>感知、決策與執行</li><li>總結與資料來源</li></ol></div>
+      <div class="px npu"><h3>組別安排</h3><p class="body"><b class="g">一人或二人一組</b></p><p class="body"><b class="n">二人組</b>　甲做第 1、2 頁，<br>乙做第 3、4 頁，一起做第 5 頁</p><p class="body"><b class="n">一人組</b>　完成全部 5 頁</p><p class="body">選好後向老師報學號登記。</p></div>
+    </div>
+    <div class="brB">
+      <div class="px"><span class="k2">評分</span><p>小組 <b class="g">80</b> ＋ 個人 <b class="g">20</b></p></div>
+      <div class="px"><span class="k2">匯報</span><p>一人 <b class="g">2</b> 分鐘，二人 <b class="g">3</b> 分鐘<br>另加 <b class="g">1</b> 分鐘答問</p></div>
+      <div class="px red"><span class="k2 rd">截止</span><p><b class="g">1 月 5 日</b>交稿及匯報<br>不設補測</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-id="scene" data-name="選場景" data-stage="2">
+    <h2 class="t"><span class="lvl bonus">2-2</span>選一個場景，再向老師報學號<span class="aiNote">圖片由 AI 生成，沒有指定車上有哪些傳感器</span></h2>
     <div class="scs" id="scs"></div>
     <p class="sceneAsk" id="sceneAsk">按一個場景。六個場景的評分準則相同。</p>
     <div id="focus" hidden><img id="fImg" alt=""><div class="col"><h3 id="fName" tabindex="-1"></h3><p class="lead" id="fDesc"></p><div class="px npu slim"><p class="lead" id="fAsk"></p></div><button class="btn sm" id="fHint">需要提示？</button><p class="body" id="fClue" hidden></p><p class="body reg"><b class="g">每個場景限 3 組。</b>向老師報學號，登記後才算選定。</p><span class="seg"><button class="btn" id="reselect">重新選擇</button><button class="btn" data-go="limits">看傳感器限制</button><button class="btn on" data-go="p1">開始做 PPT ▶</button></span></div></div>
   </section>
 
   <section class="slide" data-id="limits" data-name="場景限制表" data-stage="2">
-    <h2 class="t"><span class="lvl bonus">2-2</span>換個環境，傳感器有甚麼限制？</h2>
+    <h2 class="t"><span class="lvl bonus">2-3</span>換個環境，傳感器有甚麼限制？</h2>
     <div class="lims" id="lims"></div>
     <p class="sceneAsk use"><b>PPT 第 2 頁</b>　兩種傳感器各提供甚麼資料？<br><b>PPT 第 3 頁</b>　只靠一種，還欠甚麼？另一種如何補足？</p>
   </section>
