@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pHNHYgh/WTNJt/rn97yRKdtNSoubfyBHVIg61+t3agY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMMqc+NY+sg7kUeTGtL3O5S0gEeAS/wqHZmrn3SLF7M='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1169,6 +1169,9 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .f3 p{word-break:keep-all;overflow-wrap:anywhere}#f1,#f2{font-size:25px;line-height:1.5}#f2 span{margin-bottom:8px}#f2 span::before{top:14px}.f3 h4{font-size:26px}
 #focus:not([hidden]){padding-right:16px}
 .fTop .seg .btn{font-size:22px;padding:11px 20px}
+
+.sh th{font-size:21px}.sh td{font-size:22px;padding:8px 16px;word-break:keep-all;overflow-wrap:anywhere}.sh td:nth-child(3){width:430px}.sh td:nth-child(2){font-size:21px}.sh td:first-child{font-size:22px;color:var(--npu)}.sh .btn{font-size:19px}
+.sh td{height:78px;padding:6px 16px;line-height:1.38}.sh th{padding:5px 16px}
 </style>
 </head>
 <body>
@@ -1311,13 +1314,7 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
   <section class="slide" data-id="sheet" data-name="我的報告大綱" data-stage="2">
     <h2 class="t"><span class="lvl bonus">2-4</span>我的報告大綱<button class="btn sm" id="shT" data-go="join">◀ 先登記學號和場景</button></h2>
     <div class="shH" id="shH"></div>
-    <table class="tb sh"><thead><tr><th>PPT</th><th>主題</th><th>要寫甚麼</th><th>你的場景：想一想</th><th>建議分工</th><th></th></tr></thead><tbody id="shB"></tbody></table>
-  </section>
-
-  <section class="slide" data-id="limits" data-name="場景限制表" data-stage="2">
-    <h2 class="t"><span class="lvl bonus">2-5</span>換個環境，傳感器有甚麼限制？</h2>
-    <div class="lims" id="lims"></div>
-    <p class="sceneAsk use"><b>PPT 第 2 頁</b>　兩種傳感器各提供甚麼資料？<br><b>PPT 第 3 頁</b>　只靠一種，還欠甚麼？另一種如何補足？</p>
+    <table class="tb sh"><thead><tr><th>PPT</th><th>主題</th><th>要寫甚麼</th><th>你的場景：想一想</th><th></th></tr></thead><tbody id="shB"></tbody></table>
   </section>
 
   <section class="slide" data-id="p1" data-name="PPT 第 1 頁" data-stage="3" data-intro="1" data-steps="1">
@@ -2027,11 +2024,9 @@ const guiding=[
 ];
 
 const TOP=$$('.topic');
-const LIM=[['攝像頭在<b class="no">黑夜</b>難拍清細節；<b class="no">大雨</b>令光散射，也影響激光雷達。','激光雷達自行發射激光，黑夜可用。毫米波雷達量車距較少受影響，但讀不到路牌。'],['隧道內<b class="no">衛星訊號</b>可能中斷。','利用入口的位置和速度，配合加速度和轉動資料，短暫推算位置。時間愈長，誤差可能愈大。'],['超聲波<b class="no">量度範圍有限</b>，不能判斷遠處的路況。','低速倒車時，可量度車尾與附近矮柱的距離。'],['行人從巴士後跑出，<b class="no">視線被擋住</b>。','想一想：辨認行人，和量度他與車的距離，各需要甚麼資料？'],['Cybercab <b class="no">看不到</b>大廈另一邊的救護車。','想一想：誰能較早發現它？Cybercab 需要收到甚麼消息？'],['<b class="no">強光</b>遮蓋影像細節，攝像頭難拍清燈號。','雷達可量度車距，但單憑車距分不出紅燈和綠燈。']];
 SC.forEach((s,i)=>{
  [$('#dSc'),...TOP].forEach(x=>x.append(new Option(s[0],s[0])));
  $('#scs').insertAdjacentHTML('beforeend',`<button class="sc" data-i="${i}" aria-pressed="false"><img src="${PIC[i]}" alt=""><span><b>${s[0]}</b>${s[1]}</span></button>`);
- $('#lims').insertAdjacentHTML('beforeend',`<div class="px lim" data-i="${i}"><div><img src="${PIC[i]}" alt=""><b class="t2">${s[0]}</b></div><div><p>${LIM[i][0]}</p><p>${LIM[i][1]}</p></div></div>`);
 });
 const F3=[
  ['前車突然減速。路面濕滑，剎車要更長距離，<b>可能追撞</b>。',['前車有多遠？','路牌寫甚麼？'],'<b>攝像頭</b>：黑夜和大雨令影像模糊。','雨夜裏，哪種仍能量度車距？'],
@@ -2043,7 +2038,6 @@ const F3=[
 let mine=-1;
 function choose(i){mine=i;const s=SC[i];
  $$('.sc').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- $$('.lim').forEach((b,j)=>b.classList.toggle('mine',i===j));
  $('#focus').hidden=!s;
  if(s){$('#fImg').src=PIC[i];$('#fImg').alt='AI 生成的虛構情境。'+sceneDescriptions[i];$('#fName').textContent=s[0];$('#fDesc').textContent=s[1];const x=F3[i];$('#f1').innerHTML=x[0];$('#f2').innerHTML=x[1].map(q=>`<span>${q}</span>`).join('');$('#f3').innerHTML=x[2]+`<em>想一想：${x[3]}</em>`}
  TOP.forEach((t,p)=>{t.value=s?s[0]:'';const b=t.closest('.brief'),im=b.querySelector('.thumb');im.hidden=!s;if(s)im.src=PIC[i];b.querySelector('.ask').textContent=s&&guiding[i][p]||prompts[p]})}
@@ -2335,10 +2329,10 @@ const toastJ=t=>{$('#jWarn').textContent=t;setTimeout(()=>$('#jWarn').textConten
 $('#jCls').onchange=()=>{PK.cls=$('#jCls').value;PK.data=null;PK.edit=false;jmsg('');board();pkLoad()};
 $('#jBig').onclick=()=>{const s=$('[data-id=join]'),v=s.classList.toggle('big');$('#jBig').textContent=v?'◀ 返回登記':'放大名單'};
 $('#toJoin').onclick=()=>{if(mine>=0)$('#jSc').value=SC[mine][0];from='';goId('join')};
-const OUT=[['場景與<br>潛在危險','時間和地點、事情經過、最大的危險和後果'],['兩種傳感器<br>的功能','寫兩種：傳感器名稱、量度甚麼資料、為甚麼這個場景需要'],['傳感器弱點<br>與互補','哪種有弱點、受甚麼因素影響、由哪種補足、補上甚麼資料'],['感知、決策<br>與執行','量度了甚麼；用「如果……就……」寫決策；汽車的動作；在哪一層決策和原因'],['總結與<br>資料來源','一句總結、資料來源、分工、AI 使用情況']];
-function sheet(){const m=PK.me,i=m?SC.findIndex(s=>s[0]===m.scene):mine,two=m&&m.nos.length>1,w=k=>!m?'—':!two?m.nos[0]+' 號':k<2?m.nos[0]+' 號':k<4?m.nos[1]+' 號':'一起做';
+const OUT=[['場景與<br>潛在危險','時間和地點、事情經過、最大的危險和後果'],['兩種傳感器<br>的功能','寫兩種：傳感器名稱、量度甚麼資料、為甚麼這個場景需要'],['傳感器弱點<br>與互補','哪種有弱點、受甚麼因素影響、由哪種補足、補上甚麼資料'],['感知、決策<br>與執行','量度甚麼、用「如果……就……」決策、<br>汽車的動作、在哪一層決策和原因'],['總結與<br>資料來源','一句總結、資料來源、分工、AI&nbsp;使用情況']];
+function sheet(){const m=PK.me,i=m?SC.findIndex(s=>s[0]===m.scene):mine;
  $('#shH').innerHTML=(m?`<b class="g">${m.cls}　${nosT(m.nos)}</b>`:'<b class="g">未登記</b>')+`<span>場景　<b>${i>=0?SC[i][0]:'未選擇'}</b></span><span>截止　<b class="no">1 月 5 日</b></span>`;
- $('#shB').innerHTML=OUT.map((o,k)=>`<tr><td><b>第 ${k+1} 頁</b><small>${PPT[k][1]} 分</small></td><td><b class="n">${o[0]}</b></td><td>${o[1]}</td><td class="hint">${i>=0&&guiding[i][k]||(k===4?'你的方案怎樣減低這個危險？':'先選場景，這裏會顯示提示。')}</td><td><b class="ok">${w(k)}</b></td><td><button class="btn sm" data-p="p${k+1}">開始 ▶</button></td></tr>`).join('');
+ $('#shB').innerHTML=OUT.map((o,k)=>`<tr><td><b>第 ${k+1} 頁</b></td><td><b class="n">${o[0]}</b></td><td>${o[1]}</td><td class="hint">${i>=0&&guiding[i][k]||(k===4?'你的方案怎樣減低這個危險？':'先選場景，這裏會顯示提示。')}</td><td><button class="btn sm" data-p="p${k+1}">開始 ▶</button></td></tr>`).join('');
  $('#shT').hidden=!!m;$$('#shB [data-p]').forEach(b=>b.onclick=()=>{from='';goId(b.dataset.p);back()})}
 function pkShow(id){if(id==='join'){if(!PK.me&&mine>=0&&!$('#jSc').value)$('#jSc').value=SC[mine][0];board()}pkPoll(id==='join');if(id==='sheet')sheet()}
 SC.forEach(s=>$('#jSc').append(new Option(s[0],s[0])));
