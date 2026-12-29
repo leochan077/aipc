@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lzasn39bKPmu4OipyjMCtulJ4j5w/pNXxhVqSQ3PDto='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pHNHYgh/WTNJt/rn97yRKdtNSoubfyBHVIg61+t3agY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1161,6 +1161,13 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .brB{grid-template-columns:.85fr .95fr 1.2fr 1.1fr}.brB p{white-space:nowrap}.brB .px{gap:12px;padding:6px 16px}
 .brG .px,.brG .px:last-child{gap:5px;padding:7px 26px}.brG h3{font-size:25px;line-height:1.35}.brS{font-size:24px;line-height:1.35;gap:6px 18px}.brP{font-size:23px;line-height:1.36}.brB .px{justify-content:flex-start}.brB .k2{min-width:0}
 .brB .k2.rd{display:block}
+
+/* 2-2 場景三格 */
+#focus:not([hidden]){display:flex;flex-direction:column;gap:20px;flex:1;min-height:0;margin-bottom:10px}.fTop{display:grid;grid-template-columns:520px 1fr;gap:30px}#fImg{width:520px;height:260px;aspect-ratio:auto}.fTop .col{gap:12px;justify-content:center}#fName{font-size:42px;line-height:1.15}#focus .lead{font-size:26px;margin:0}.reg{margin:0;font-size:21px;line-height:1.45}
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;min-height:0}.f3 .px{position:relative;padding:12px 18px;display:flex;flex-direction:column;gap:8px}.f3 h4{margin:0;font-size:25px;font-weight:900;white-space:nowrap}.f3 p{margin:0;font-size:22px;line-height:1.45;font-weight:700}.f3 .fk{font-size:16px;line-height:1.2;color:var(--mute)}#f1 b{color:#FF8A95}#f3 b{color:var(--gold)}#f2 span{display:block;padding-left:24px;position:relative;margin-bottom:6px}#f2 span::before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;background:var(--npu)}#f3 em{display:block;font-style:normal;margin-top:7px;color:#BFE9FF}
+
+.f3 p{word-break:keep-all;overflow-wrap:anywhere}#f1,#f2{font-size:25px;line-height:1.5}#f2 span{margin-bottom:8px}#f2 span::before{top:14px}.f3 h4{font-size:26px}
+#focus:not([hidden]){padding-right:16px}
 </style>
 </head>
 <body>
@@ -1275,7 +1282,10 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
     <h2 class="t"><span class="lvl bonus">2-2</span>選一個場景，然後登記<span class="aiNote">圖片由 AI 生成，沒有指定車上有哪些傳感器</span></h2>
     <div class="scs" id="scs"></div>
     <p class="sceneAsk" id="sceneAsk">按一個場景。六個場景的評分準則相同。</p>
-    <div id="focus" hidden><img id="fImg" alt=""><div class="col"><h3 id="fName" tabindex="-1"></h3><p class="lead" id="fDesc"></p><div class="px npu slim"><p class="lead" id="fAsk"></p></div><button class="btn sm" id="fHint">需要提示？</button><p class="body" id="fClue" hidden></p><p class="body reg"><b class="g">每個場景限 3 組。</b>下一步輸入學號，登記後才算選定。</p><span class="seg"><button class="btn" id="reselect">重新選擇</button><button class="btn" data-go="limits">看傳感器限制</button><button class="btn on" id="toJoin">去登記 ▶</button></span></div></div>
+    <div id="focus" hidden>
+      <div class="fTop"><img id="fImg" alt=""><div class="col"><h3 id="fName" tabindex="-1"></h3><p class="lead" id="fDesc"></p><p class="body reg"><b class="g">每個場景限 3 組。</b><br>登記學號後才算選定。</p><span class="seg"><button class="btn" id="reselect">重新選擇</button><button class="btn" data-go="limits">看傳感器限制</button><button class="btn on" id="toJoin">去登記 ▶</button></span></div></div>
+      <div class="f3"><div class="px red"><p class="fk"><span>PPT 第 1 頁</span></p><h4 class="no">① 危險在哪裏？</h4><p id="f1"></p></div><div class="px npu"><p class="fk"><span>PPT 第 2 頁</span></p><h4 class="n">② 車要知道甚麼？</h4><p id="f2"></p></div><div class="px gold"><p class="fk"><span>PPT 第 3 頁</span></p><h4 class="g">③ 哪種傳感器有弱點？</h4><p id="f3"></p></div></div>
+    </div>
   </section>
 
   <section class="slide" data-id="join" data-name="選題登記" data-stage="2">
@@ -2022,17 +2032,23 @@ SC.forEach((s,i)=>{
  $('#scs').insertAdjacentHTML('beforeend',`<button class="sc" data-i="${i}" aria-pressed="false"><img src="${PIC[i]}" alt=""><span><b>${s[0]}</b>${s[1]}</span></button>`);
  $('#lims').insertAdjacentHTML('beforeend',`<div class="px lim" data-i="${i}"><div><img src="${PIC[i]}" alt=""><b class="t2">${s[0]}</b></div><div><p>${LIM[i][0]}</p><p>${LIM[i][1]}</p></div></div>`);
 });
+const F3=[
+ ['前車突然減速。路面濕滑，剎車要更長距離，<b>可能追撞</b>。',['前車有多遠？','路牌寫甚麼？'],'<b>攝像頭</b>：黑夜和大雨令影像模糊。','雨夜裏，哪種仍能量度車距？'],
+ ['導航不知道車在哪裏，<b>可能錯過出口</b>。前車又突然減速。',['車駛了多遠、轉了多少？','前車有多遠？'],'<b>衛星定位</b>：隧道內訊號可能中斷。','沒有衛星，靠甚麼資料推算位置？'],
+ ['矮柱在車尾附近，司機未必看到，<b>可能撞上</b>。',['矮柱在哪裏？','離車尾有多近？'],'<b>攝像頭</b>：拍到矮柱，但難以準確量度距離。','近距離，用哪種傳感器量度？'],
+ ['巴士擋住視線，太遲發現，<b>可能撞倒學生</b>。',['衝出來的是不是人？','他離車有多近？'],'<b>毫米波雷達</b>：量到距離，但難以分辨是人還是路牌。','哪種傳感器可以認出是人？'],
+ ['大廈擋住視線，太遲讓路，<b>可能相撞或阻礙救援</b>。',['救護車在哪裏？','正駛向哪個方向？'],'<b>車上的攝像頭和雷達</b>：視線被大廈擋住。','誰可以預先通知附近車輛？'],
+ ['看錯或看漏紅燈，<b>可能衝燈相撞</b>。',['現在是甚麼燈號？','離停止線有多遠？'],'<b>攝像頭</b>：強光直射，看不清燈號的顏色。','還可以由哪裏得知燈號？']];
 let mine=-1;
 function choose(i){mine=i;const s=SC[i];
  $$('.sc').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  $$('.lim').forEach((b,j)=>b.classList.toggle('mine',i===j));
  $('#focus').hidden=!s;
- if(s){$('#fImg').src=PIC[i];$('#fImg').alt='AI 生成的虛構情境。'+sceneDescriptions[i];$('#fName').textContent=s[0];$('#fDesc').textContent=s[1];$('#fAsk').textContent=s[2];$('#fClue').textContent=clues[i];$('#fClue').hidden=true;$('#fHint').hidden=false}
+ if(s){$('#fImg').src=PIC[i];$('#fImg').alt='AI 生成的虛構情境。'+sceneDescriptions[i];$('#fName').textContent=s[0];$('#fDesc').textContent=s[1];const x=F3[i];$('#f1').innerHTML=x[0];$('#f2').innerHTML=x[1].map(q=>`<span>${q}</span>`).join('');$('#f3').innerHTML=x[2]+`<em>想一想：${x[3]}</em>`}
  TOP.forEach((t,p)=>{t.value=s?s[0]:'';const b=t.closest('.brief'),im=b.querySelector('.thumb');im.hidden=!s;if(s)im.src=PIC[i];b.querySelector('.ask').textContent=s&&guiding[i][p]||prompts[p]})}
 const setScene=i=>{if(busy)return;$('#dSc').value=i<0?'':SC[i][0];freshFile();choose(i)};
 $$('.sc').forEach(b=>b.onclick=()=>{setScene(+b.dataset.i);$('#fName').focus({preventScroll:true})});
 $('#reselect').onclick=()=>{const p=mine;setScene(-1);$$('.sc')[p]?.focus({preventScroll:true})};
-$('#fHint').onclick=()=>{$('#fClue').hidden=false;$('#fHint').hidden=true};
 TOP.forEach(t=>t.onchange=()=>setScene(t.selectedIndex-1));
 $('#dSc').addEventListener('change',e=>choose(e.target.selectedIndex-1));
 choose(-1);$('#brI').src=PIC[0];
