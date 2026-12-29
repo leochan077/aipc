@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7QS12JA5E7T08H4IzQRE3FzWSHiGpDqQSEIMLOz16AQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+wBOJIEz/8UZdlSqS5YJH4zbllTNMf0usAuR8j0L28='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1188,6 +1188,12 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
 .mini .v{background:var(--npu)}.scQ .v{background:var(--c);border:3px solid var(--c);width:24px;height:24px}.scQ .v.half{background:none}.scQ .v.no0{background:none;border-color:#3A3470}
 .scE{margin:0;font-size:19px;color:var(--mute)}.scK{margin-left:auto;font-size:24px}.scK b{color:var(--gold)}
 .scQ{grid-template-columns:44px 1fr auto 104px}.scQ p em{font-style:normal;color:var(--c);font-weight:700;margin-left:12px}
+
+/* 小測報告、考試溫習分區 */
+body:not(.exam) #nEx,body:not(.exam) .toRep,body.exam #nMore,body.exam #quick .hot,.jp[hidden]{display:none!important}
+body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{border-color:var(--green)}body.exam #prog i{background:var(--green)}#quick .toRep{background:var(--bg3);margin-left:4px}
+.nx#nEx{flex-shrink:0}
+.open .nx#nEx{max-width:600px}body.exam .nxp{display:none}
 </style>
 </head>
 <body>
@@ -1195,13 +1201,13 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
   <header id="hud"><div class="notch" id="notch">
     <a id="hudHome" href="index.html" title="返回課程首頁" aria-label="返回課程首頁">⌂</a>
     <button id="nTog" type="button" aria-expanded="false" aria-controls="nMore" title="展開選單"><span id="hudStage">START</span><span id="hudName">智能駕駛小測報告</span><i class="chev" aria-hidden="true"></i></button>
-    <nav id="quick" aria-label="快速前往"><div class="nx" id="nMore"><button data-go="lab">複習</button><button data-go="scene">場景</button><button data-go="p1">做 PPT</button><button data-go="score">評分</button><button data-go="rv" class="rvb">溫習站</button></div><button data-go="drop" class="hot">交檔／取回</button></nav>
+    <nav id="quick" aria-label="快速前往"><div class="nx" id="nMore"><button data-go="lab">複習</button><button data-go="scene">場景</button><button data-go="p1">做 PPT</button><button data-go="score">評分</button></div><div class="nx" id="nEx"><button data-go="rv">溫習首頁</button><button data-go="t8">第 8 課</button><button data-go="t9">第 9 課</button><button data-go="t10">第 10 課</button><button data-go="t11">第 11 課</button><button data-go="test">自測</button></div><button data-go="drop" class="hot">交檔／取回</button><button data-go="cover" class="toRep">回小測報告</button></nav>
     <div class="nx nxp"><span class="xp-lbl">XP</span><div class="xpbar"><i id="xpFill"></i></div><span id="xpNum">0</span></div>
   </div></header>
 
   <section class="slide cover3d" data-id="cover" data-name="封面" data-stage="0">
     <div class="hero"><canvas id="cvCover" role="img" aria-label="金色 Cybercab 在夜晚沿跨海大橋行駛，前方有一輛藍色貨車"></canvas><button class="btn sm motion" id="coverMotion" type="button" hidden>❚❚ 動畫</button><span class="tag">高二電腦 · 單元六 · 第 12 課</span></div>
-    <div class="heroT"><div><h1>智能駕駛小測報告</h1><p class="ques">用 <b>5</b> 頁 PPT，講解無人駕駛車輛怎樣<em>看路</em>、<em>判斷</em>和<em>行動</em></p></div><div class="heroB"><button class="btn on" id="startB">開始上課 ▶</button><button class="btn" data-go="rv">考試溫習站</button></div></div>
+    <div class="heroT"><div><h1>智能駕駛小測報告</h1><p class="ques">用 <b>5</b> 頁 PPT，講解無人駕駛車輛怎樣<em>看路</em>、<em>判斷</em>和<em>行動</em></p></div><div class="heroB"><button class="btn on" id="startB">開始上課 ▶</button><button class="btn" data-go="rv">考試溫習（另一區）</button></div></div>
   </section>
 
   <section class="slide" data-id="plan" data-name="兩日安排" data-stage="0" data-steps="3">
@@ -1217,7 +1223,7 @@ button.sr{cursor:pointer}button.sr:hover{border-color:var(--gold)}.sr>b:first-ch
   </section>
 
   <section class="slide" data-id="lab" data-name="傳感器" data-stage="1" data-intro="1" data-steps="5" data-open="0">
-    <div class="intro"><span class="stg">STAGE 1</span><h2>複習：車怎樣看路和行動？</h2><div class="mission"><span class="lab">MISSION</span><p>先重溫報告要用的知識。考試前再到「溫習站」，溫習第 8 至 11 課。</p></div><ol class="route"><li data-n="1">傳感器的<br>種類與功能</li><li class="arrow" aria-hidden="true">▶</li><li data-n="2">傳感器的<br>互補作用</li><li class="arrow" aria-hidden="true">▶</li><li data-n="3">感知、決策<br>與執行</li><li class="arrow" aria-hidden="true">▶</li><li data-n="4">終端、邊緣<br>與雲端分工</li><li class="arrow" aria-hidden="true">▶</li><li data-n="5">大霧環境<br>行車示範</li><li class="arrow" aria-hidden="true">▶</li><li data-n="6">概念應用<br>鞏固練習</li></ol><p class="press">PRESS <span class="ar">→</span> START</p></div>
+    <div class="intro"><span class="stg">STAGE 1</span><h2>複習：車怎樣看路和行動？</h2><div class="mission"><span class="lab">MISSION</span><p>先重溫報告要用的知識。</p></div><ol class="route"><li data-n="1">傳感器的<br>種類與功能</li><li class="arrow" aria-hidden="true">▶</li><li data-n="2">傳感器的<br>互補作用</li><li class="arrow" aria-hidden="true">▶</li><li data-n="3">感知、決策<br>與執行</li><li class="arrow" aria-hidden="true">▶</li><li data-n="4">終端、邊緣<br>與雲端分工</li><li class="arrow" aria-hidden="true">▶</li><li data-n="5">大霧環境<br>行車示範</li><li class="arrow" aria-hidden="true">▶</li><li data-n="6">概念應用<br>鞏固練習</li></ol><p class="press">PRESS <span class="ar">→</span> START</p></div>
     <h2 class="t"><span class="lvl">1-1</span>六種傳感器：各自量度甚麼？<span class="aiNote">可拖動轉角度。車款參考 Cybercab，傳感器配置是教學假設。</span></h2>
     <div class="seg sntabs" id="labS"></div>
     <div class="row grow">
@@ -2119,25 +2125,27 @@ $$('#labW .btn').forEach(b=>b.onclick=()=>{D3.lab().w=b.dataset.v;labShow()});
 const S=$$('.slide'),ST=['START','STAGE 1','STAGE 2','STAGE 3','STAGE 4','EXAM'];
 const off=s=>s.dataset.intro?1:0,max=s=>off(s)+(+s.dataset.steps||0);
 let cur=0,step=0;
+/* 小測報告和考試溫習是兩區：各自翻頁、各自頁碼 */
+const isEx=s=>s.dataset.stage==='5',zone=()=>S.filter(s=>isEx(s)===isEx(S[cur]));
 function draw(){const s=S[cur],k=step-off(s);
  S.forEach(x=>x.classList.toggle('active',x===s));
  const it=s.querySelector('.intro');if(it)it.classList.toggle('hide',step>0);
  $$('.f',s).forEach(f=>f.classList.toggle('on',+f.dataset.f<=k));
  $$('.st',s).forEach(g=>g.classList.toggle('on',g.dataset.s.split(',').includes(String(k))));
  $('#hudStage').textContent=ST[s.dataset.stage];$('#hudName').textContent=s.dataset.name==='封面'?'智能駕駛小測報告':s.dataset.name;
- const id=s.dataset.id,stg=+s.dataset.stage,q=id==='drop'?'drop':['','lab','scene','p1','score','rv'][stg];
+ const id=s.dataset.id,stg=+s.dataset.stage,q=id==='drop'?'drop':stg===5?({r8:'t8',r8m:'t8',r9:'t9',r9l:'t9',r10:'t10',r11:'t11'}[id]||id):['','lab','scene','p1','score'][stg];
  $$('#quick button').forEach(b=>b.classList.toggle('cur',b.dataset.go===q));
- $('#pgN').textContent=(cur+1)+' / '+S.length;$('#prog i').style.width=(cur+1)/S.length*100+'%';
- $('#bPrev').disabled=!cur&&!step;$('#bNext').disabled=cur===S.length-1&&step>=max(s);
- $('#bNext').textContent=step<max(s)?'下一步 ▶':'下一頁 ▶';
+ const zn=zone(),zi=zn.indexOf(s),zEnd=zi===zn.length-1&&step>=max(s);document.body.classList.toggle('exam',isEx(s));$('#pgN').textContent=(zi+1)+' / '+zn.length;$('#prog i').style.width=(zi+1)/zn.length*100+'%';
+ $('#bPrev').disabled=!zi&&!step;$('#bNext').disabled=false;
+ $('#bNext').textContent=step<max(s)?'下一步 ▶':zEnd?(isEx(s)?'下一題 ▶':'開始做 PPT ▶'):'下一頁 ▶';
  D3.show(id,k);ISO.show(id,k);if(id==='lab')labShow(k);if(id==='score')scShow(k);
  if(tab!==id){tab=id;notch(id==='cover');$('#notch').classList.toggle('xp',id==='quiz');pkShow(id);document.body.classList.toggle('cover',id==='cover');if(id==='rv')hub();if(/^p\d$/.test(id))lastP=id;if(from){if(from===id)from='';back()}if(id==='drop'){if(localPreview){$('#offlineNote').hidden=false;$('#st').textContent='本機預覽';$('#send').disabled=$('#get').disabled=true}else status()}}
  const h='#'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#stage').scrollTop=0}
 function go(i,k){cur=Math.max(0,Math.min(S.length-1,i));step=k==='end'?max(S[cur]):Math.min(k||0,max(S[cur]));draw()}
 /* 直接前往某頁時跳過開場畫面，並顯示全部內容 */
 const goId=id=>{const i=S.findIndex(s=>s.dataset.id===id);if(i>=0)go(i,S[i].dataset.open?off(S[i]):'end')};
-function next(){const s=S[cur];if(step<max(s)){step++;draw();return}if(tab==='fog'&&fogNext())return;if(tab==='quiz'&&quizNext())return;if(tab==='trap'&&trapNext())return;if(tab==='test'&&testNext())return;if(tab==='long'&&longNext())return;if(cur<S.length-1)go(cur+1,0)}
-function prev(){if(step>0){step--;draw()}else if(cur>0)go(cur-1,'end')}
+function next(){const s=S[cur];if(step<max(s)){step++;draw();return}if(tab==='fog'&&fogNext())return;if(tab==='quiz'&&quizNext())return;if(tab==='trap'&&trapNext())return;if(tab==='test'&&testNext())return;if(tab==='long'&&longNext())return;const z=zone(),i=z.indexOf(s);if(i<z.length-1)go(S.indexOf(z[i+1]),0);else goId(isEx(s)?'rv':'sheet')}
+function prev(){if(step>0){step--;draw()}else{const z=zone(),i=z.indexOf(S[cur]);if(i>0)go(S.indexOf(z[i-1]),'end')}}
 $('#bNext').onclick=$('#eR').onclick=next;$('#bPrev').onclick=$('#eL').onclick=prev;
 /* 由試講題或 PPT 頁跳去查資料後，可一鍵返回 */
 let from='',lastP='';
@@ -2153,8 +2161,8 @@ let ph=0;const photo=n=>{ph=(n+PH.length)%PH.length;const p=PH[ph];$('#phT').tex
 const phShut=()=>{$('#photo').hidden=true;$('#labPh').focus({preventScroll:true})};
 $('#labPh').onclick=()=>photo(D3.KEYS.indexOf(D3.lab().s));$('#startB').onclick=next;
 $('#phPrev').onclick=()=>photo(ph-1);$('#phNext').onclick=()=>photo(ph+1);$('#phClose').onclick=phShut;$('#photo').onclick=e=>{if(e.target.id==='photo')phShut()};
-$('#jumpGrid').innerHTML=S.map((s,i)=>`<button class="jp" data-j="${i}"><b>${i+1}</b><span class="jt">${s.dataset.name}</span></button>`).join('');
-const jump=o=>{$('#jump').hidden=!o;if(o){$$('.jp').forEach((b,i)=>b.classList.toggle('cur',i===cur));$$('.jp')[cur].focus()}};
+$('#jumpGrid').innerHTML=S.map((s,i)=>`<button class="jp" data-j="${i}"><b>${S.filter(isEx).includes(s)?S.filter(isEx).indexOf(s)+1:S.filter(x=>!isEx(x)).indexOf(s)+1}</b><span class="jt">${s.dataset.name}</span></button>`).join('');
+const jump=o=>{$('#jump').hidden=!o;if(o){$('#jump h3').textContent=isEx(S[cur])?'選頁：考試溫習':'選頁：小測報告';$$('.jp').forEach((b,i)=>{b.classList.toggle('cur',i===cur);b.hidden=isEx(S[i])!==isEx(S[cur])});$$('.jp')[cur].focus()}};
 $$('.jp').forEach((b,i)=>b.onclick=()=>{jump(false);goId(S[i].dataset.id)});
 $('#pg').onclick=()=>jump(true);$('#jClose').onclick=()=>jump(false);$('#jump').onclick=e=>{if(e.target.id==='jump')jump(false)};
 const full=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
@@ -2179,7 +2187,7 @@ addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='Escape'&&nPi
  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
  else if(/^f$/i.test(e.key))full();else if(/^g$/i.test(e.key))jump(true);else if(/^r$/i.test(e.key))pickNo();
- else if(e.key==='Home')go(0,0)});
+ else if(e.key==='Home')go(S.indexOf(zone()[0]),0)});
 /* 整個畫面按視窗縮放；手機直向時轉為橫向 */
 let wide=0;
 function fit(){const w=innerWidth,h=innerHeight,typing=/INPUT|SELECT/.test(document.activeElement?.tagName||'');if(typing&&w===wide&&matchMedia('(pointer:coarse)').matches)return;wide=w;
