@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-swGMgjEdnOJu4u55aPNumEU2NEFermwN7ZQY+kSlr6g='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PpyRDNxbhp25M9Rz91UtxHYo29ctOqb96Rge8O3onks='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://xiegjhgzxgjsnsqgascf.supabase.co https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小測報告：智能駕駛</title>
@@ -1206,6 +1206,24 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
 #score12 .scQ .pp span{gap:0}#score12 .scQ .pp i{width:27px;height:32px;margin-left:-3px;animation:seg .28s ease-out both;animation-delay:var(--d)}@keyframes seg{from{opacity:0;transform:translateX(-8px)}}
 #score12 .scQ .v{background:var(--c)}#score12 .scQ .v.half{background:var(--c);opacity:.38;animation:none}#score12 .scQ .v.no0{background:#27304F;animation:none}
 .scK b{color:var(--ink);font-size:22px}
+
+/* 4-2 提交及取回：分頁、三個步驟、檔案卡、回條 */
+.upG{--a:#5BB8F0;--b:#EFB440;--l:#34406B;--p:#131A35;--q:#0C1228;--m:#A9B4D4;display:grid;grid-template-columns:1fr 350px;gap:20px;flex:1;min-height:0;margin-bottom:10px}
+.upM{display:flex;flex-direction:column;min-height:0}.upT{display:flex;gap:4px}.upT button{font:inherit;font-size:21px;font-weight:700;color:var(--m);background:none;border:0;border-bottom:4px solid transparent;padding:6px 24px 8px;cursor:pointer}.upT button[aria-selected=true]{color:var(--ink);border-color:var(--b)}.upT button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.upP.px{flex:1;min-height:0;background:var(--p);border:1px solid var(--l);border-radius:10px;box-shadow:none;padding:14px 22px;display:flex;flex-direction:column;overflow:auto}.upP[hidden]{display:none!important}
+#upSend .form{display:flex;flex-direction:column;gap:14px}.upS h3{margin:0 0 7px;font-size:20px;display:flex;align-items:center;gap:10px}.upS h3 i{font-style:normal;width:27px;height:27px;border-radius:50%;border:2px solid var(--a);color:var(--a);display:grid;place-items:center;font-size:16px}
+.r4{display:grid;grid-template-columns:100px 100px 1fr 1.35fr;gap:14px}.r3{display:grid;grid-template-columns:150px 1fr 210px;gap:18px;align-items:center}.upG .fld label{font-size:17px;color:var(--m);margin-bottom:4px}.fld small{font-size:14px;margin-left:8px;opacity:.8}.upG .note{color:var(--m);font-size:16.5px;margin:0;line-height:1.45}
+.upG .inp{background:var(--q);border:1px solid #4A5887;border-radius:6px;font-size:21px;height:44px;padding:4px 12px}.upG .inp:focus{outline:2px solid var(--a);border-color:var(--a)}.upG .inp[aria-invalid=true],.upG .dz[aria-invalid=true]{border-color:#F0705F}
+.upG .btn{border:1px solid #4A5887;border-radius:6px;box-shadow:none;background:#1D2850}.upG .btn.on{background:var(--b);border-color:var(--b);color:#14182B}.upG .btn:disabled{opacity:.65}.upG .send{margin:0;width:100%;height:48px;padding:0 10px;font-size:21px}
+.upG .dz{margin:0;display:flex;align-items:center;gap:18px;text-align:left;min-height:104px;padding:12px 20px;border:2px dashed #4A5887;border-radius:10px;background:var(--q)}.dz:hover,.upG .dz.over{border-color:var(--a);background:#132046}.dz>div{flex:1;min-width:0}.dzi{width:46px;height:46px;fill:none;stroke:var(--a);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.dzx{display:none}.dzb{font-size:18px;font-weight:700;border:1px solid var(--a);color:var(--a);border-radius:6px;padding:8px 18px;white-space:nowrap}.dzb::before{content:"選擇檔案"}
+.dz.has{border-style:solid;border-color:#43B7A0}.dz.has .dzi{display:none}.dz.has .dzx{display:grid;place-items:center;width:58px;height:58px;border-radius:8px;background:#43B7A0;color:#0C1228;font-weight:900;font-size:17px;flex:none}.dz.has .dzb::before{content:"更換檔案"}.dz.has .dzt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#badField{display:none}.upG .err{font-size:18px;color:#FF9385;margin:10px 0 0}.upG .err:empty{display:none}.upG .upbar{height:8px;border:0;border-radius:4px;background:var(--q);margin-top:12px;overflow:hidden;flex:none}.upG .upbar i{background:var(--a)}
+.upR{display:none}.done .upR{display:flex;flex-direction:column;justify-content:center;gap:22px;flex:1}#upSend.done>.form,#upSend.done>.upbar{display:none}.upG .rcpt{margin:0;border:0;border-left:6px solid #43B7A0;background:var(--q);border-radius:0 10px 10px 0;padding:20px 26px}.upG .rcpt p{font-size:20px;margin:8px 0;color:var(--m)}.upG .rcpt .big{font-size:31px;color:#5FD3BB;margin-bottom:14px}.upG .rcpt .big::before{content:"✓";margin-right:14px}.upRb{display:flex;gap:14px}.upRb .btn{font-size:20px;padding:10px 22px}
+#retrieve{gap:18px}#retrieve .upS h3{font-size:24px}.r4.out{grid-template-columns:110px 130px 1fr 190px;align-items:end;gap:16px}#get{width:100%;height:44px;padding:0;font-size:20px}.upG #mMsg{font-size:20px;margin:6px 0 0;color:var(--m)}.upG #mMsg.gr{color:#5FD3BB}.upG #mMsg.err{color:#FF9385}
+.upN{margin-top:46px;background:var(--p);border:1px solid var(--l);border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}.upN h3{margin:0;font-size:21px}.upN .bl{font-size:19px;font-weight:400;line-height:1.5;gap:8px}.upN .bl li{padding-left:20px}.upN .bl li::before{width:7px;height:7px;top:11px;border-radius:50%;background:var(--a)}.upK{margin:4px 0 8px;font-size:19px;line-height:1.5;border-left:4px solid var(--b);background:var(--q);padding:10px 14px}.upK b{color:var(--b)}
+#drop h2 .state{border-radius:16px;border:1px solid;font-size:17px;padding:3px 16px;margin-left:16px;font-family:var(--zh)}#drop .state.gr{background:#12382F;color:#5FD3BB;border-color:#43B7A0}#drop .state.r{background:#3A1D22;color:#FF9385;border-color:#D9705A}
+.upG{grid-template-columns:minmax(0,1fr) 350px}.upM{min-width:0}#upSend .form{flex:1;justify-content:space-evenly;gap:10px;min-width:0}.upG .dz{min-height:116px}.upN{padding:14px 22px;gap:9px}.upN .bl{gap:6px;line-height:1.45}.upK{margin:2px 0 4px;padding:8px 14px}
+.upF{margin-top:auto!important;border-top:1px solid var(--l);padding-top:14px}
 </style>
 </head>
 <body>
@@ -1213,7 +1231,7 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
   <header id="hud"><div class="notch" id="notch">
     <a id="hudHome" href="index.html" title="返回課程首頁" aria-label="返回課程首頁">⌂</a>
     <button id="nTog" type="button" aria-expanded="false" aria-controls="nMore" title="展開選單"><span id="hudStage">START</span><span id="hudName">智能駕駛小測報告</span><i class="chev" aria-hidden="true"></i></button>
-    <nav id="quick" aria-label="快速前往"><div class="nx" id="nMore"><button data-go="lab">複習</button><button data-go="scene">場景</button><button data-go="p1">做 PPT</button><button data-go="score">評分</button></div><div class="nx" id="nEx"><button data-go="rv">溫習首頁</button><button data-go="t8">第 8 課</button><button data-go="t9">第 9 課</button><button data-go="t10">第 10 課</button><button data-go="t11">第 11 課</button><button data-go="test">自測</button></div><button data-go="drop" class="hot">交檔／取回</button><button data-go="cover" class="toRep">回小測報告</button></nav>
+    <nav id="quick" aria-label="快速前往"><div class="nx" id="nMore"><button data-go="lab">複習</button><button data-go="scene">場景</button><button data-go="p1">做 PPT</button><button data-go="score">評分</button></div><div class="nx" id="nEx"><button data-go="rv">溫習首頁</button><button data-go="t8">第 8 課</button><button data-go="t9">第 9 課</button><button data-go="t10">第 10 課</button><button data-go="t11">第 11 課</button><button data-go="test">自測</button></div><button data-go="drop" class="hot">提交／取回</button><button data-go="cover" class="toRep">回小測報告</button></nav>
     <div class="nx nxp"><span class="xp-lbl">XP</span><div class="xpbar"><i id="xpFill"></i></div><span id="xpNum">0</span></div>
   </div></header>
 
@@ -1231,7 +1249,7 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
       <div class="px red f" data-f="2"><p class="k2 rd">DAY 2 · BOSS</p><h3>1 月 5 日　交稿及匯報</h3>
         <ol class="todo"><li>從網站下載回 PPT，再繼續完成報告</li><li>一人講 <b class="g">2</b> 分鐘，二人合講 <b class="g">3</b> 分鐘</li><li>另有 <b class="g">1</b> 分鐘答問</li><li>當天截止，不設補測</li></ol></div>
     </div>
-    <div class="px gold f" data-f="3"><p class="lead"><b class="no">關機會清除檔案。</b>記下 4 位取件碼，見到<b class="ok">「已收到」</b>才關機。</p></div>
+    <div class="px gold f" data-f="3"><p class="lead"><b class="no">關機會清除檔案。</b>記下 4 位取件碼，見到<b class="ok">「已收到報告」</b>才關機。</p></div>
   </section>
 
   <section class="slide" data-id="lab" data-name="傳感器" data-stage="1" data-intro="1" data-steps="5" data-open="0">
@@ -1382,44 +1400,55 @@ body.exam #hudStage{background:var(--green)}body.exam .notch,body.exam #dock{bor
   </section>
 
   <section class="slide" data-id="score" data-name="評分表" data-stage="4" data-intro="1" data-steps="6" data-open="1">
-    <div class="intro"><span class="stg">STAGE 4</span><h2>評分和交檔</h2><div class="mission"><span class="lab">MISSION</span><p>交檔前核對分數，看看有沒有漏寫。影片、特效和第三種傳感器不另加分。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
+    <div class="intro"><span class="stg">STAGE 4</span><h2>評分及提交</h2><div class="mission"><span class="lab">MISSION</span><p>提交前核對分數，看看有沒有漏寫。影片、特效和第三種傳感器不另加分。</p></div><p class="press">PRESS <span class="ar">→</span> START</p></div>
     <h2 class="t"><span class="lvl lid">4-1</span>100 分，怎樣拿到手？<span class="scK"><b>1 格 = 1 分</b></span></h2>
     <div class="score12" id="score12"></div>
   </section>
 
-  <section class="slide" data-id="drop" id="drop" data-name="交檔及取回" data-stage="4">
-    <h2 class="t"><span class="lvl lid">4-2</span>交檔及取回<span class="state m" role="status" id="st">正在連線</span><button class="btn sm" id="recheck" hidden>重新檢查</button></h2>
-    <div class="dropRow">
-      <div class="px gold">
-        <div class="form">
-          <div class="fld"><label for="dCls">班別</label><select required class="inp" id="dCls"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
-          <div class="fld"><label for="dSc">場景</label><select required class="inp" id="dSc"><option value="">請選擇</option></select></div>
-          <div class="fld"><label for="dN1">你的學號</label><input required class="inp" id="dN1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：2"></div>
-          <div class="fld"><label for="dN2">組員學號（可留空）</label><input class="inp" id="dN2" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：4"></div>
-          <div class="fld"><label for="dPin">自訂 4 位取件碼</label><input required class="inp" id="dPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></div>
-          <p class="note">請記下這 4 個數字，每次交檔都用同一個。不要用自己的密碼。</p>
-        </div>
-        <div class="dz" id="dz" role="button" tabindex="0" aria-label="選擇 PPT 檔案"><p class="dzt" id="dzf" aria-live="polite">把 PPT 檔案拖到這裏</p><p class="note" id="dzm">或按一下選擇檔案。先在 PowerPoint 按 Ctrl + S 儲存。</p></div>
-        <input type="file" id="file" accept=".pptx,.ppt,.pdf" hidden>
-        <div class="upbar" id="bar" role="progressbar" aria-label="交檔進度" hidden><i></i></div>
-        <p class="err" id="dErr" role="alert"></p>
-        <button class="btn on send" id="send" aria-live="polite">交檔</button>
-        <div class="rcpt" id="rcpt" role="status" hidden></div>
-      </div>
-      <div class="col">
-        <div class="px npu" id="retrieve"><h3>取回 PPT</h3>
+  <section class="slide" data-id="drop" id="drop" data-name="提交及取回報告" data-stage="4">
+    <h2 class="t"><span class="lvl lid">4-2</span>提交及取回報告<span class="state m" role="status" id="st">正在連接系統</span><button class="btn sm" id="recheck" hidden>重新檢查</button></h2>
+    <div class="upG">
+      <div class="upM">
+        <div class="upT" role="tablist"><button role="tab" id="uIn" aria-selected="true" aria-controls="upSend">提交報告</button><button role="tab" id="uOut" aria-selected="false" aria-controls="retrieve">取回報告</button></div>
+        <div class="px gold upP" id="upSend" role="tabpanel" aria-labelledby="uIn">
           <div class="form">
-            <div class="fld"><label for="mCls">班別</label><select required class="inp" id="mCls"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
-            <div class="fld"><label for="mNo">你的學號</label><input required class="inp" id="mNo" inputmode="numeric" maxlength="2" autocomplete="off"></div>
-            <div class="fld"><label for="mPin">取件碼</label><input required class="inp" id="mPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
-            <div class="fld end"><button class="btn" id="get">取回最新版本</button></div>
+            <div class="upS"><h3><i>1</i>填寫資料</h3><div class="r4">
+              <div class="fld"><label for="dCls">班別</label><select required class="inp" id="dCls"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
+              <div class="fld"><label for="dN1">學號</label><input required class="inp" id="dN1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：2"></div>
+              <div class="fld"><label for="dN2">組員學號<small>選填</small></label><input class="inp" id="dN2" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：4"></div>
+              <div class="fld"><label for="dSc">報告場景</label><select required class="inp" id="dSc"><option value="">請選擇</option></select></div></div></div>
+            <div class="upS"><h3><i>2</i>選擇檔案</h3>
+              <div class="dz" id="dz" role="button" tabindex="0" aria-label="選擇報告檔案"><svg class="dzi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9.5 12 4.5l5 5M4 15.5V19h16v-3.5"/></svg><span class="dzx" aria-hidden="true"></span><div><p class="dzt" id="dzf" aria-live="polite">將檔案拖放至此處</p><p class="note" id="dzm">支援 PPTX、PPT 及 PDF 格式，上限為 100 MB</p></div><span class="dzb" aria-hidden="true"></span></div></div>
+            <div class="upS"><h3><i>3</i>設定取件碼並提交</h3><div class="r3">
+              <div class="fld"><input required class="inp" id="dPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字" aria-label="自訂 4 位數字取件碼"></div>
+              <p class="note">日後取回報告時須輸入此碼，請妥善記錄。<br>請勿使用個人帳戶的密碼。</p>
+              <button class="btn on send" id="send" aria-live="polite">提交報告</button></div></div>
           </div>
-          <p id="mMsg" role="status"></p></div>
-        <div class="px green"><p class="lead">二人組只需一人交。可以交多次，老師看最新版。見到<b class="ok">「已收到」</b>才可關機。</p></div>
-        <div class="px red"><p class="body"><b class="no">交不到？</b>再按一次「交檔」。仍不行就保留檔案，<b>切勿關機</b>，立即通知老師。</p></div>
-        <button class="btn on" id="resumePPT" hidden>已交第 1 至 3 頁，繼續做第 4 頁 ▶</button>
-        <p class="note" hidden id="offlineNote">本機預覽未連接收檔服務。可查閱表格，請勿輸入真實資料。</p>
+          <input type="file" id="file" accept=".pptx,.ppt,.pdf" hidden>
+          <div class="upbar" id="bar" role="progressbar" aria-label="提交進度" hidden><i></i></div>
+          <p class="err" id="dErr" role="alert"></p>
+          <div class="upR"><div class="rcpt" id="rcpt" role="status" hidden></div><div class="upRb"><button class="btn" id="uAgain">提交另一個版本</button><button class="btn on" id="resumePPT" hidden>繼續製作第 4 頁 ▶</button></div></div>
+        </div>
+        <div class="px npu upP" id="retrieve" role="tabpanel" aria-labelledby="uOut" hidden>
+          <div class="upS"><h3>下載最近一次提交的報告</h3><p class="note">請輸入提交時所用的班別、學號及取件碼。</p></div>
+          <div class="form r4 out">
+            <div class="fld"><label for="mCls">班別</label><select required class="inp" id="mCls"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
+            <div class="fld"><label for="mNo">學號</label><input required class="inp" id="mNo" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="例：2"></div>
+            <div class="fld"><label for="mPin">取件碼</label><input required class="inp" id="mPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字"></div>
+            <div class="fld end"><button class="btn on" id="get">下載報告</button></div>
+          </div>
+          <p id="mMsg" role="status"></p>
+          <p class="note upF">忘記取件碼？請向老師求助。下載後，請先在 PowerPoint 開啟檔案，確認內容正確才繼續製作。</p>
+        </div>
       </div>
+      <aside class="upN">
+        <h3>提交須知</h3>
+        <ul class="bl"><li>二人組由其中一人代表提交</li><li>截止前可多次提交，以最新版本為準</li><li>提交前，請先在 PowerPoint 按 Ctrl + S 儲存</li></ul>
+        <p class="upK">畫面顯示<b>「已收到報告」</b>後，方可關閉電腦。</p>
+        <h3>未能提交？</h3>
+        <ul class="bl"><li>請再次按「提交報告」</li><li>如仍未成功，請保留檔案，切勿關閉電腦，並立即通知老師</li></ul>
+        <p class="note" hidden id="offlineNote">本機預覽並未連接收檔系統，請勿輸入真實資料。</p>
+      </aside>
     </div>
   </section>
 
@@ -2007,7 +2036,7 @@ const PPT=[
 PPT.forEach((p,i)=>$(`[data-id=p${i+1}]`).insertAdjacentHTML('beforeend',`<h2 class="t"><span class="lvl acc">3-${i+1}</span>第 ${i+1} 頁　${p[0]}<span class="pts">${p[1]} <small>分</small></span></h2>
  <div class="ppt12"><div class="col"><ul class="crit">${p[2].map(c=>`<li><span>${c[0]}</span><b>${c[1]}</b></li>`).join('')}</ul>${p[3]?`<p class="note" style="font-size:18px;color:var(--mute)">${p[3]}</p>`:''}</div>
  <div class="f" data-f="1"><div class="mock"><p class="cap">示例　大霧跟車　第 ${i+1} 頁</p>${p[4]}</div></div></div>
- <div class="px brief"><img class="thumb" alt="" hidden><div><label for="topic${i}">我的場景</label><select class="inp topic" id="topic${i}"><option value="">選擇場景</option></select></div><p class="ask" aria-live="polite"></p><span class="seg"><button class="btn sm" data-look>查傳感器</button>${i===2?'<button class="btn sm on" data-go="drop">交第 1 至 3 頁</button>':''}</span></div>`));
+ <div class="px brief"><img class="thumb" alt="" hidden><div><label for="topic${i}">我的場景</label><select class="inp topic" id="topic${i}"><option value="">選擇場景</option></select></div><p class="ask" aria-live="polite"></p><span class="seg"><button class="btn sm" data-look>查傳感器</button>${i===2?'<button class="btn sm on" data-go="drop">提交第 1 至 3 頁</button>':''}</span></div>`));
 /* 評分表：左邊 7 關，右邊一次只看一關。[問題, 分數, 大霧跟車示例]；1 個圖形 = 1 分 */
 const SCORE=[
  ['第 1 頁','發生甚麼事？','說出一件危險的事',[['甚麼時候？在哪裏？',3,'早上 7 時，跨海大橋上'],['發生了甚麼事？',3,'橋上有大霧，前車突然減速'],['最危險的是甚麼？會有甚麼後果？',4,'看不清前車，可能撞上去']]],
@@ -2167,7 +2196,9 @@ $('#back').onclick=()=>{const f=from;from='';goId(f);back()};
 $$('[data-go]').forEach(b=>b.onclick=()=>{from='';goId(b.dataset.go);back()});
 $$('[data-look]').forEach(b=>b.onclick=()=>visit('lab'));
 $('#resumePPT').onclick=()=>goId('p4');
-new MutationObserver(()=>{$('#resumePPT').hidden=$('#rcpt').hidden||lastP!=='p3'}).observe($('#rcpt'),{attributes:true,attributeFilter:['hidden']});
+const upTab=o=>{$('#upSend').hidden=o;$('#retrieve').hidden=!o;$('#uIn').setAttribute('aria-selected',String(!o));$('#uOut').setAttribute('aria-selected',String(o))};
+$('#uIn').onclick=()=>upTab(false);$('#uOut').onclick=()=>upTab(true);$('#uAgain').onclick=()=>{$('#rcpt').hidden=true;$('#bar').hidden=true};
+new MutationObserver(()=>{$('#resumePPT').hidden=$('#rcpt').hidden||lastP!=='p3';$('#upSend').classList.toggle('done',!$('#rcpt').hidden)}).observe($('#rcpt'),{attributes:true,attributeFilter:['hidden']});
 /* 實物相片 */
 let ph=0;const photo=n=>{ph=(n+PH.length)%PH.length;const p=PH[ph];$('#phT').textContent=p.title+'　實物例子';$('#phImg').src=p.img;$('#phImg').alt=p.example;$('#phUse').textContent=p.use;$('#phLook').textContent=p.look;$('#phBy').textContent=p.author;$('#phLic').textContent=p.license;$('#phLic').href=p.terms;$('#phSrc').href=p.src;$('#phDoc').href=p.doc;if($('#photo').hidden){$('#photo').hidden=false;$('#phClose').focus()}};
 const phShut=()=>{$('#photo').hidden=true;$('#labPh').focus({preventScroll:true})};
@@ -2208,14 +2239,14 @@ addEventListener('resize',fit);$('#stage').addEventListener('scroll',()=>{$('#st
 /* ---------- 交檔 ---------- */
 async function call(o,ms=20000,again=true){ let r; const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
   try{ r=await fetch(API+'/functions/v1/ppt-drop',{method:'POST',headers:{'content-type':'application/json',apikey:KEY,authorization:'Bearer '+KEY},body:JSON.stringify(o),signal:c.signal}); }
-  catch(e){ clearTimeout(t); if(again){ await new Promise(k=>setTimeout(k,1200)); return call(o,ms,false); } throw new Error('未能連接收檔系統。請再試一次。如仍未成功，請保留檔案並通知老師。'); } finally{ clearTimeout(t); }
-  let j=null; try{ j=await r.json(); }catch(e){} if(!j||!j.ok) throw new Error(j&&j.msg||'收檔系統出錯，請再試一次。'); return j; }
+  catch(e){ clearTimeout(t); if(again){ await new Promise(k=>setTimeout(k,1200)); return call(o,ms,false); } throw new Error('未能連接收檔系統，請再試一次。如仍未成功，請保留檔案並通知老師。'); } finally{ clearTimeout(t); }
+  let j=null; try{ j=await r.json(); }catch(e){} if(!j||!j.ok) throw new Error(j&&j.msg||'收檔系統發生錯誤，請再試一次。'); return j; }
 const time=s=>{ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Macau',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(s)).map(x=>[x.type,x.value])); return `${+p.month} 月 ${+p.day} 日 ${p.hour}:${p.minute}`; };
 let openMap=null;
 let statusCheck=0;
 async function status(){
  const ticket=++statusCheck, el=$('#st');
- el.textContent='正在連線';el.className='state m';
+ el.textContent='正在連接系統';el.className='state m';
  $('#recheck').hidden=true;openMap=null;
  try{
    const res=await call({a:'status'},12000);
@@ -2223,12 +2254,12 @@ async function status(){
    openMap=res.open;paint();
  }catch(e){
    if(ticket!==statusCheck)return;
-   el.textContent='未能連線，請保留檔案';el.className='state r';
+   el.textContent='未能連接，請保留檔案';el.className='state r';
    $('#recheck').hidden=false;
  }
 }
 $('#recheck').onclick=status;
-function paint(){ if(!openMap) return; const o=openMap[$('#dCls').value], el=$('#st'); el.textContent=o?'開放中':'老師未開放'; el.className='state '+(o?'gr':'r'); $('#recheck').hidden=!!o; }
+function paint(){ if(!openMap) return; const o=openMap[$('#dCls').value], el=$('#st'); el.textContent=o?'現正開放提交':'尚未開放提交'; el.className='state '+(o?'gr':'r'); $('#recheck').hidden=!!o; }
 $('#dCls').onchange=paint;
 let file=null, blankOk=false, busy=false,pickId=0;
 function invalid(id,text,target='#dErr'){
@@ -2258,27 +2289,27 @@ function lockSending(on){
 }
 const err=t=>{ $('#dErr').textContent=t||''; };
 const mb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
-async function pick(f){const current=++pickId; err(''); blankOk=false; file=null; $('#send').textContent='交檔'; $('#dzf').textContent='把 PPT 檔案拖到這裏'; $('#dzm').textContent='或按一下選擇檔案。先在 PowerPoint 按 Ctrl + S 儲存。';
+async function pick(f){const current=++pickId; err(''); $('#dz').classList.remove('has'); blankOk=false; file=null; $('#send').textContent='提交報告'; $('#dzf').textContent='將檔案拖放至此處'; $('#dzm').textContent='支援 PPTX、PPT 及 PDF 格式，上限為 100 MB';
   if(!f) return; freshFile(); const ext=(f.name.split('.').pop()||'').toLowerCase();
-  if(f.name.startsWith('~$')) return err('這是 PowerPoint 的暫存檔。請選真正的 PPT 檔案。');
-  if(!['pptx','ppt','pdf'].includes(ext)) return err('只收 .pptx、.ppt 或 .pdf 檔案。');
-  if(!f.size) return err('檔案是空的。請先在 PowerPoint 按 Ctrl + S 儲存。');
-  if(f.size>100*1048576) return err('這個檔案有 '+mb(f.size)+'，上限是 100 MB。請刪除影片，或在 PowerPoint 按「檔案 → 資訊 → 壓縮媒體」，儲存後再交。');
-  let h; try{ h=new Uint8Array(await f.slice(0,4).arrayBuffer()); }catch(e){ return err('讀不到檔案。請先儲存，關閉 PowerPoint，再試一次。'); }
+  if(f.name.startsWith('~$')) return err('這是 PowerPoint 的暫存檔案，請選擇報告的正式檔案。');
+  if(!['pptx','ppt','pdf'].includes(ext)) return err('檔案格式不符。只接受 PPTX、PPT 或 PDF 檔案。');
+  if(!f.size) return err('檔案沒有內容，請先在 PowerPoint 按 Ctrl + S 儲存。');
+  if(f.size>100*1048576) return err('檔案大小為 '+mb(f.size)+'，超出 100 MB 上限。請刪除影片，或在 PowerPoint 選擇「檔案 → 資訊 → 壓縮媒體」，儲存後再提交。');
+  let h; try{ h=new Uint8Array(await f.slice(0,4).arrayBuffer()); }catch(e){ return err('未能讀取檔案。請先儲存並關閉 PowerPoint，然後再試一次。'); }
   if(current!==pickId)return;
   const sig=Array.from(h).map(x=>x.toString(16).padStart(2,'0')).join('');
-  if(!({pptx:['504b0304'],ppt:['d0cf11e0'],pdf:['25504446']})[ext].includes(sig)) return err('這個檔案打不開，可能設了密碼或未儲存好。請在 PowerPoint 另存一次再交。');
-  file=f; $('#dzf').textContent=f.name; $('#dzm').textContent=mb(f.size)+'　按下面的「交檔」'+(f.size>20*1048576?'。檔案較大，可能要傳幾分鐘。':''); }
+  if(!({pptx:['504b0304'],ppt:['d0cf11e0'],pdf:['25504446']})[ext].includes(sig)) return err('未能開啟檔案，檔案可能設有密碼或尚未完成儲存。請在 PowerPoint 另存新檔後再提交。');
+  file=f; $('#dz').classList.add('has'); $('#dz .dzx').textContent=ext.toUpperCase(); $('#dzf').textContent=f.name; $('#dzm').textContent=mb(f.size)+'　已選取，尚未提交'+(f.size>20*1048576?'。檔案較大，上載需時數分鐘。':''); }
 const dz=$('#dz'), fi=$('#file');
 dz.onclick=()=>{if(!busy)fi.click()}; dz.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fi.click(); } };
 fi.onchange=()=>{ if(!busy&&fi.files[0]) pick(fi.files[0]); fi.value=''; };
 ['dragenter','dragover'].forEach(n=>addEventListener(n,e=>{ e.preventDefault(); if(tab==='drop') dz.classList.add('over'); }));
 addEventListener('dragleave',e=>{ if(!e.relatedTarget) dz.classList.remove('over'); });
-addEventListener('drop',e=>{ e.preventDefault(); dz.classList.remove('over'); if(tab==='drop'&&!busy&&e.dataTransfer.files.length){ if(e.dataTransfer.files.length>1) return err('一次只可以交一個檔案。'); pick(e.dataTransfer.files[0]); } });
+addEventListener('drop',e=>{ e.preventDefault(); dz.classList.remove('over'); if(tab==='drop'&&!busy&&e.dataTransfer.files.length){ if(e.dataTransfer.files.length>1) return err('每次只可提交一個檔案。'); pick(e.dataTransfer.files[0]); } });
 const MIME={pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',ppt:'application/vnd.ms-powerpoint',pdf:'application/pdf'};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* 後備：直接傳到 Supabase（20 MB 或以下） */
-function putSb(s,f,ext,prog){ return new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open('PUT',`${API}/storage/v1/object/upload/sign/ppt/${s.path}?token=${encodeURIComponent(s.token)}`); x.setRequestHeader('content-type',MIME[ext]); x.setRequestHeader('apikey',KEY); x.upload.onprogress=e=>{ if(e.lengthComputable) prog(e.loaded/e.total); }; x.onload=()=>x.status<300?ok():no(new Error('檔案傳送失敗，請再按一次「交檔」。')); x.onerror=()=>no(new Error('傳送途中斷了網絡，請再按一次「交檔」。')); x.send(f); }); }
+function putSb(s,f,ext,prog){ return new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open('PUT',`${API}/storage/v1/object/upload/sign/ppt/${s.path}?token=${encodeURIComponent(s.token)}`); x.setRequestHeader('content-type',MIME[ext]); x.setRequestHeader('apikey',KEY); x.upload.onprogress=e=>{ if(e.lengthComputable) prog(e.loaded/e.total); }; x.onload=()=>x.status<300?ok():no(new Error('檔案上載失敗，請再次按「提交報告」。')); x.onerror=()=>no(new Error('上載期間網絡中斷，請再次按「提交報告」。')); x.send(f); }); }
 /* Firebase：分段傳送，斷線會由中斷位置繼續 */
 const PART=8*1048576;
 function fbReq(url,h,body,onp){ return new Promise((ok,no)=>{ const x=new XMLHttpRequest(); let t=0; const live=()=>{ clearTimeout(t); t=setTimeout(()=>x.abort(),45000); };
@@ -2294,38 +2325,38 @@ async function putFb(s,f,ext,prog){ let url='', off=0, bad=0;
         const x=await fbReq(url,{'X-Goog-Upload-Command':last?'upload, finalize':'upload','X-Goog-Upload-Offset':String(off)},f.slice(off,end),n=>prog(Math.min(1,(base+n)/f.size)));
         if(x.status===403){ const e=new Error('denied'); e.stop=true; throw e; } if(x.status!==200) throw new Error('part '+x.status);
         if(last) return; off=end; bad=0; } }
-    catch(e){ if(e.stop||++bad>5) throw new Error('傳送失敗，請檢查網絡，再按一次「交檔」。'); await wait(800*bad); } } }
+    catch(e){ if(e.stop||++bad>5) throw new Error('上載失敗，請檢查網絡，然後再次按「提交報告」。'); await wait(800*bad); } } }
 async function grab(url,name,size,onp){ if(!url.startsWith('https://firebasestorage.')){ save(url,name); return; }
   let r; try{ r=await fetch(url); }catch(e){ save(url,name); return; } if(!r.ok) throw new Error('下載失敗，請再試一次。'); const rd=r.body.getReader(), parts=[]; let n=0;
   for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; onp(n/size); }
-  if(n!==Number(size)) throw new Error('下載中斷了，請再試一次。'); const u=URL.createObjectURL(new Blob(parts)); save(u,name); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+  if(n!==Number(size)) throw new Error('下載中斷，請再試一次。'); const u=URL.createObjectURL(new Blob(parts)); save(u,name); setTimeout(()=>URL.revokeObjectURL(u),60000); }
 function save(url,name){ const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove(); }
 const num=v=>{ v=v.trim(); return /^\d{1,2}$/.test(v)&&+v>0?+v:null; };
 $('#send').onclick=async()=>{ if(busy) return; freshFile();
   const cls=$('#dCls').value, sc=$('#dSc').value, n1=num($('#dN1').value), v2=$('#dN2').value.trim(), n2=v2?num(v2):null, pin=$('#dPin').value.trim();
-  if(!sc) return invalid('#dSc','請選擇場景。'); if(!n1) return invalid('#dN1','請輸入你的學號。'); if(v2&&!n2) return invalid('#dN2','組員學號不正確。1 人組請留空。'); if(n1===n2) return invalid('#dN2','兩個學號相同，請檢查。');
-  if(!/^\d{4}$/.test(pin)) return invalid('#dPin','請自訂 4 個數字的取件碼。'); if(!file) return invalid('#dz','請先選擇或拖入 PPT 檔案。');
-  if(TPL_SIZE&&file.size===TPL_SIZE&&!blankOk){ blankOk=true; $('#send').textContent='仍然要交'; return err('這個檔案和空白範本一樣大，你可能未儲存。請在 PowerPoint 按 Ctrl + S，再選一次檔案。'); }
+  if(!sc) return invalid('#dSc','請選擇報告場景。'); if(!n1) return invalid('#dN1','請輸入學號。'); if(v2&&!n2) return invalid('#dN2','組員學號不正確。如為一人組，請留空。'); if(n1===n2) return invalid('#dN2','兩個學號相同，請核對。');
+  if(!/^\d{4}$/.test(pin)) return invalid('#dPin','請設定由 4 位數字組成的取件碼。'); if(!file) return invalid('#dz','請先選擇報告檔案。');
+  if(TPL_SIZE&&file.size===TPL_SIZE&&!blankOk){ blankOk=true; $('#send').textContent='確認提交'; return err('此檔案與空白範本大小相同，可能尚未儲存。請在 PowerPoint 按 Ctrl + S 儲存，再重新選擇檔案。'); }
   const ext=file.name.split('.').pop().toLowerCase(), bar=$('#bar'), bi=$('#bar i'), f=file;
-  busy=true; lockSending(true);$('#bar').setAttribute('aria-valuenow','3'); $('#send').disabled=true; $('#send').textContent='正在傳送，不要關機'; bar.hidden=false; bi.style.width='3%';
-  const prog=p=>{ bi.style.width=Math.round(3+p*92)+'%';bar.setAttribute('aria-valuenow',Math.round(3+p*92)); $('#send').textContent='正在傳送 '+Math.floor(p*100)+'%，不要關機'; };
+  busy=true; lockSending(true);$('#bar').setAttribute('aria-valuenow','3'); $('#send').disabled=true; $('#send').textContent='正在上載⋯⋯'; bar.hidden=false; bi.style.width='3%';
+  const prog=p=>{ bi.style.width=Math.round(3+p*92)+'%';bar.setAttribute('aria-valuenow',Math.round(3+p*92)); $('#send').textContent='正在上載 '+Math.floor(p*100)+'%'; };
   try{ const ask={a:'start',cls,nos:n2?[n1,n2]:[n1],scene:sc,pin,ext,size:f.size}; let s=await call(ask);
     if(s.store==='fb'){ try{ await putFb(s,f,ext,prog); }catch(e){ if(f.size>20*1048576) throw e; s=await call({...ask,fallback:true}); } }
     if(s.store!=='fb') await putSb(s,f,ext,prog);
-    $('#send').textContent='正在核對，不要關機';
+    $('#send').textContent='正在核對檔案⋯⋯';
     let d; for(let i=0;;i++){ try{ d=await call({a:'done',id:s.id}); break; }catch(e){ if(i>1) throw e; await new Promise(r=>setTimeout(r,1500)); } }
     bi.style.width='100%';bar.setAttribute('aria-valuenow','100');
     const R=$('#rcpt'); R.replaceChildren(); const add=(t,c)=>{ const p=document.createElement('p'); if(c) p.className=c; p.textContent=t; R.append(p); };
-    add('✔ 已收到（第 '+d.ver+' 版）','big'); add(d.name); add('時間：'+time(d.at)); add(d.pin_changed?'留意：你這次用了新的取件碼。取回這一版，要用新的取件碼。':'下一堂用你的學號和取件碼取回。之後有修改，可以再交。'); R.hidden=false;
+    add('已收到報告（第 '+d.ver+' 版）','big'); add('檔案名稱：'+d.name); add('提交時間：'+time(d.at)); add(d.pin_changed?'請注意：本次使用了新的取件碼，取回此版本時須輸入新的取件碼。':'下一節課可憑學號及取件碼取回報告。如有修改，可再次提交。'); R.hidden=false;
     $('#mCls').value=cls; $('#mNo').value=n1; await pick(null); R.scrollIntoView({block:'nearest'});
   }catch(e){ err(e.message); bar.hidden=true; }
-  busy=false; lockSending(false); $('#send').disabled=false; $('#send').textContent='交檔'; };
+  busy=false; lockSending(false); $('#send').disabled=false; $('#send').textContent='提交報告'; };
 addEventListener('beforeunload',e=>{ if(busy){e.preventDefault();e.returnValue=true} });
 $('#get').onclick=async()=>{ const m=$('#mMsg'), no=num($('#mNo').value), pin=$('#mPin').value.trim(); m.className='err';
-  clearInvalid('#retrieve'); if(!no) return invalid('#mNo','請輸入你的學號。','#mMsg'); if(!/^\d{4}$/.test(pin)) return invalid('#mPin','取件碼是 4 個數字。','#mMsg');
-  m.className='m'; m.textContent='正在找檔案…'; $$('#retrieve .inp,#get').forEach(el=>el.disabled=true);
+  clearInvalid('#retrieve'); if(!no) return invalid('#mNo','請輸入學號。','#mMsg'); if(!/^\d{4}$/.test(pin)) return invalid('#mPin','取件碼須為 4 位數字。','#mMsg');
+  m.className='m'; m.textContent='正在搜尋報告⋯⋯'; $$('#retrieve .inp,#get').forEach(el=>el.disabled=true);
   try{ const d=await call({a:'mine',cls:$('#mCls').value,no,pin}); await grab(d.url,d.name,d.size,p=>{ m.textContent='正在下載 '+Math.floor(p*100)+'%'; });
-    m.className='gr'; m.textContent='✔ 已下載：'+d.name+'（'+time(d.at)+' 交，'+mb(d.size)+'）'+(d.newer?'。你的組有更新的版本，用了另一個取件碼。':''); }
+    m.className='gr'; m.textContent='✔ 已下載：'+d.name+'（'+time(d.at)+' 提交，'+mb(d.size)+'）'+(d.newer?'。同組組員曾以另一個取件碼提交較新的版本。':''); }
   catch(e){ m.className='err'; m.textContent=e.message; } $$('#retrieve .inp,#get').forEach(el=>el.disabled=false); };
 /* ---------- 選題登記和報告大綱 ---------- */
 const PK={cls:'5A',data:null,me:null,tm:0,busy:false};
