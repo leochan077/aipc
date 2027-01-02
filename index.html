@@ -65,7 +65,7 @@ body {
 h1,h2,h3,p {margin:0}
 h1,h2,h3 {min-width:0;overflow-wrap:break-word;text-wrap:balance;font-weight:700;line-height:1.35}
 p {text-wrap:pretty}
-header,.brand,.mode,.enter,.school,summary,.number,.playback {display:flex;align-items:center}
+header,.brand,.mode,.enter,.number,.playback {display:flex;align-items:center}
 header {justify-content:space-between;padding-block:var(--space-md);gap:var(--space-md)}
 .brand {gap:var(--space-sm)}
 h1 {font-size:var(--text-3xl)}
@@ -80,7 +80,7 @@ button,.enter {
   box-shadow:inset 0 -3px var(--key-side),3px 3px 0 var(--shadow);white-space:nowrap;
 }
 [data-mode="dark"] .mode,[data-mode="dark"] .lesson:not(.featured) .enter{border-color:var(--color-edge)}
-.mode,.school {gap:var(--space-xs)}
+.mode {gap:var(--space-xs)}
 [data-mode="dark"] .moon,[data-mode="light"] .sun {display:none}
 button:disabled {opacity:.55;cursor:not-allowed}
 a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid var(--color-focus);outline-offset:4px}
@@ -143,27 +143,91 @@ h2 {font-size:var(--text-xl)}
 .playback svg {fill:currentColor;shape-rendering:crispEdges}
 .playback:focus-visible {outline-color:var(--control);box-shadow:0 0 0 4px var(--color-glint)}
 .playback[data-paused="true"] .pause-symbol,.playback[data-paused="false"] .play-symbol {display:none}
-.resources {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; column-gap:var(--space-md); margin-top:var(--space-lg); font-size:var(--text-md)}
-summary {width:fit-content; min-height:44px; gap:var(--space-sm); font-size:var(--text-lg); font-weight:700; list-style:none}
+/* Item tray: the summary takes the first 10 of 33 parts, the links sit on the same row, the drawer opens below. */
+.resources {
+  position:relative;margin-top:var(--space-xl);font-size:var(--text-md);background:var(--color-paper-2);
+  border:3px solid var(--color-edge);box-shadow:5px 5px 0 var(--shadow);
+}
+.slot {
+  display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:var(--space-md);
+  min-height:6rem;padding:var(--space-sm) var(--space-md);color:var(--color-ink);text-decoration:none;
+}
+.slot .sprite {grid-row:auto;position:static;width:48px;height:48px}
+.slot .icon {color:var(--color-accent)}
+.slot b {font-size:var(--text-lg);line-height:1.35;white-space:nowrap}
+.slot .name {display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-xs)}
+.slot .hint {display:block;color:var(--color-muted)}
+.slot .only {padding:0 var(--space-xs);font-weight:700;color:var(--control);background:var(--gold);border:2px solid var(--frame);white-space:nowrap}
+.slot:focus-visible {position:relative;z-index:1;outline-offset:-6px}
+summary {list-style:none;width:calc(100% * 10 / 33)}
 summary::-webkit-details-marker {display:none}
-summary .icon {color:var(--color-accent)}
+details[open] summary {background:var(--color-paper-3)}
 details[open] summary .vertical {display:none}
-.body {padding:var(--space-xs) 0 var(--space-md) var(--space-xl); color:var(--color-ink-2); max-width:50rem}
-.body p+p, .body div+div {margin-top:var(--space-xs)}
+.links {position:absolute;top:0;right:0;width:calc(100% * 23 / 33);display:grid;grid-template-columns:13fr 10fr}
+.links .slot {border-inline-start:2px dashed var(--color-rule)}
+.body {padding:var(--space-lg);color:var(--color-ink-2);border-top:3px solid var(--color-edge)}
+/* Course route: units own their stops, and one road runs through every sprite. */
+.route,.stops,.topics {list-style:none;margin:0;padding:0}
+.route {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.unit:nth-child(2) {grid-column:span 2}
+.unit h3 {padding-inline-end:var(--space-sm);min-height:2.7rem}
+.unit h3 span {display:block;color:var(--color-accent)}
+.stops {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:var(--space-sm)}
+.stop {position:relative}
+.stop::before {
+  content:"";position:absolute;top:22px;left:56px;right:8px;height:4px;
+  background:linear-gradient(90deg,var(--color-edge) 50%,transparent 0) 0 0 / calc(100% / 6.5) 100%;
+}
+.unit:last-child .stop::before {display:none}
+.stop .sprite {position:relative;top:0;left:0;width:48px;height:48px;justify-self:start}
+.stop b {display:block;margin-top:var(--space-xs);font-size:var(--text-lg);line-height:1.35}
+.when-at {color:var(--color-muted);min-height:2lh}
+.when-at span {display:block}
+.topics {margin-top:var(--space-xs)}
+.topics span {display:inline-block}
+.exam b {width:fit-content;padding:0 var(--space-xs);margin-block:calc(var(--space-xs) - 2px) -2px;color:var(--control);background:var(--gold);border:2px solid var(--frame)}
+.unit.exam .stops {margin-top:calc(2.7rem + var(--space-sm))}
 h3 {font-size:var(--text-md)}
-.body div {display:grid; grid-template-columns:14rem minmax(0,1fr); gap:var(--space-sm)}
-.links {display:grid;justify-items:end}
-.links .note {margin-top:calc(-1 * var(--space-xs))}
-.school {min-height:44px; color:var(--color-accent); text-underline-offset:4px; white-space:nowrap}
+@media(prefers-reduced-motion:no-preference) {
+  details[open] .route {animation:travel .6s steps(12)}
+  @keyframes travel {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+}
 
 @media(hover:hover) {
   .mode:hover,.enter:hover {background:var(--key-hot)}
   .picker select:hover,.playback:hover,.featured .enter:hover,.is-previewing .enter:hover {background:var(--gold-hot)}
-  summary:hover {text-decoration:underline;text-underline-offset:4px}
-  .school:hover {color:var(--color-accent-deep)}
+  .slot:hover {background:var(--hover)}
 }
 .mode:active,.enter:active,.featured .enter:active,.playback:active {box-shadow:none}
-summary:active,.school:active {background:var(--color-paper-3)}
+.slot:active {background:var(--color-paper-3)}
+@media(max-width:71.99rem) {
+  summary,.links {width:auto}
+  .links {position:static;grid-template-columns:minmax(0,1fr)}
+  .links .slot {border-inline-start:0;border-top:2px dashed var(--color-rule)}
+  .slot {min-height:5rem}
+  .route {grid-template-columns:minmax(0,1fr)}
+  .unit:nth-child(2) {grid-column:auto}
+  .unit h3 {min-height:0;padding:0 0 var(--space-xs) 64px;position:relative}
+  .unit h3 span {display:inline;margin-inline-end:var(--space-xs)}
+  .unit:not(:first-child) h3::before,.stop::before {
+    content:"";position:absolute;top:0;bottom:0;left:22px;right:auto;width:4px;height:auto;
+    background:repeating-linear-gradient(0deg,var(--color-edge) 0 8px,transparent 8px 16px);
+  }
+  .stop::before {top:56px}
+  .stops,.unit.exam .stops {grid-auto-flow:row;margin:0}
+  .stop {display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:var(--space-md);padding-bottom:var(--space-lg)}
+  .unit:last-child .stop {padding-bottom:0}
+  .stop .sprite {grid-row:1 / 4;align-self:start}
+  .stop > :not(.sprite) {grid-column:2}
+  .stop b {margin-top:0}
+  .exam .stop b {margin-block:0}
+  .when-at {min-height:0}
+  .when-at span {display:inline-block;margin-inline-end:var(--space-xs)}
+  .topics {margin-top:0}
+  .topics li {display:inline}
+  .topics li:not(:last-child)::after {content:"、"}
+  @keyframes travel {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
+}
 @media(max-width:62rem) {
   :root {--gutter:var(--space-lg)}
   .lesson:not(.featured) {gap:var(--space-sm);padding-inline:var(--space-md)}
@@ -207,10 +271,10 @@ summary:active,.school:active {background:var(--color-paper-3)}
   .lesson:not(.featured) .info {grid-column:2}
   .sprite {width:40px;height:40px;grid-row:1 / 3}
   .lesson:not(.featured) .enter {min-width:3.5rem;grid-column:3;grid-row:1 / 3;padding-inline:var(--space-xs);font-size:var(--text-md)}
-  .resources {grid-template-columns:minmax(0,1fr); justify-items:start; margin-top:var(--space-sm)}
-  .links {justify-items:start}
-  .body {padding-left:0}
-  .body div {grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
+  .resources {margin-top:var(--space-lg)}
+  .slot {grid-template-columns:40px minmax(0,1fr) 20px;gap:var(--space-sm);padding:var(--space-sm)}
+  .slot .sprite {width:40px;height:40px}
+  .body {padding:var(--space-md)}
 }
 @media(max-width:25rem) {
   :root {--gutter:var(--space-sm)}
@@ -283,13 +347,13 @@ summary:active,.school:active {background:var(--color-paper-3)}
       </div>
     </article>
     <article class="lesson" data-lesson="11">
-      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M7 4h3V2h4v2h3v2h2v3h3v3h-1v1h1v7h-2v2h-4v-2H8v2H4v-2H2v-7h1v-1H2V9h3V6h2z"/>
+      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><g id="sprite-11"><path fill="var(--sprite-dark)" d="M7 4h3V2h4v2h3v2h2v3h3v3h-1v1h1v7h-2v2h-4v-2H8v2H4v-2H2v-7h1v-1H2V9h3V6h2z"/>
  <path fill="var(--sprite-blue)" d="M11 3h2v1h-2zM8 7h8v1h1v2h1v1H6v-1h1V8h1z"/>
  <path fill="var(--sprite-white)" d="M8 7h2v1H9v1H8v1H7V8h1zM13 7h2v1h-1v1h-1z"/>
  <path fill="var(--sprite-coral)" d="M7 5h10v2H7zM6 6h2v2H6zm10 0h2v2h-2zM5 11h14v2h2v5H3v-5h2z"/>
  <path fill="var(--sprite-wine)" d="M3 16h18v2H3zM6 11h12v1H6z"/>
  <path fill="var(--sprite-glow)" d="M4 13h4v2H4zm12 0h4v2h-4z"/>
- <path fill="var(--sprite-dark)" d="M8 15h8v2H8z"/><path fill="var(--sprite-white)" d="M10 17h4v1h-4z"/></svg>
+ <path fill="var(--sprite-dark)" d="M8 15h8v2H8z"/><path fill="var(--sprite-white)" d="M10 17h4v1h-4z"/></g></svg>
       <div class="number">第 <b>11</b> 課</div>
       <div class="info">
         <h2>自動駕駛與三層分工</h2>
@@ -298,11 +362,11 @@ summary:active,.school:active {background:var(--color-paper-3)}
       <a class="enter" href="ch11.html" aria-label="進入第 11 課，自動駕駛與三層分工">進入</a>
     </article>
     <article class="lesson" data-lesson="10">
-      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M2 13h20v8H2zM4 11h2v2H4zm14 0h2v2h-2z"/>
+      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><g id="sprite-10"><path fill="var(--sprite-dark)" d="M2 13h20v8H2zM4 11h2v2H4zm14 0h2v2h-2z"/>
  <path fill="var(--sprite-mint)" d="M3 14h18v5H3z"/><path fill="var(--sprite-green)" d="M3 17h18v2H3z"/>
  <path fill="var(--sprite-white)" d="M3 14h18v1H3zM5 16h2v2H5zm4 0h2v2H9z"/>
  <path fill="var(--sprite-dark)" d="M15 16h4v2h-4zM11 10h2v2h-2z"/>
- <path fill="var(--signal)" d="M7 2h10v1h2v1h2v2h-3V5h-2V4H8v1H6v1H3V4h2V3h2zm2 4h6v1h2v2h-3V8h-4v1H7V7h2zm2 4h2v2h-2z"/></svg>
+ <path fill="var(--signal)" d="M7 2h10v1h2v1h2v2h-3V5h-2V4H8v1H6v1H3V4h2V3h2zm2 4h6v1h2v2h-3V8h-4v1H7V7h2zm2 4h2v2h-2z"/></g></svg>
       <div class="number">第 <b>10</b> 課</div>
       <div class="info">
         <h2>物聯網傳感器與執行器</h2>
@@ -311,11 +375,11 @@ summary:active,.school:active {background:var(--color-paper-3)}
       <a class="enter" href="ch10.html" aria-label="進入第 10 課，物聯網傳感器與執行器">進入</a>
     </article>
     <article class="lesson" data-lesson="9">
-      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M7 1h10v1h2v20h-2v1H7v-1H5V2h2z"/>
+      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><g id="sprite-9"><path fill="var(--sprite-dark)" d="M7 1h10v1h2v20h-2v1H7v-1H5V2h2z"/>
  <path fill="var(--sprite-purple)" d="M7 3h10v18H7z"/><path fill="var(--sprite-blue)" d="M7 5h10v13H7z"/>
  <path fill="var(--sprite-white)" d="M10 3h4v1h-4zm1 16h2v1h-2zM7 5h5v1h-1v1h-1v1H9v1H8v1H7zm5 2h1v1h-1v1h-1v1h-1V9h1V8h1z"/>
  <path fill="var(--sprite-dark)" d="M8 13h2v-2h2v3h1v-2h3v2h-2v2h-3v-2h-1v1H8z"/>
- <path fill="var(--signal)" d="M2 6h2v2H3v8H2v-2H1V8h1zm18 0h2v2h1v6h-1v2h-1V8h-1z"/></svg>
+ <path fill="var(--signal)" d="M2 6h2v2H3v8H2v-2H1V8h1zm18 0h2v2h1v6h-1v2h-1V8h-1z"/></g></svg>
       <div class="number">第 <b>9</b> 課</div>
       <div class="info">
         <h2>手機傳感器陣列</h2>
@@ -324,10 +388,10 @@ summary:active,.school:active {background:var(--color-paper-3)}
       <a class="enter" href="ch9.html" aria-label="進入第 9 課，手機傳感器陣列">進入</a>
     </article>
     <article class="lesson" data-lesson="8">
-      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M4 4h16v16H4zM6 1h2v22H6zm5 0h2v22h-2zm5 0h2v22h-2zM1 6h22v2H1zm0 5h22v2H1zm0 5h22v2H1z"/>
+      <svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><g id="sprite-8"><path fill="var(--sprite-dark)" d="M4 4h16v16H4zM6 1h2v22H6zm5 0h2v22h-2zm5 0h2v22h-2zM1 6h22v2H1zm0 5h22v2H1zm0 5h22v2H1z"/>
  <path fill="var(--sprite-gold)" d="M6 2h2v20H6zm5 0h2v20h-2zm5 0h2v20h-2zM2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2z"/>
  <path fill="var(--sprite-dark)" d="M4 4h16v16H4z"/><path fill="var(--sprite-purple)" d="M5 5h14v14H5z"/>
- <path fill="var(--sprite-dark)" d="M6 7h12v10H6z"/><path fill="var(--sprite-white)" d="M8 10h1V9h2v1h1v5h-1v-2H9v2H8zm1 0v2h2v-2zm4-1h3v1h-1v4h1v1h-3v-1h1v-4h-1z" fill-rule="evenodd"/></svg>
+ <path fill="var(--sprite-dark)" d="M6 7h12v10H6z"/><path fill="var(--sprite-white)" d="M8 10h1V9h2v1h1v5h-1v-2H9v2H8zm1 0v2h2v-2zm4-1h3v1h-1v4h1v1h-3v-1h1v-4h-1z" fill-rule="evenodd"/></g></svg>
       <div class="number">第 <b>8</b> 課</div>
       <div class="info">
         <h2>AI PC 本地推論與 40 TOPS</h2>
@@ -338,22 +402,46 @@ summary:active,.school:active {background:var(--color-paper-3)}
     </article>
     <section class="resources" aria-label="課程資料">
       <details>
-        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg>課程大綱及大測範圍</summary>
+        <summary class="slot"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M1 6h7v1h8V6h7v16h-7v1H8v-1H1z"/><path fill="var(--sprite-glow)" d="M2 7h6v14H2zm14 0h6v14h-6z"/><path fill="var(--sprite-gold)" d="M8 8h8v14H8z"/><path fill="var(--sprite-green)" d="M2 7h5v2H5v2H2zm14 11h6v3h-6zM9 8h5v1h-1v1H9z"/><path fill="var(--sprite-wine)" d="M4 17h2v2H4zm3-1h2v1H7zm3-1h2v1h-2zm3-1h2v1h-2z"/><path fill="var(--sprite-dark)" d="M16 1h2v13h-2z"/><path fill="var(--sprite-coral)" d="M18 1h5v1h-1v3h1v1h-5z"/></svg>
+          <span><span class="name"><b>課程大綱</b></span><span class="hint">單元三至六和大測範圍</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></summary>
         <div class="body">
-          <div><h3>單元六 綜合專題</h3><p>第 12 課重溫要點、PPT 要求、評分表及交檔。</p></div>
-          <div><h3>單元五 智能硬件系統案例</h3><p>第 11 課（第 14 週，12 月 15 日）介紹攝像頭、雷達、LiDAR、網絡延遲，以及終端、邊緣和雲端的分工。</p></div>
-          <div><h3>單元四 感知與執行</h3><section>
-            <p>第 10 課（第 11 週）介紹溫濕度、紅外、超聲波、繼電器和伺服馬達。</p>
-            <p>第 9 課（第 10 週）介紹加速度計、陀螺儀、環境光和 LiDAR。</p>
-          </section></div>
-          <div><h3>單元三 AI 個人電腦</h3><p>第 8 課（第 6 週）介紹 NPU、TOPS、記憶體和 Copilot+ PC。</p></div>
-          <div><h3>大測</h3><p>第 12 週（12 月 1 日），範圍包括小測內容和單元四。</p></div>
+          <ol class="route">
+            <li class="unit"><h3><span>單元三</span>AI 個人電腦</h3><ul class="stops">
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><use href="#sprite-8"/></svg>
+                <b>第 8 課</b><p class="when-at"><span>第 6 週</span></p>
+                <ul class="topics"><li>NPU</li><li>TOPS</li><li>記憶體</li><li>Copilot+ PC</li></ul></li>
+            </ul></li>
+            <li class="unit"><h3><span>單元四</span>感知與執行</h3><ul class="stops">
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><use href="#sprite-9"/></svg>
+                <b>第 9 課</b><p class="when-at"><span>第 10 週</span></p>
+                <ul class="topics"><li>加速度計</li><li>陀螺儀</li><li>環境光</li><li>LiDAR</li></ul></li>
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><use href="#sprite-10"/></svg>
+                <b>第 10 課</b><p class="when-at"><span>第 11 週</span></p>
+                <ul class="topics"><li>溫濕度</li><li>紅外</li><li>超聲波</li><li>繼電器</li><li>伺服馬達</li></ul></li>
+            </ul></li>
+            <li class="unit exam"><ul class="stops">
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M3 2h18v21H3z"/><path fill="var(--sprite-white)" d="M4 4h16v18H4z"/><path fill="var(--sprite-gold)" d="M4 3h16v3H4z"/><path fill="var(--sprite-coral)" d="M6 9h1v1h1v1h1v-1h1V9h1V8h1v2h-1v1h-1v1H9v1H8v-1H7v-1H6zm0 7h1v1h1v1h1v-1h1v-1h1v-1h1v2h-1v1h-1v1H9v1H8v-1H7v-1H6z"/><path fill="var(--sprite-dark)" d="M14 10h4v1h-4zm0 7h4v1h-4z"/></svg>
+                <b>大測</b><p class="when-at"><span>第 12 週</span><span>12 月 1 日</span></p>
+                <ul class="topics"><li><span>範圍包括</span><span>小測內容</span><span>和單元四</span></li></ul></li>
+            </ul></li>
+            <li class="unit"><h3><span>單元五</span>智能硬件系統案例</h3><ul class="stops">
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><use href="#sprite-11"/></svg>
+                <b>第 11 課</b><p class="when-at"><span>第 14 週</span><span>12 月 15 日</span></p>
+                <ul class="topics"><li>攝像頭</li><li>雷達</li><li>LiDAR</li><li>網絡延遲</li><li>三層分工</li></ul></li>
+            </ul></li>
+            <li class="unit"><h3><span>單元六</span>綜合專題</h3><ul class="stops">
+              <li class="stop"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M1 2h22v2h-1v13h-9v3h3v2H8v-2h3v-3H2V4H1z"/><path fill="var(--sprite-blue)" d="M3 4h18v12H3z"/><path fill="var(--sprite-white)" d="M5 6h7v1H5zm0 2h5v1H5z"/><path fill="var(--sprite-dark)" d="M7 11h2v-1h7v1h2v3H7z"/><path fill="var(--sprite-coral)" d="M8 12h9v1H8zm2-1h5v1h-5z"/><path fill="var(--sprite-gold)" d="M8 14h2v1H8zm7 0h2v1h-2z"/></svg>
+                <b>第 12 課</b><p class="when-at"><span>12 月 29 日</span><span>至 1 月 5 日</span></p>
+                <ul class="topics"><li>重溫要點</li><li>PPT 要求</li><li>交檔</li></ul></li>
+            </ul></li>
+          </ol>
         </div>
       </details>
       <div class="links">
-        <a class="school" href="https://classroom.google.com/c/ODg3OTEzMTA5NTU1" target="_blank" rel="noopener" aria-describedby="classroom-note">Google Classroom<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
-        <p class="note" id="classroom-note"><strong>只限 5A</strong>　用加入課程時的 Google 帳戶登入</p>
-        <a class="school" href="https://school-file.com/classwork" target="_blank" rel="noopener">老師的堂課網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
+        <a class="slot" href="https://classroom.google.com/c/ODg3OTEzMTA5NTU1" target="_blank" rel="noopener"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M1 3h22v16H1zM4 19h3v3H4zm13 0h3v3h-3z"/><path fill="var(--sprite-gold)" d="M2 4h20v14H2z"/><path fill="var(--sprite-green)" d="M4 6h16v10H4z"/><path fill="var(--sprite-white)" d="M5 8h6v7H5zm8 0h6v5h-6z"/><path fill="var(--sprite-dark)" d="M6 11h4v1H6zm0 2h3v1H6zm8-2h4v1h-4z"/><path fill="var(--sprite-coral)" d="M7 7h2v2H7zm8 0h2v2h-2z"/></svg>
+          <span><span class="name"><b>Google Classroom</b><span class="only">只限 5A</span></span><span class="hint">用加入課程的帳戶登入</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
+        <a class="slot" href="https://school-file.com/classwork" target="_blank" rel="noopener"><svg class="sprite" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="var(--sprite-dark)" d="M2 1h15v22H2z"/><path fill="var(--sprite-white)" d="M3 2h13v20H3z"/><path fill="var(--sprite-blue)" d="M5 5h9v1H5zm0 4h8v1H5zm0 4h5v1H5zm0 4h4v1H5z"/><path fill="var(--sprite-dark)" d="M18 5h3v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-4v-4h1v-1h1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1z"/><path fill="var(--sprite-coral)" d="M18 6h2v1h1v1h1v2h-1V9h-1V8h-1V7h-1z"/><path fill="var(--sprite-gold)" d="M17 8h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v-1h1v-1h1v-1h1V9h1z"/><path fill="var(--sprite-glow)" d="M12 15h1v1h1v1h-2z"/></svg>
+          <span><span class="name"><b>老師的堂課網站</b></span><span class="hint">到 school-file.com 作答</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
       </div>
     </section>
   </main>
