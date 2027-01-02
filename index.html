@@ -152,6 +152,8 @@ details[open] summary .vertical {display:none}
 .body p+p, .body div+div {margin-top:var(--space-xs)}
 h3 {font-size:var(--text-md)}
 .body div {display:grid; grid-template-columns:14rem minmax(0,1fr); gap:var(--space-sm)}
+.links {display:grid;justify-items:end}
+.links .note {margin-top:calc(-1 * var(--space-xs))}
 .school {min-height:44px; color:var(--color-accent); text-underline-offset:4px; white-space:nowrap}
 
 @media(hover:hover) {
@@ -206,6 +208,7 @@ summary:active,.school:active {background:var(--color-paper-3)}
   .sprite {width:40px;height:40px;grid-row:1 / 3}
   .lesson:not(.featured) .enter {min-width:3.5rem;grid-column:3;grid-row:1 / 3;padding-inline:var(--space-xs);font-size:var(--text-md)}
   .resources {grid-template-columns:minmax(0,1fr); justify-items:start; margin-top:var(--space-sm)}
+  .links {justify-items:start}
   .body {padding-left:0}
   .body div {grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
 }
@@ -347,7 +350,11 @@ summary:active,.school:active {background:var(--color-paper-3)}
           <div><h3>大測</h3><p>第 12 週（12 月 1 日），範圍包括小測內容和單元四。</p></div>
         </div>
       </details>
-      <a class="school" href="https://school-file.com/classwork" target="_blank" rel="noopener">老師的堂課網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
+      <div class="links">
+        <a class="school" href="https://classroom.google.com/c/ODg3OTEzMTA5NTU1" target="_blank" rel="noopener" aria-describedby="classroom-note">Google Classroom<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
+        <p class="note" id="classroom-note">用加入課程時的 Google 帳戶登入</p>
+        <a class="school" href="https://school-file.com/classwork" target="_blank" rel="noopener">老師的堂課網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg></a>
+      </div>
     </section>
   </main>
 </div>
